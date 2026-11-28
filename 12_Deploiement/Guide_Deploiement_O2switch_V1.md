@@ -4,7 +4,7 @@ Ce tutoriel met RSI Home Teacher en ligne, étape par étape, avec la même mét
 
 Aucun mot de passe ni aucune clé n'est écrit dans ce document ni dans le dépôt : ils se saisissent uniquement dans les tableaux de bord (cPanel, Render, Supabase, Brevo) et se conservent dans le gestionnaire de mots de passe.
 
-Prérequis : la recette locale est conforme (`Guide_Test_Local_V1.md`, section 5), et le code est à jour sur GitHub, dépôt `RBonsa404/RSI-Home-Teacher`, branche `main`.
+Prérequis : la recette locale est conforme (`Guide_Test_Local_V1.md`, section 5), et le code est à jour sur GitHub, dépôt `RBonsa404/RSI-Home-Teacher`, branche `main` (Render construit ce qui est sur GitHub, pas ce qui est sur ton ordinateur).
 
 Durée totale : environ 1 h 30, dont une bonne part d'attente (construction, certificats, propagation DNS).
 
@@ -83,6 +83,8 @@ Choisir aussi le **mot de passe provisoire** des comptes du Club sur Home Teache
 
 L'offre gratuite accepte deux projets actifs : celui du Club et celui-ci. Les tables se créent automatiquement au premier démarrage de l'API : rien à importer.
 
+**Attention :** Supabase **met en pause un projet gratuit après une semaine sans activité**. La tâche planifiée de l'étape 8 interroge l'API toutes les 10 minutes, et l'API interroge la base à chaque fois : le projet reste actif. Si un jour le site affiche des erreurs et que Supabase montre le projet « Paused » : Supabase > projet > **Restore project**, attendre 2 minutes, puis Render > **Manual Deploy** > **Restart service**.
+
 **Vérification** : vous avez l'hôte, l'utilisateur `postgres.…` du nouveau projet et son mot de passe.
 
 ---
@@ -133,7 +135,7 @@ Render construit l'API à partir du dépôt GitHub, dans un conteneur Docker (le
 Render accorde **750 heures gratuites par mois et par espace de travail** (workspace). L'API du Club, gardée éveillée en permanence, en consomme déjà 744. Home Teacher doit donc vivre dans **son propre espace de travail** :
 
 1. dashboard.render.com > se connecter (compte GitHub du président) ;
-2. en haut à gauche, menu de l'espace de travail > **New Workspace** > nom `RSI Home Teacher` > offre **Hobby** (gratuite) ;
+2. en haut du panneau de gauche, ouvrir la liste déroulante des espaces de travail > **+ New Workspace** > nom `RSI Home Teacher` > offre **Hobby** (gratuite) > **Create Workspace** (Render peut demander un moyen de paiement : l'offre Hobby n'est pas débitée ; on peut avoir jusqu'à 5 espaces Hobby) ;
 3. vérifier que cet espace est sélectionné avant de continuer.
 
 Si Render ne propose pas de nouvel espace gratuit, créer un compte Render distinct avec une autre adresse du Club (par exemple `dsi@informatique.ist-club.bf`) et y connecter le même compte GitHub.
@@ -168,7 +170,7 @@ Règles de saisie : coller la valeur juste après le `=`, sans espace, sans guil
 | **Language** | **Docker** | obligatoire |
 | **Branch** | `main` | |
 | **Region** | **Frankfurt (EU Central)** | proche de Supabase et d'o2switch |
-| **Root Directory** | `11_Code/rsi-home-teacher-api` | dossier de l'API dans le dépôt |
+| **Root Directory** | `11_Code/rsi-home-teacher-api` | dossier de l'API dans le dépôt (si le champ n'est pas visible, il est dans la section **Advanced**) |
 | **Dockerfile Path** | `./Dockerfile` | si Render propose `11_Code/rsi-home-teacher-api/Dockerfile`, garder sa proposition |
 | **Instance Type** | **Free** (512 MB, 0.1 CPU) | |
 
@@ -185,7 +187,7 @@ Règles de saisie : coller la valeur juste après le `=`, sans espace, sans guil
 |---|---|---|
 | Récupération du code | `Cloning from https://github.com/RBonsa404/RSI-Home-Teacher` | quelques secondes |
 | Construction | lignes Docker, `RUN mvn …`, téléchargement des dépendances | 5 à 10 minutes la première fois |
-| Démarrage | migrations Flyway (`Migrating schema "public" to version 1`), puis `Started RsiHomeTeacherApplication` | 30 secondes à 1 minute |
+| Démarrage | migrations Flyway (`Migrating schema "public" to version "1 - schema initial"`), puis `Started RsiHomeTeacherApplication` | 1 à 3 minutes (le processeur gratuit est lent) |
 | Amorçage | `Promotion RSI-L3-2026 créée`, 11 lignes `Compte créé : …@informatique.ist-club.bf`, `Module publié : …` (2 lignes), `Amorçage de la plateforme terminé` | quelques secondes |
 | Mise en ligne | `Your service is live`, état **Live** (vert) | |
 
@@ -207,7 +209,7 @@ Onglet **Events** > déploiement en échec > lire le premier message d'erreur :
 | `password authentication failed for user` | utilisateur ou mot de passe de la base | vérifier `DB_USER` (avec `postgres.` devant) et `DB_PASSWORD` |
 | `Tenant or user not found` | identifiant du projet absent ou celui du Club | `DB_USER` = `postgres.` + identifiant du projet `rsi-home-teacher` |
 | `Connection refused`, `UnknownHost` | adresse de la base | `JDBC_URL` doit contenir `pooler.supabase.com:5432` |
-| erreur sur la clé JWT | clé absente ou tronquée | recoller la clé de l'étape 1 dans `JWT_SECRET` |
+| `JWT_SECRET est obligatoire en production` ou `JWT_SECRET doit compter au moins 32 octets` | clé absente ou tronquée | recoller la clé de 96 caractères de l'étape 1 dans `JWT_SECRET` |
 | `Comptes du Club non créés` | mot de passe provisoire absent ou trop court | corriger `APP_COMPTES_MOT_DE_PASSE`, **Save and deploy** |
 | `OutOfMemoryError`, redémarrages en boucle | mémoire de l'offre gratuite | **Manual Deploy** > **Restart service** ; si cela se répète, transmettre le journal |
 | `Timed out` sur le health check | démarrage lent | **Manual Deploy** > **Deploy latest commit** |
@@ -226,7 +228,7 @@ Service > **Settings** > **Custom Domains** > **+ Add Custom Domain** > `api-hom
 
 ### 6.2 Créer l'enregistrement DNS chez o2switch
 
-cPanel > **Zone Editor** > ligne `ist-club.bf` > **Gérer** > **+ Ajouter un enregistrement** :
+cPanel > **Zone Editor** (Éditeur de zone) > ligne `ist-club.bf` > **Gérer** > **+ Ajouter un enregistrement** (selon la version : flèche à côté de « Add Record », puis « Add CNAME Record ») :
 
 | Champ | Valeur |
 |---|---|
@@ -268,7 +270,7 @@ npm run build:o2switch
 1. cPanel > **Gestionnaire de fichiers** > **Paramètres** > cocher **Afficher les fichiers cachés (dotfiles)** > Enregistrer.
 2. Dossier `hometeacher.ist-club.bf` : le vider s'il contient des fichiers d'exemple (après les avoir regardés).
 3. **Charger** `site-hometeacher-ist-club.zip`, puis clic droit > **Extract** dans ce même dossier.
-4. Vérifier la présence, à la racine du dossier, de `index.html`, `.htaccess`, `manifest.webmanifest` et des dossiers `fonts`, `icons`, `img`. Supprimer ensuite l'archive.
+4. Vérifier la présence, à la racine du dossier, de `index.html`, `.htaccess`, `manifest.webmanifest` et des dossiers `fonts`, `icons`, `img` et `telechargement` (l'application Android, voir `Guide_Application_Android_V1.md`). Supprimer ensuite l'archive.
 
 **Vérification** :
 - `https://hometeacher.ist-club.bf` affiche l'accueil, avec un cadenas ;
@@ -301,11 +303,12 @@ Les tâches internes de l'API (séances manquées, devoirs passés, rappels J-7 
 2. **Devoirs** > À venir : Architecture des ordinateurs (1er décembre), HTML et Dreamweaver (3), CCNA 3 (5), à 8 h. Onglet Passés : les quatre devoirs déjà faits.
 3. **Modules** : « Programmation orientée objet (Java) » et « Conduite de projet Intranet et Extranet ».
 4. Se déconnecter > **Mot de passe oublié** > `president@informatique.ist-club.bf` : le courriel arrive dans la boîte du président (vérifier aussi les spams). Suivre le lien et choisir le mot de passe personnel.
-5. Refaire la liste de contrôle du guide de test local (section 5), en ligne.
+5. À la première connexion de chaque compte, la **visite guidée** se lance (12 étapes, 13 pour les responsables, « Passer » pour l'ignorer) ; elle se relance depuis « Mon profil » > **Revoir la visite guidée**.
+6. Refaire la liste de contrôle du guide de test local (section 5), en ligne.
 
 Si un courriel n'arrive pas : Brevo > **Statistiques** > **E-mails transactionnels** > **Journaux** ; les journaux Render signalent les erreurs d'authentification SMTP (`Échec d'envoi d'e-mail`).
 
-**Vérification** : les cinq points sont conformes.
+**Vérification** : les six points sont conformes.
 
 ---
 
@@ -328,7 +331,7 @@ Au premier démarrage, l'API crée les comptes du bureau qui n'existent pas enco
 | `dsi@` | Soumaïla SANKARA | étudiant, administrateur |
 | `sawadogof@`, `sawadogom@` | Francis SAWADOGO, Moses Wilfried SAWADOGO | étudiant, administrateur |
 
-Les rôles suivent ceux du Club : le président et le vice-président administrent et rédigent, les membres du bureau formateurs rédigent les modules (contributeurs), l'équipe DSI administre. Les administrateurs ont aussi les droits du délégué (devoirs, emploi du temps). Un vrai délégué de promo se désigne ensuite depuis **Administration** > rôles.
+Les rôles suivent ceux du Club : le président et le vice-président administrent et rédigent, les membres du bureau formateurs rédigent les modules (contributeurs), l'équipe DSI administre. Les administrateurs ont aussi les droits du délégué (devoirs, emploi du temps). Un vrai délégué de promo se désigne ensuite depuis **Administration** > tableau **Comptes et rôles** : cliquer sur le badge **DELEGUE** de la ligne de l'étudiant (le badge passe en bleu).
 
 Les boîtes existent déjà (créées pour le Club) : « mot de passe oublié » fonctionne pour chacun.
 
@@ -340,7 +343,7 @@ Les boîtes existent déjà (créées pour le Club) : « mot de passe oublié »
 
 ### 10.3 Les étudiants de la promo
 
-Les autres étudiants s'inscrivent eux-mêmes sur `https://hometeacher.ist-club.bf/inscription` avec le **code de promo** `RSI-L3-2026`, puis confirment leur adresse par le lien reçu. Une autre promotion (autre filière, autre année) se crée depuis **Administration**, avec son propre code.
+Les autres étudiants s'inscrivent eux-mêmes sur `https://hometeacher.ist-club.bf/inscription` avec le **code de promo** `RSI-L3-2026`, puis confirment leur adresse par le lien reçu. La plateforme ne propose pas encore d'écran pour créer une autre promotion : pour une autre filière ou une autre année, ce sera un ajout à faire.
 
 ---
 
@@ -362,7 +365,7 @@ Les dates des devoirs passés sont indicatives. Toute date, heure, salle ou coef
 
 ### 11.2 Publier un nouveau module
 
-Dès qu'un module est prêt (format d'import JSON) : **Atelier de contenu** > importer > relecture par un autre contributeur > **Publier**. La publication relie le module au devoir de sa matière, prévient la promo et lance les plans de révision.
+Dès qu'un module est prêt (format d'import JSON) : **Atelier de contenu** > **Importer un module (JSON)** > **Envoyer en relecture** ; un autre contributeur clique **Approuver** ; puis **Publier**. La publication relie le module au devoir de sa matière, prévient la promo et lance les plans de révision.
 
 ---
 

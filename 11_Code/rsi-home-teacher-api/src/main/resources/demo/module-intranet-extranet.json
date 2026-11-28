@@ -3329,7 +3329,7 @@
    "dureeEstimeeMin": 35,
    "referencesPages": "Slides 48 à 50",
    "objectifs": "Connaître les 5 métriques indicatives du câblage ; Refaire seul l'exemple des 40 points ; Citer les 5 étapes d'un projet serveur ou migration.",
-   "fiche": "## Métriques indicatives (slide 48)\n| Élément | Valeur indicative | Facteurs à vérifier |\n|---|---|---|\n| **Coût par point Cat 6A** | **50 000 à 60 000 FCFA** | Accessibilité, cheminement, finitions |\n| **Câble** | **300 à 500 FCFA/m** | Catégorie, blindage, fournisseur |\n| **Tirage** | **10 à 12 h-p pour 300 m** | Site occupé, hauteur, outillage |\n| **Terminaison** | **15 min par prise** | Clarifier le **périmètre exact** |\n| **Test / recette** | **5 min par lien** | Déplacements et reprises |\n\n> Toujours **vérifier** les quantités, le **métré**, les **devis** et la **définition** de chaque métrique.\n\n## L'exemple des 40 points réseau (slide 49)\nHypothèses : 40 points, **35 m** en moyenne par point, câble à **400 FCFA/m**, tirage **11 h-p / 300 m**.\n\n| Poste | Calcul | Résultat |\n|---|---|---|\n| Longueur de câble | 40 × 35 | **1 400 m** |\n| Coût du câble | 1 400 × 400 | **560 000 FCFA** |\n| Tirage | 1 400 ÷ 300 × 11 | **51,3 h-p** |\n| Terminaison | 40 × 0,5 h-p | **20 h-p** |\n| Tests | 40 × 5 min ÷ 60 | **3,33 h-p** |\n| **Charge totale** | 51,3 + 20 + 3,33 | **74,63 h-p** |\n| Jours-personnes | 74,63 ÷ 8 | **9,33 j-p** |\n| Durée, 2 techniciens | 74,63 ÷ (2 × 8) | **4,66 jours** (→ 5 jours ouvrés) |\n\n> **Le piège de la terminaison** : la métrique dit 15 min **par prise**, mais l'exemple compte **0,5 h-p par point**. Pourquoi ? Un point réseau a **deux extrémités** à raccorder : la **prise murale** et le **port du panneau de brassage**. 2 × 15 min = 30 min = 0,5 h-p. C'est exactement le sens de « clarifier le périmètre exact ».\n\n## Serveurs et migration : estimer par étapes (slide 50)\nL'installation technique **n'est qu'une partie** du travail.\n1. **Audit** : inventaire, dépendances, comptes, applications.\n2. **Conception** : architecture cible, DNS, sécurité, **retour arrière**.\n3. **Pilote** : tester sur un **petit groupe représentatif**.\n4. **Migration** : **par lots**, suivi et assistance.\n5. **Stabilisation** : tests, corrections, documentation.\n\n> Mnémo : **A C P M S**, « **A**vant **C**haque **P**assage, **M**esurer et **S**tabiliser ».\n> Les durées indicatives s'adaptent à la **taille**, la **complexité**, la **sécurité** et le **nombre de sites**.\n\n## Comprendre : les questions « pourquoi »\n\n### Pourquoi le tirage se calcule « pour 300 m » ?\nParce que le travail de tirage dépend de la longueur à poser, pas du nombre de prises. La métrique dit : 300 m de câble demandent 10 à 12 h-p. On fait donc une règle de trois : (longueur totale ÷ 300) × 11 h-p. Avec 1 400 m : 1 400 ÷ 300 = 4,67 « tranches » de 300 m, × 11 = 51,3 h-p.\n\n### Pourquoi diviser par 60 pour les tests ?\nParce que la métrique est en minutes et que la charge se compte en heures-personnes. 40 liens × 5 min = 200 min ; 200 ÷ 60 = 3,33 h-p. Erreur classique : additionner 200 (minutes) avec 51,3 (heures).\n\n### Pourquoi un coût « par point » de 50 000 à 60 000 FCFA alors que le câble ne coûte que 14 000 FCFA par point ?\nParce que le coût par point est un ratio TOUT COMPRIS : câble, prise, plastron, goulotte, part de panneau de brassage, main-d'œuvre de tirage, de raccordement et de test. Il sert à une estimation rapide (40 points × 55 000 = 2 200 000 FCFA). Le détail poste par poste sert au devis précis.\n\n### Pourquoi un pilote avant la migration ?\nPour tester la procédure en vrai sur un petit groupe représentatif (quelques utilisateurs de chaque service, avec leurs logiciels). Les problèmes apparaissent sur 10 personnes au lieu de 200 : c'est le même principe que la migration progressive.\n\n## Cas concret\n### La méthode en 6 lignes pour tout exercice de câblage\n1. **Longueur** = nombre de points × longueur moyenne (en m).\n2. **Coût câble** = longueur × prix au mètre.\n3. **Tirage** (h-p) = longueur ÷ 300 × 11 (ou 10 à 12 selon l'énoncé).\n4. **Terminaison** (h-p) = points × 0,5 (2 extrémités × 15 min) : **préciser l'hypothèse**.\n5. **Tests** (h-p) = points × 5 ÷ 60.\n6. **Charge totale** = 3 + 4 + 5, puis **j-p** (÷ 8) et **durée** (÷ personnes × heures).\n\n**Application** : 60 points × 30 m, câble 450 FCFA/m, 3 techniciens à 8 h.\nLongueur 1 800 m ; coût 810 000 FCFA ; tirage 1 800 ÷ 300 × 11 = 66 h-p ; terminaison 30 h-p ; tests 5 h-p ; total **101 h-p** = 12,63 j-p ; durée 101 ÷ 24 = 4,21 → **5 jours ouvrés**.\n",
+   "fiche": "## Métriques indicatives (slide 48)\n| Élément | Valeur indicative | Facteurs à vérifier |\n|---|---|---|\n| **Coût par point Cat 6A** | **50 000 à 60 000 FCFA** | Accessibilité, cheminement, finitions |\n| **Câble** | **300 à 500 FCFA/m** | Catégorie, blindage, fournisseur |\n| **Tirage** | **10 à 12 h-p pour 300 m** | Site occupé, hauteur, outillage |\n| **Terminaison** | **15 min par prise** | Clarifier le **périmètre exact** |\n| **Test / recette** | **5 min par lien** | Déplacements et reprises |\n\n> Toujours **vérifier** les quantités, le **métré**, les **devis** et la **définition** de chaque métrique.\n\n## L'exemple des 40 points réseau (slide 49)\nHypothèses : 40 points, **35 m** en moyenne par point, câble à **400 FCFA/m**, tirage **11 h-p / 300 m** (le milieu de « 10 à 12 h-p »).\n\n> **D'où vient le 0,5 de la terminaison ?** Un point réseau, c'est un câble avec **deux bouts** : la **prise murale** dans le bureau et le **port du panneau de brassage** dans la baie. Chaque bout se raccorde en **15 min** (la métrique « 15 min par prise »). Donc 2 × 15 min = **30 min par point**, et 30 ÷ 60 = **0,5 h**. Preuve : avec un seul bout, on trouverait 40 × 15 min = 10 h-p, or la slide 49 écrit 20 h-p. À l'examen, **écris cette hypothèse** : c'est le sens de « clarifier le périmètre exact ».\n\n| Poste | Calcul | Résultat | D'où viennent les chiffres |\n|---|---|---|---|\n| Longueur de câble | 40 × 35 | **1 400 m** | 40 points, 35 m chacun |\n| Coût du câble | 1 400 × 400 | **560 000 FCFA** | 400 FCFA le mètre |\n| Tirage | 1 400 ÷ 300 × 11 | **51,3 h-p** | 1 400 m = 4,67 paquets de 300 m ; 11 h-p par paquet |\n| Terminaison | 40 × 2 × 15 min = 1 200 min ÷ 60 | **20 h-p** | 2 bouts par point, 15 min par bout, soit 0,5 h-p par point |\n| Tests | 40 × 5 min = 200 min ÷ 60 | **3,33 h-p** | 5 min par lien, converties en heures |\n| **Charge totale** | 51,3 + 20 + 3,33 | **74,63 h-p** | tout est en h-p : on peut additionner |\n| Jours-personnes | 74,63 ÷ 8 | **9,33 j-p** | 1 j-p = 8 h |\n| Durée, 2 techniciens | 74,63 ÷ (2 × 8) | **4,66 jours** (→ 5 jours ouvrés) | l'équipe produit 2 × 8 = 16 h-p par jour |\n\n## Serveurs et migration : estimer par étapes (slide 50)\nL'installation technique **n'est qu'une partie** du travail.\n1. **Audit** : inventaire, dépendances, comptes, applications.\n2. **Conception** : architecture cible, DNS, sécurité, **retour arrière**.\n3. **Pilote** : tester sur un **petit groupe représentatif**.\n4. **Migration** : **par lots**, suivi et assistance.\n5. **Stabilisation** : tests, corrections, documentation.\n\n> Mnémo : **A C P M S**, « **A**vant **C**haque **P**assage, **M**esurer et **S**tabiliser ».\n> Les durées indicatives s'adaptent à la **taille**, la **complexité**, la **sécurité** et le **nombre de sites**.\n\n## Comprendre : les questions « pourquoi »\n\n### Pourquoi le tirage se calcule « pour 300 m » ?\nParce que le travail de tirage dépend de la longueur à poser, pas du nombre de prises. La métrique dit : 300 m de câble demandent 10 à 12 h-p. On fait donc une règle de trois : (longueur totale ÷ 300) × 11 h-p. Avec 1 400 m : 1 400 ÷ 300 = 4,67 « tranches » de 300 m, × 11 = 51,3 h-p.\n\n### Pourquoi diviser par 60 pour les tests ?\nParce que la métrique est en minutes et que la charge se compte en heures-personnes. 40 liens × 5 min = 200 min ; 200 ÷ 60 = 3,33 h-p. Erreur classique : additionner 200 (minutes) avec 51,3 (heures).\n\n### Pourquoi un coût « par point » de 50 000 à 60 000 FCFA alors que le câble ne coûte que 14 000 FCFA par point ?\nParce que le coût par point est un ratio TOUT COMPRIS : câble, prise, plastron, goulotte, part de panneau de brassage, main-d'œuvre de tirage, de raccordement et de test. Il sert à une estimation rapide (40 points × 55 000 = 2 200 000 FCFA). Le détail poste par poste sert au devis précis.\n\n### Pourquoi un pilote avant la migration ?\nPour tester la procédure en vrai sur un petit groupe représentatif (quelques utilisateurs de chaque service, avec leurs logiciels). Les problèmes apparaissent sur 10 personnes au lieu de 200 : c'est le même principe que la migration progressive.\n\n## Cas concret\n### La méthode en 6 lignes pour tout exercice de câblage\n1. **Longueur** = nombre de points × longueur moyenne (en m).\n2. **Coût câble** = longueur × prix au mètre.\n3. **Tirage** (h-p) = longueur ÷ 300 × 11 (ou 10 à 12 selon l'énoncé).\n4. **Terminaison** (h-p) = points × 0,5 (2 extrémités × 15 min) : **préciser l'hypothèse**.\n5. **Tests** (h-p) = points × 5 ÷ 60.\n6. **Charge totale** = 3 + 4 + 5, puis **j-p** (÷ 8) et **durée** (÷ personnes × heures).\n\n**Application** : 60 points × 30 m, câble 450 FCFA/m, 3 techniciens à 8 h.\nLongueur 1 800 m ; coût 810 000 FCFA ; tirage 1 800 ÷ 300 × 11 = 66 h-p ; terminaison 30 h-p ; tests 5 h-p ; total **101 h-p** = 12,63 j-p ; durée 101 ÷ 24 = 4,21 → **5 jours ouvrés**.\n",
    "cartes": [
     {
      "recto": "Coût indicatif par point Cat 6A",
@@ -4203,61 +4203,61 @@
      "type": "CALCUL",
      "examenSeulement": true,
      "difficulte": 3,
-     "enonce": "Une entreprise compte 80 utilisateurs bureautiques à 1,5 Mbit/s (simultanéité 25 %) et 18 utilisateurs multimédias à 20 Mbit/s (simultanéité 70 %). Marge de sécurité : 20 %.\nCalcule : Débit de dimensionnement (réponse en Mbit/s).",
+     "enonce": "Une entreprise compte 50 utilisateurs bureautiques à 1 Mbit/s (simultanéité 40 %) et 30 utilisateurs multimédias à 20 Mbit/s (simultanéité 50 %). Marge de sécurité : 30 %.\nCalcule : Débit de dimensionnement (réponse en Mbit/s).",
      "reponsesAdmises": [
-      "338.4",
+      "416",
       "tolerance=0.05",
       "unite=Mbit/s"
      ],
-     "explication": "Bureautique : 80 × 1,5 × 0,25 = 30 Mbit/s\nMultimédia : 18 × 20 × 0,7 = 252 Mbit/s\nB requise = 30 + 252 = 282 Mbit/s\nB dim = 282 × 1,2 = 338,4 Mbit/s\nLes multimédias (18 % des utilisateurs) font 89 % du trafic : c'est Pareto.\nConclusion : une liaison de 1 Gbit/s convient (34 % d'occupation)."
+     "explication": "Bureautique : 50 × 1 × 0,4 = 20 Mbit/s\nMultimédia : 30 × 20 × 0,5 = 300 Mbit/s\nB requise = 20 + 300 = 320 Mbit/s\nB dim = 320 × 1,3 = 416 Mbit/s\nLes multimédias (38 % des utilisateurs) font 94 % du trafic : c'est Pareto.\nConclusion : une liaison de 1 Gbit/s convient (42 % d'occupation)."
     },
     {
      "type": "CALCUL",
      "examenSeulement": true,
      "difficulte": 3,
-     "enonce": "Une entreprise compte 60 utilisateurs bureautiques à 2 Mbit/s (simultanéité 25 %) et 18 utilisateurs multimédias à 5 Mbit/s (simultanéité 70 %). Marge de sécurité : 25 %.\nCalcule : Débit de dimensionnement (réponse en Mbit/s).",
+     "enonce": "Une entreprise compte 85 utilisateurs bureautiques à 1 Mbit/s (simultanéité 30 %) et 17 utilisateurs multimédias à 8 Mbit/s (simultanéité 70 %). Marge de sécurité : 25 %.\nCalcule : Débit de dimensionnement (réponse en Mbit/s).",
      "reponsesAdmises": [
-      "116.25",
+      "150.88",
       "tolerance=0.05",
       "unite=Mbit/s"
      ],
-     "explication": "Bureautique : 60 × 2 × 0,25 = 30 Mbit/s\nMultimédia : 18 × 5 × 0,7 = 63 Mbit/s\nB requise = 30 + 63 = 93 Mbit/s\nB dim = 93 × 1,25 = 116,25 Mbit/s\nLes multimédias (23 % des utilisateurs) font 68 % du trafic : c'est Pareto.\nConclusion : une liaison de 1 Gbit/s convient (12 % d'occupation)."
+     "explication": "Bureautique : 85 × 1 × 0,3 = 25,5 Mbit/s\nMultimédia : 17 × 8 × 0,7 = 95,2 Mbit/s\nB requise = 25,5 + 95,2 = 120,7 Mbit/s\nB dim = 120,7 × 1,25 = 150,88 Mbit/s\nLes multimédias (17 % des utilisateurs) font 79 % du trafic : c'est Pareto.\nConclusion : une liaison de 1 Gbit/s convient (15 % d'occupation)."
     },
     {
      "type": "CALCUL",
      "examenSeulement": true,
      "difficulte": 3,
-     "enonce": "Le trafic de pointe mesuré sur la rocade d'un étage est de 790 Mbit/s. On retient une marge de 25 %. La liaison actuelle est en 1 Gbit/s.\nCalcule : Taux d'occupation du lien 1 Gbit/s (réponse en %).",
+     "enonce": "Le trafic de pointe mesuré sur la rocade d'un étage est de 950 Mbit/s. On retient une marge de 20 %. La liaison actuelle est en 1 Gbit/s.\nCalcule : Taux d'occupation du lien 1 Gbit/s (réponse en %).",
      "reponsesAdmises": [
-      "98.75",
+      "114",
       "tolerance=0.5",
       "unite=%"
      ],
-     "explication": "B dim = 790 × (1 + 0,25) = 790 × 1,25 = 987,5 Mbit/s\nOccupation = 987,5 ÷ 1 000 × 100 = 98,8 %\nConclusion : 1 Gbit/s pourrait convenir, mais sans réserve pour la croissance : une capacité supérieure est préférable (comme dans l'exemple de la slide 29)."
+     "explication": "B dim = 950 × (1 + 0,2) = 950 × 1,2 = 1 140 Mbit/s\nOccupation = 1 140 ÷ 1 000 × 100 = 114 %\nConclusion : 1 Gbit/s est insuffisant, il faut passer à 10 Gbit/s (fibre ou Cat 6A)."
     },
     {
      "type": "CALCUL",
      "examenSeulement": true,
      "difficulte": 3,
-     "enonce": "Le trafic de pointe mesuré sur la rocade d'un étage est de 840 Mbit/s. On retient une marge de 25 %. La liaison actuelle est en 1 Gbit/s.\nCalcule : Taux d'occupation du lien 1 Gbit/s (réponse en %).",
+     "enonce": "Le trafic de pointe mesuré sur la rocade d'un étage est de 460 Mbit/s. On retient une marge de 40 %. La liaison actuelle est en 1 Gbit/s.\nCalcule : Taux d'occupation du lien 1 Gbit/s (réponse en %).",
      "reponsesAdmises": [
-      "105",
+      "64.4",
       "tolerance=0.5",
       "unite=%"
      ],
-     "explication": "B dim = 840 × (1 + 0,25) = 840 × 1,25 = 1 050 Mbit/s\nOccupation = 1 050 ÷ 1 000 × 100 = 105 %\nConclusion : 1 Gbit/s est insuffisant, il faut passer à 10 Gbit/s (fibre ou Cat 6A)."
+     "explication": "B dim = 460 × (1 + 0,4) = 460 × 1,4 = 644 Mbit/s\nOccupation = 644 ÷ 1 000 × 100 = 64,4 %\nConclusion : 1 Gbit/s convient et laisse une marge pour l'évolution."
     },
     {
      "type": "CALCUL",
      "examenSeulement": true,
      "difficulte": 3,
-     "enonce": "3 techniciens travaillent 8 h par jour pendant 6 jours.\nCalcule : En jours-personnes (réponse en j-p).",
+     "enonce": "6 techniciens travaillent 3 h par jour pendant 6 jours.\nCalcule : En jours-personnes (réponse en j-p).",
      "reponsesAdmises": [
-      "18",
+      "13.5",
       "tolerance=0.01",
       "unite=j-p"
      ],
-     "explication": "h-p = 3 × 8 × 6 = 144 h-p\nj-p = 144 ÷ 8 = 18 j-p"
+     "explication": "h-p = 6 × 3 × 6 = 108 h-p\nj-p = 108 ÷ 8 = 13,5 j-p"
     },
     {
      "type": "CALCUL",
@@ -4275,193 +4275,193 @@
      "type": "CALCUL",
      "examenSeulement": true,
      "difficulte": 3,
-     "enonce": "Une activité représente 48 h-p. L'équipe compte 5 techniciens à 6 h productives par jour chacun.\nCalcule : Jours ouvrés à annoncer (réponse en jours).",
+     "enonce": "Une activité représente 178 h-p. L'équipe compte 4 techniciens à 8 h productives par jour chacun.\nCalcule : Jours ouvrés à annoncer (réponse en jours).",
+     "reponsesAdmises": [
+      "6",
+      "tolerance=0",
+      "unite=jours"
+     ],
+     "explication": "Charge = 178 h-p\nCapacité = 4 × 8 = 32 h-p/jour\nDurée = 178 ÷ 32 = 5,56 jours\nOn annonce 6 jours ouvrés (arrondi supérieur)."
+    },
+    {
+     "type": "CALCUL",
+     "examenSeulement": true,
+     "difficulte": 3,
+     "enonce": "Une activité représente 56 h-p. L'équipe compte 5 techniciens à 7 h productives par jour chacun.\nCalcule : Jours ouvrés à annoncer (réponse en jours).",
      "reponsesAdmises": [
       "2",
       "tolerance=0",
       "unite=jours"
      ],
-     "explication": "Charge = 48 h-p\nCapacité = 5 × 6 = 30 h-p/jour\nDurée = 48 ÷ 30 = 1,6 jours\nOn annonce 2 jours ouvrés (arrondi supérieur)."
+     "explication": "Charge = 56 h-p\nCapacité = 5 × 7 = 35 h-p/jour\nDurée = 56 ÷ 35 = 1,6 jours\nOn annonce 2 jours ouvrés (arrondi supérieur)."
     },
     {
      "type": "CALCUL",
      "examenSeulement": true,
      "difficulte": 3,
-     "enonce": "Une activité représente 66 j-p. L'équipe compte 4 techniciens à 6 h productives par jour chacun.\nCalcule : Jours ouvrés à annoncer (réponse en jours).",
+     "enonce": "64 points réseau, longueur moyenne 32 m par point, câble à 450 FCFA/m. Métrique de tirage : 11 h-p pour 300 m. Terminaison : 15 min par prise (2 extrémités par point). Test : 5 min par lien. Équipe : 4 techniciens à 8 h.\nCalcule : Durée théorique (réponse en jours).",
      "reponsesAdmises": [
-      "22",
-      "tolerance=0",
-      "unite=jours"
-     ],
-     "explication": "Charge = 66 × 8 = 528 h-p\nCapacité = 4 × 6 = 24 h-p/jour\nDurée = 528 ÷ 24 = 22 jours\nOn annonce 22 jours ouvrés (arrondi supérieur)."
-    },
-    {
-     "type": "CALCUL",
-     "examenSeulement": true,
-     "difficulte": 3,
-     "enonce": "88 points réseau, longueur moyenne 39 m par point, câble à 450 FCFA/m. Métrique de tirage : 11 h-p pour 300 m. Terminaison : 15 min par prise (2 extrémités par point). Test : 5 min par lien. Équipe : 4 techniciens à 8 h.\nCalcule : Durée théorique (réponse en jours).",
-     "reponsesAdmises": [
-      "5.54",
+      "3.51",
       "tolerance=0.02",
       "unite=jours"
      ],
-     "explication": "L = 88 × 39 = 3 432 m\nCoût = 3 432 × 450 = 1 544 400 FCFA\nTirage = 3 432 ÷ 300 × 11 = 125,84 h-p\nTerminaison = 88 × 0,5 = 44 h-p\nTests = 88 × 5 ÷ 60 = 7,33 h-p\nTotal = 125,84 + 44 + 7,33 = 177,17 h-p\nj-p = 177,17 ÷ 8 = 22,15 j-p\nDurée = 177,17 ÷ (4 × 8) = 5,54 jours, soit 6 jours ouvrés"
+     "explication": "L = 64 × 32 = 2 048 m\nCoût = 2 048 × 450 = 921 600 FCFA\nTirage = 2 048 ÷ 300 × 11 = 75,09 h-p\nTerminaison = 64 × 0,5 = 32 h-p\nTests = 64 × 5 ÷ 60 = 5,33 h-p\nTotal = 75,09 + 32 + 5,33 = 112,43 h-p\nj-p = 112,43 ÷ 8 = 14,05 j-p\nDurée = 112,43 ÷ (4 × 8) = 3,51 jours, soit 4 jours ouvrés"
     },
     {
      "type": "CALCUL",
      "examenSeulement": true,
      "difficulte": 3,
-     "enonce": "110 points réseau, longueur moyenne 31 m par point, câble à 400 FCFA/m. Métrique de tirage : 12 h-p pour 300 m. Terminaison : 15 min par prise (2 extrémités par point). Test : 5 min par lien. Équipe : 2 techniciens à 8 h.\nCalcule : Durée théorique (réponse en jours).",
+     "enonce": "46 points réseau, longueur moyenne 35 m par point, câble à 450 FCFA/m. Métrique de tirage : 11 h-p pour 300 m. Terminaison : 15 min par prise (2 extrémités par point). Test : 5 min par lien. Équipe : 2 techniciens à 8 h.\nCalcule : Durée théorique (réponse en jours).",
      "reponsesAdmises": [
-      "12.54",
+      "5.37",
       "tolerance=0.02",
       "unite=jours"
      ],
-     "explication": "L = 110 × 31 = 3 410 m\nCoût = 3 410 × 400 = 1 364 000 FCFA\nTirage = 3 410 ÷ 300 × 12 = 136,4 h-p\nTerminaison = 110 × 0,5 = 55 h-p\nTests = 110 × 5 ÷ 60 = 9,17 h-p\nTotal = 136,4 + 55 + 9,17 = 200,57 h-p\nj-p = 200,57 ÷ 8 = 25,07 j-p\nDurée = 200,57 ÷ (2 × 8) = 12,54 jours, soit 13 jours ouvrés"
+     "explication": "L = 46 × 35 = 1 610 m\nCoût = 1 610 × 450 = 724 500 FCFA\nTirage = 1 610 ÷ 300 × 11 = 59,03 h-p\nTerminaison = 46 × 0,5 = 23 h-p\nTests = 46 × 5 ÷ 60 = 3,83 h-p\nTotal = 59,03 + 23 + 3,83 = 85,87 h-p\nj-p = 85,87 ÷ 8 = 10,73 j-p\nDurée = 85,87 ÷ (2 × 8) = 5,37 jours, soit 6 jours ouvrés"
     },
     {
      "type": "CALCUL",
      "examenSeulement": true,
      "difficulte": 3,
-     "enonce": "Postes du projet :\n- Commutateurs : 1 700 000 FCFA\n- Câblage, prises et accessoires : 1 000 000 FCFA\n- Licences et logiciels : 700 000 FCFA\n- Prestations et certification : 750 000 FCFA\n- Serveur et onduleur : 2 050 000 FCFARéserve pour aléas : 10 %.\nCalcule : Budget prévisionnel (réponse en FCFA).",
+     "enonce": "Postes du projet :\n- Licences et logiciels : 350 000 FCFA\n- Formation et documentation : 400 000 FCFA\n- Commutateurs : 600 000 FCFA\n- Prestations et certification : 800 000 FCFA\n- Câblage, prises et accessoires : 1 750 000 FCFARéserve pour aléas : 10 %.\nCalcule : Budget prévisionnel (réponse en FCFA).",
      "reponsesAdmises": [
-      "6820000",
+      "4290000",
       "tolerance=1",
       "unite=FCFA"
      ],
-     "explication": "Base = 1 700 000 + 1 000 000 + 700 000 + 750 000 + 2 050 000 = 6 200 000 FCFA\nRéserve = 6 200 000 × 0,1 = 620 000 FCFA\nBudget = 6 200 000 + 620 000 = 6 820 000 FCFA"
+     "explication": "Base = 350 000 + 400 000 + 600 000 + 800 000 + 1 750 000 = 3 900 000 FCFA\nRéserve = 3 900 000 × 0,1 = 390 000 FCFA\nBudget = 3 900 000 + 390 000 = 4 290 000 FCFA"
     },
     {
      "type": "CALCUL",
      "examenSeulement": true,
      "difficulte": 3,
-     "enonce": "Postes du projet :\n- Prestations et certification : 850 000 FCFA\n- Transport et logistique : 180 000 FCFA\n- Licences et logiciels : 200 000 FCFA\n- Commutateurs : 900 000 FCFA\n- Serveur et onduleur : 1 150 000 FCFA\n- Formation et documentation : 300 000 FCFARéserve pour aléas : 8 %.\nCalcule : Budget prévisionnel (réponse en FCFA).",
+     "enonce": "Postes du projet :\n- Commutateurs : 1 450 000 FCFA\n- Licences et logiciels : 400 000 FCFA\n- Prestations et certification : 650 000 FCFA\n- Transport et logistique : 130 000 FCFA\n- Formation et documentation : 250 000 FCFA\n- Serveur et onduleur : 2 000 000 FCFARéserve pour aléas : 8 %.\nCalcule : Budget prévisionnel (réponse en FCFA).",
      "reponsesAdmises": [
-      "3866400",
+      "5270400",
       "tolerance=1",
       "unite=FCFA"
      ],
-     "explication": "Base = 850 000 + 180 000 + 200 000 + 900 000 + 1 150 000 + 300 000 = 3 580 000 FCFA\nRéserve = 3 580 000 × 0,08 = 286 400 FCFA\nBudget = 3 580 000 + 286 400 = 3 866 400 FCFA"
+     "explication": "Base = 1 450 000 + 400 000 + 650 000 + 130 000 + 250 000 + 2 000 000 = 4 880 000 FCFA\nRéserve = 4 880 000 × 0,08 = 390 400 FCFA\nBudget = 4 880 000 + 390 400 = 5 270 400 FCFA"
     },
     {
      "type": "CALCUL",
      "examenSeulement": true,
      "difficulte": 3,
-     "enonce": "Coût initial : 2 100 000 FCFA. Coûts d'exploitation : 350 000 FCFA/an. Maintenance : 350 000 FCFA/an. Période : 3 ans.\nCalcule : TCO sur 3 ans (réponse en FCFA).",
+     "enonce": "Coût initial : 2 400 000 FCFA. Coûts d'exploitation : 390 000 FCFA/an. Maintenance : 260 000 FCFA/an. Période : 5 ans.\nCalcule : TCO sur 5 ans (réponse en FCFA).",
      "reponsesAdmises": [
-      "4200000",
+      "5650000",
       "tolerance=1",
       "unite=FCFA"
      ],
-     "explication": "Annuel = 350 000 + 350 000 = 700 000 FCFA\nSur 3 ans = 3 × 700 000 = 2 100 000 FCFA\nTCO = 2 100 000 + 2 100 000 = 4 200 000 FCFA"
+     "explication": "Annuel = 390 000 + 260 000 = 650 000 FCFA\nSur 5 ans = 5 × 650 000 = 3 250 000 FCFA\nTCO = 2 400 000 + 3 250 000 = 5 650 000 FCFA"
     },
     {
      "type": "CALCUL",
      "examenSeulement": true,
      "difficulte": 3,
-     "enonce": "Coût initial : 6 500 000 FCFA. Coûts d'exploitation : 180 000 FCFA/an. Maintenance : 280 000 FCFA/an. Période : 3 ans.\nCalcule : TCO sur 3 ans (réponse en FCFA).",
+     "enonce": "Coût initial : 6 200 000 FCFA. Coûts d'exploitation : 270 000 FCFA/an. Maintenance : 310 000 FCFA/an. Période : 5 ans.\nCalcule : TCO sur 5 ans (réponse en FCFA).",
      "reponsesAdmises": [
-      "7880000",
+      "9100000",
       "tolerance=1",
       "unite=FCFA"
      ],
-     "explication": "Annuel = 180 000 + 280 000 = 460 000 FCFA\nSur 3 ans = 3 × 460 000 = 1 380 000 FCFA\nTCO = 6 500 000 + 1 380 000 = 7 880 000 FCFA"
+     "explication": "Annuel = 270 000 + 310 000 = 580 000 FCFA\nSur 5 ans = 5 × 580 000 = 2 900 000 FCFA\nTCO = 6 200 000 + 2 900 000 = 9 100 000 FCFA"
     },
     {
      "type": "CALCUL",
      "examenSeulement": true,
      "difficulte": 3,
-     "enonce": "Charge estimée : 112 h-p. Réserve pour aléas : 25 %.\nCalcule : Jours-personnes (réponse en j-p).",
+     "enonce": "Charge estimée : 92 h-p. Réserve pour aléas : 10 %.\nCalcule : Jours-personnes (réponse en j-p).",
      "reponsesAdmises": [
-      "17.5",
+      "12.65",
       "tolerance=0.01",
       "unite=j-p"
      ],
-     "explication": "Réserve = 112 × 0,25 = 28 h-p\nCharge = 112 + 28 = 140 h-p\nj-p = 140 ÷ 8 = 17,5 j-p"
+     "explication": "Réserve = 92 × 0,1 = 9,2 h-p\nCharge = 92 + 9,2 = 101,2 h-p\nj-p = 101,2 ÷ 8 = 12,65 j-p"
     },
     {
      "type": "CALCUL",
      "examenSeulement": true,
      "difficulte": 3,
-     "enonce": "Charge estimée : 32 h-p. Réserve pour aléas : 10 %.\nCalcule : Jours-personnes (réponse en j-p).",
+     "enonce": "Charge estimée : 84 h-p. Réserve pour aléas : 20 %.\nCalcule : Jours-personnes (réponse en j-p).",
      "reponsesAdmises": [
-      "4.4",
+      "12.6",
       "tolerance=0.01",
       "unite=j-p"
      ],
-     "explication": "Réserve = 32 × 0,1 = 3,2 h-p\nCharge = 32 + 3,2 = 35,2 h-p\nj-p = 35,2 ÷ 8 = 4,4 j-p"
+     "explication": "Réserve = 84 × 0,2 = 16,8 h-p\nCharge = 84 + 16,8 = 100,8 h-p\nj-p = 100,8 ÷ 8 = 12,6 j-p"
     },
     {
      "type": "CALCUL",
      "examenSeulement": true,
      "difficulte": 3,
-     "enonce": "Un budget prévisionnel de 8 100 000 FCFA inclut une réserve de 8 %. Retrouve le coût de base et la réserve.\nCalcule : Réserve (réponse en FCFA).",
+     "enonce": "Un budget prévisionnel de 2 800 000 FCFA inclut une réserve de 12 %. Retrouve le coût de base et la réserve.\nCalcule : Réserve (réponse en FCFA).",
      "reponsesAdmises": [
-      "600000",
+      "300000",
       "tolerance=1",
       "unite=FCFA"
      ],
-     "explication": "Base = 8 100 000 ÷ 1,08 = 7 500 000 FCFA\nRéserve = 8 100 000 − 7 500 000 = 600 000 FCFA\nVérification : 7 500 000 × 0,08 = 600 000"
+     "explication": "Base = 2 800 000 ÷ 1,12 = 2 500 000 FCFA\nRéserve = 2 800 000 − 2 500 000 = 300 000 FCFA\nVérification : 2 500 000 × 0,12 = 300 000"
     },
     {
      "type": "CALCUL",
      "examenSeulement": true,
      "difficulte": 3,
-     "enonce": "Après une marge de 30 %, le débit de dimensionnement vaut 754 Mbit/s. Quel était le trafic de pointe ?\nCalcule : Trafic de pointe (réponse en Mbit/s).",
+     "enonce": "Après une marge de 20 %, le débit de dimensionnement vaut 624 Mbit/s. Quel était le trafic de pointe ?\nCalcule : Trafic de pointe (réponse en Mbit/s).",
      "reponsesAdmises": [
-      "580",
+      "520",
       "tolerance=0.05",
       "unite=Mbit/s"
      ],
-     "explication": "B pointe = 754 ÷ 1,3 = 580 Mbit/s"
+     "explication": "B pointe = 624 ÷ 1,2 = 520 Mbit/s"
     },
     {
      "type": "CALCUL",
      "examenSeulement": true,
      "difficulte": 3,
-     "enonce": "Câble Cat 6A de diamètre 7,2 mm. Un lien permanent mesure 86 m et les cordons totalisent 9 m.\nCalcule : Dépassement du canal (0 si conforme) (réponse en m).",
+     "enonce": "Câble Cat 6A de diamètre 7,2 mm. Un lien permanent mesure 68 m et les cordons totalisent 8 m.\nCalcule : Dépassement du canal (0 si conforme) (réponse en m).",
      "reponsesAdmises": [
       "0",
       "tolerance=0",
       "unite=m"
      ],
-     "explication": "Rayon = 4 × 7,2 = 28,8 mm\nCanal = 86 + 9 = 95 m\nConforme : lien ≤ 90 m et canal ≤ 100 m."
+     "explication": "Rayon = 4 × 7,2 = 28,8 mm\nCanal = 68 + 8 = 76 m\nConforme : lien ≤ 90 m et canal ≤ 100 m."
     },
     {
      "type": "CALCUL",
      "examenSeulement": true,
      "difficulte": 3,
-     "enonce": "Câble Cat 6A de diamètre 7 mm. Un lien permanent mesure 86 m et les cordons totalisent 10 m.\nCalcule : Dépassement du canal (0 si conforme) (réponse en m).",
+     "enonce": "Câble Cat 6A de diamètre 8 mm. Un lien permanent mesure 60 m et les cordons totalisent 11 m.\nCalcule : Dépassement du canal (0 si conforme) (réponse en m).",
      "reponsesAdmises": [
       "0",
       "tolerance=0",
       "unite=m"
      ],
-     "explication": "Rayon = 4 × 7 = 28 mm\nCanal = 86 + 10 = 96 m\nConforme : lien ≤ 90 m et canal ≤ 100 m."
+     "explication": "Rayon = 4 × 8 = 32 mm\nCanal = 60 + 11 = 71 m\nConforme : lien ≤ 90 m et canal ≤ 100 m."
     },
     {
      "type": "CALCUL",
      "examenSeulement": true,
      "difficulte": 3,
-     "enonce": "Données :\n- Câblage : 1 350 000 FCFA\n- Équipements actifs : 1 750 000 FCFA\n- Licences : 200 000 FCFA\n- Prestations : 800 000 FCFA\n- Formation : 300 000 FCFA\n- Coûts récurrents : 580 000 FCFA/an\n- Réserve : 12 % des coûts initiauxCalcule le TCO simplifié sur 4 ans.\nCalcule : 5. TCO sur 4 ans (réponse en FCFA).",
+     "enonce": "Données :\n- Câblage : 1 200 000 FCFA\n- Équipements actifs : 1 850 000 FCFA\n- Licences : 250 000 FCFA\n- Prestations : 550 000 FCFA\n- Formation : 350 000 FCFA\n- Coûts récurrents : 390 000 FCFA/an\n- Réserve : 10 % des coûts initiauxCalcule le TCO simplifié sur 5 ans.\nCalcule : 5. TCO sur 5 ans (réponse en FCFA).",
      "reponsesAdmises": [
-      "7248000",
+      "6570000",
       "tolerance=1",
       "unite=FCFA"
      ],
-     "explication": "Base = 1 350 000 + 1 750 000 + 200 000 + 800 000 + 300 000 = 4 400 000 FCFA\nRéserve = 4 400 000 × 0,12 = 528 000 FCFA\nBudget = 4 400 000 + 528 000 = 4 928 000 FCFA\nRécurrents = 4 × 580 000 = 2 320 000 FCFA\nTCO = 4 928 000 + 2 320 000 = 7 248 000 FCFA\nHypothèses : coûts annuels constants, sans inflation ni remplacement majeur, réserve incluse dans le budget initial."
+     "explication": "Base = 1 200 000 + 1 850 000 + 250 000 + 550 000 + 350 000 = 4 200 000 FCFA\nRéserve = 4 200 000 × 0,1 = 420 000 FCFA\nBudget = 4 200 000 + 420 000 = 4 620 000 FCFA\nRécurrents = 5 × 390 000 = 1 950 000 FCFA\nTCO = 4 620 000 + 1 950 000 = 6 570 000 FCFA\nHypothèses : coûts annuels constants, sans inflation ni remplacement majeur, réserve incluse dans le budget initial."
     },
     {
      "type": "CALCUL",
      "examenSeulement": true,
      "difficulte": 3,
-     "enonce": "Données :\n- Câblage : 1 050 000 FCFA\n- Équipements actifs : 1 700 000 FCFA\n- Licences : 400 000 FCFA\n- Prestations : 900 000 FCFA\n- Formation : 400 000 FCFA\n- Coûts récurrents : 490 000 FCFA/an\n- Réserve : 10 % des coûts initiauxCalcule le TCO simplifié sur 5 ans.\nCalcule : 5. TCO sur 5 ans (réponse en FCFA).",
+     "enonce": "Données :\n- Câblage : 1 150 000 FCFA\n- Équipements actifs : 1 650 000 FCFA\n- Licences : 400 000 FCFA\n- Prestations : 900 000 FCFA\n- Formation : 250 000 FCFA\n- Coûts récurrents : 460 000 FCFA/an\n- Réserve : 12 % des coûts initiauxCalcule le TCO simplifié sur 3 ans.\nCalcule : 5. TCO sur 3 ans (réponse en FCFA).",
      "reponsesAdmises": [
-      "7345000",
+      "6252000",
       "tolerance=1",
       "unite=FCFA"
      ],
-     "explication": "Base = 1 050 000 + 1 700 000 + 400 000 + 900 000 + 400 000 = 4 450 000 FCFA\nRéserve = 4 450 000 × 0,1 = 445 000 FCFA\nBudget = 4 450 000 + 445 000 = 4 895 000 FCFA\nRécurrents = 5 × 490 000 = 2 450 000 FCFA\nTCO = 4 895 000 + 2 450 000 = 7 345 000 FCFA\nHypothèses : coûts annuels constants, sans inflation ni remplacement majeur, réserve incluse dans le budget initial."
+     "explication": "Base = 1 150 000 + 1 650 000 + 400 000 + 900 000 + 250 000 = 4 350 000 FCFA\nRéserve = 4 350 000 × 0,12 = 522 000 FCFA\nBudget = 4 350 000 + 522 000 = 4 872 000 FCFA\nRécurrents = 3 × 460 000 = 1 380 000 FCFA\nTCO = 4 872 000 + 1 380 000 = 6 252 000 FCFA\nHypothèses : coûts annuels constants, sans inflation ni remplacement majeur, réserve incluse dans le budget initial."
     }
    ]
   }

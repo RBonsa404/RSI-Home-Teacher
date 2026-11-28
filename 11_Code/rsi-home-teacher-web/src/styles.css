@@ -583,3 +583,25 @@ input[type=range]{accent-color:#2563eb;width:100%}
 .apk span{display:flex;flex-direction:column;line-height:1.25}
 .apk b{font-size:14px}
 .apk small{font-size:12px;opacity:.8}
+
+/* ================================================================ mes espaces (profil) */
+.lien-espace{gap:12px;color:var(--fg);font-size:14px;font-weight:600}
+.lien-espace:hover{color:var(--accent-text)}
+
+/* ================================================================ visite guidée */
+.visite{position:fixed;inset:0;z-index:200}
+.visite-voile{position:absolute;inset:0;background:rgba(7,14,31,.6)}
+.visite-trou{position:fixed;border-radius:14px;box-shadow:0 0 0 9999px rgba(7,14,31,.6),0 0 0 3px #fbbf24;transition:all .25s ease;pointer-events:none}
+.visite-carte{position:fixed;width:min(340px,calc(100vw - 24px));background:var(--surface);color:var(--fg);border-radius:18px;padding:16px 18px;box-shadow:0 20px 50px rgba(0,0,0,.35);border:1px solid var(--line);transition:top .25s ease,left .25s ease}
+.visite-carte.centre{top:50%;left:50%;transform:translate(-50%,-50%);width:min(420px,calc(100vw - 32px))}
+.visite-tete{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.visite-tete small{flex:1;color:var(--muted);font-weight:600;font-size:12px}
+.visite-ic{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:var(--accent-soft);color:var(--accent-text);flex:none}
+.visite-x{background:none;border:0;color:var(--muted);cursor:pointer;padding:4px;border-radius:8px}
+.visite-x:hover{background:var(--hover)}
+.visite-carte h3{margin:0 0 6px;font-size:17px}
+.visite-carte p{margin:0;color:var(--fg-2);font-size:14px;line-height:1.55}
+.visite-points{display:flex;gap:5px;margin:14px 0 12px;flex-wrap:wrap}
+.visite-points i{width:7px;height:7px;border-radius:50%;background:var(--line-2)}
+.visite-points i.on{background:var(--accent);width:18px;border-radius:99px}
+.visite-actions{display:flex;justify-content:space-between;gap:10px}

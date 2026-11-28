@@ -7,12 +7,13 @@ import { Api } from '../core/api';
 import { Icone } from '../shared/icone';
 import { BoutonTheme } from '../shared/bouton-theme';
 import { PiedDePage } from '../shared/pied-de-page';
+import { Visite, VisiteGuidee } from '../shared/visite';
 
 interface Lien { chemin: string; icone: string; libelle: string; }
 
 @Component({
   selector: 'ht-shell',
-  imports: [RouterOutlet, RouterLink, RouterLinkActive, Icone, BoutonTheme, PiedDePage],
+  imports: [RouterOutlet, RouterLink, RouterLinkActive, Icone, BoutonTheme, PiedDePage, VisiteGuidee],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
   <div class="shell">
@@ -51,10 +52,12 @@ interface Lien { chemin: string; icone: string; libelle: string; }
         }
       </nav>
     </div>
-  </div>`,
+  </div>
+  <ht-visite />`,
 })
 export class Shell {
   readonly session = inject(Session);
+  private visite = inject(Visite);
   private api = inject(Api);
   private router = inject(Router);
   private titleService = inject(Title);
@@ -86,6 +89,8 @@ export class Shell {
   constructor() {
     this.router.events.pipe(filter(e => e instanceof NavigationEnd)).subscribe(() => this.majTitre());
     queueMicrotask(() => this.majTitre());
+    // Visite guidée au premier passage de chaque compte (web et application).
+    setTimeout(() => this.visite.proposer(), 300);
   }
 
   private majTitre() {

@@ -180,8 +180,9 @@ Cocher chaque ligne en mode recette avant toute mise en ligne.
 | 8 | Se déconnecter, puis « Mot de passe oublié » | saisir `secretariat@informatique.ist-club.bf` | le lien de réinitialisation s'affiche dans la fenêtre de l'API (en ligne, il part par courriel) |
 | 9 | Se connecter avec `dsi@informatique.ist-club.bf` | | « Administration » visible, « Atelier de contenu » absent |
 | 10 | Thème | bouton Thème sombre | tout reste lisible ; le choix est gardé au rechargement |
+| 11 | Première connexion d'un compte | se connecter avec un compte jamais utilisé | la visite guidée se lance ; « Mon profil » > **Revoir la visite guidée** la relance |
 
-**Vérification** : les dix lignes sont conformes.
+**Vérification** : les onze lignes sont conformes.
 
 ---
 

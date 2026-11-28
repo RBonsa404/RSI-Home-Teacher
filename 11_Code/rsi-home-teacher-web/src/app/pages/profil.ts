@@ -1,16 +1,17 @@
 import { ChangeDetectionStrategy, Component, OnInit, inject, input, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { Router } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
 import { Api, messageErreur } from '../core/api';
 import { Session } from '../core/session';
 import { Creneau } from '../core/types';
 import { NOMS_JOURS } from '../core/format';
 import { Icone } from '../shared/icone';
 import { Notifier } from '../shared/toasts';
+import { Visite } from '../shared/visite';
 
 @Component({
   selector: 'ht-profil',
-  imports: [FormsModule, Icone],
+  imports: [FormsModule, RouterLink, Icone],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
   @if (bienvenue()) { <div class="alerte" style="margin-bottom:16px;background:var(--accent-soft);color:var(--accent-text)"><ht-icone nom="spark" />Bienvenue camarade. Dis-nous quand tu es libre : ton plan de révision en dépend.</div> }
@@ -43,6 +44,16 @@ import { Notifier } from '../shared/toasts';
           <div class="list-row"><span style="flex:1;font-size:14px">Afficher mon nom au classement</span><span class="toggle" role="switch" [class.off]="p.masqueClassement" (click)="masquer(!p.masqueClassement)"></span></div>
         </div>
       }
+      <div class="card"><h3>Mes espaces</h3>
+        <a class="list-row lien-espace" routerLink="/carnet"><ht-icone nom="note" [taille]="18" /><span style="flex:1">Carnet d'erreurs</span><ht-icone nom="right" [taille]="16" /></a>
+        <a class="list-row lien-espace" routerLink="/cartes"><ht-icone nom="layers" [taille]="18" /><span style="flex:1">Cartes à revoir</span><ht-icone nom="right" [taille]="16" /></a>
+        <a class="list-row lien-espace" routerLink="/classement"><ht-icone nom="trophy" [taille]="18" /><span style="flex:1">Classement de la promo</span><ht-icone nom="right" [taille]="16" /></a>
+        <a class="list-row lien-espace" routerLink="/notifications"><ht-icone nom="bell" [taille]="18" /><span style="flex:1">Notifications</span><ht-icone nom="right" [taille]="16" /></a>
+        @if (session.a('DELEGUE') || session.a('ADMIN')) { <a class="list-row lien-espace" routerLink="/delegue"><ht-icone nom="users" [taille]="18" /><span style="flex:1">Espace délégué</span><ht-icone nom="right" [taille]="16" /></a> }
+        @if (session.a('CONTRIBUTEUR')) { <a class="list-row lien-espace" routerLink="/atelier"><ht-icone nom="pen" [taille]="18" /><span style="flex:1">Atelier de contenu</span><ht-icone nom="right" [taille]="16" /></a> }
+        @if (session.a('ADMIN')) { <a class="list-row lien-espace" routerLink="/admin"><ht-icone nom="chart" [taille]="18" /><span style="flex:1">Administration</span><ht-icone nom="right" [taille]="16" /></a> }
+        <button class="list-row lien-espace" style="width:100%;background:none;border:0;text-align:left;cursor:pointer" (click)="visite.demarrer()"><ht-icone nom="spark" [taille]="18" /><span style="flex:1">Revoir la visite guidée</span><ht-icone nom="right" [taille]="16" /></button>
+      </div>
       <a class="club-card" href="https://informatique.ist-club.bf" target="_blank" rel="noopener"><img src="img/club.png" alt="">
         <div style="flex:1"><b style="font-size:14px">Rejoindre le Club Informatique</b><div class="muted" style="font-size:12.5px">Formations, hackathons, projets</div></div><ht-icone nom="right" /></a>
       <button class="btn btn-o" (click)="session.deconnexion()"><ht-icone nom="logout" [taille]="16" /> Se déconnecter</button>
@@ -55,6 +66,7 @@ export class Profil implements OnInit {
   private router = inject(Router);
   private notifier = inject(Notifier);
   readonly session = inject(Session);
+  readonly visite = inject(Visite);
   readonly bienvenue = input<string>('');
   readonly noms = NOMS_JOURS;
   readonly creneaux = signal<Creneau[]>([]);
