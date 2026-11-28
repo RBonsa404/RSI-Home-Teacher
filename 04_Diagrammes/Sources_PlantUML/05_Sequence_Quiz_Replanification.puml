@@ -1,0 +1,27 @@
+@startuml
+!include _style.iuml
+title Fin de quiz et replanification
+actor "Étudiant" as E
+participant "Application" as F
+participant "TentativeController" as C
+participant "ServiceCorrection" as SC
+participant "ServiceProgression" as SP
+participant "Planificateur" as P
+E -> F : termine le quiz du niveau 3
+F -> C : POST /api/v1/tentatives/{id}/terminer
+C -> SC : corriger(tentative)
+SC -> SC : compare chaque réponse au corrigé
+SC -> SP : ajoute les erreurs au carnet
+SC --> C : score
+C -> SP : mettreAJour(niveau, score)
+alt score < 70 %
+  SP -> SP : maîtrise 2 (en cours)
+  SP -> P : ajouterSeanceDeReprise(niveau)
+else score >= 70 %
+  SP -> SP : maîtrise 3, niveau suivant débloqué
+  SP -> SP : +30 XP, série, badges
+  SP -> P : recalculer(plan)
+end
+C --> F : résultat, corrections, plan à jour
+F --> E : message adapté au score
+@enduml

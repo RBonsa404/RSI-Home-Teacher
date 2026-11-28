@@ -1,0 +1,13 @@
+# Systeme
+.DS_Store
+Thumbs.db
+desktop.ini
+~$*
+
+# Editeurs
+.idea/
+*.iml
+
+# Base locale de developpement
+11_Code/.pgdata/
+*.log

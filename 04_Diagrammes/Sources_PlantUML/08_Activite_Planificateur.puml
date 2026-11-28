@@ -1,0 +1,23 @@
+@startuml
+!include _style.iuml
+title Algorithme du planificateur
+start
+:Charger les devoirs à venir (45 jours au plus);
+:Calculer la capacité de chaque jour;
+:Réserver J-2 (examen blanc) et J-1 (veille);
+:Calculer le travail restant par devoir;
+repeat :Jour suivant;
+  :Calculer la priorité de chaque devoir;
+  while (Capacité restante >= 15 min ?) is (oui)
+    :Prendre le devoir le plus prioritaire;
+    :Placer une séance de 15 à 45 min;
+  endwhile (non)
+  :Ajouter les cartes dues du jour;
+repeat while (Jours restants ?) is (oui)
+if (Reste du travail après J-3 ?) then (oui)
+  :Alerte « temps insuffisant », plan compressé;
+endif
+:Estimer la préparation à J-1 et enregistrer;
+:Programmer les rappels du jour;
+stop
+@enduml

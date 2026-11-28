@@ -1,0 +1,33 @@
+@startuml
+!include _style.iuml
+title Génération du plan de révision
+actor "Étudiant" as E
+participant "Application (Angular)" as F
+participant "PlanController" as C
+participant "Planificateur" as P
+participant "Dépôts JPA" as R
+database "PostgreSQL" as DB
+E -> F : touche « Créer mon plan »
+F -> C : POST /api/v1/devoirs/{id}/plan
+C -> P : generer(utilisateur, devoir)
+P -> R : devoirs à venir, modules, niveaux
+R -> DB : SELECT
+DB --> R : lignes
+P -> R : progression, disponibilités, emploi du temps
+R --> P : données de l'étudiant
+P -> P : capacité libre de chaque jour
+P -> P : réserve J-2 (examen blanc) et J-1 (veille)
+P -> P : priorité = coef x (0,6 urgence + 0,4 faiblesse)
+loop chaque jour jusqu'au devoir
+  P -> P : place les niveaux, blocs de 15 min
+  P -> P : ajoute les cartes à revoir
+end
+P -> P : estime la préparation à J-1
+P -> R : enregistre plan et séances (transaction)
+R -> DB : INSERT plan_revision, seance
+opt capacité insuffisante
+  P --> C : alerte « temps insuffisant »
+end
+C --> F : 201 PlanDto
+F --> E : calendrier des séances, préparation estimée
+@enduml

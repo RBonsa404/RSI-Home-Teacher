@@ -1,0 +1,615 @@
+openapi: 3.1.0
+info:
+  title: RSI Home Teacher API
+  version: 1.0.0
+  description: |
+    Contrat de l'API REST de RSI Home Teacher, projet du Club Informatique de l'IST.
+    Toutes les routes sont préfixées par /api/v1. Les dates sont en ISO 8601, fuseau Africa/Ouagadougou (UTC).
+    Authentification : jeton d'accès JWT (15 min) dans l'en-tête Authorization, jeton de
+    rafraîchissement dans un cookie httpOnly, Secure, SameSite=Strict.
+    Les erreurs suivent le format Problem Details (RFC 9457).
+  contact:
+    name: Club Informatique de l'IST
+    url: https://informatique.ist-club.bf
+servers:
+  - url: https://api-teacher.informatique.ist-club.bf/api/v1
+    description: Production
+  - url: http://localhost:8080/api/v1
+    description: Développement local
+tags:
+  - name: Authentification
+  - name: Moi
+  - name: Calendrier
+  - name: Modules
+  - name: Apprentissage
+  - name: Plans
+  - name: Motivation
+  - name: Notifications
+  - name: Atelier
+  - name: Administration
+  - name: Interne
+security:
+  - jwt: []
+
+paths:
+  /auth/inscription:
+    post:
+      tags: [Authentification]
+      summary: Créer un compte avec le code d'invitation de la promo
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/DemandeInscription' }
+      responses:
+        '201': { description: Compte créé, e-mail de confirmation envoyé }
+        '409': { $ref: '#/components/responses/Conflit' }
+        '422': { $ref: '#/components/responses/Invalide' }
+  /auth/confirmer:
+    post:
+      tags: [Authentification]
+      summary: Confirmer l'adresse e-mail
+      security: []
+      requestBody:
+        content:
+          application/json:
+            schema: { type: object, required: [jeton], properties: { jeton: { type: string } } }
+      responses:
+        '200': { $ref: '#/components/responses/Session' }
+        '410': { description: Lien expiré }
+  /auth/connexion:
+    post:
+      tags: [Authentification]
+      summary: Se connecter
+      security: []
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [email, motDePasse]
+              properties:
+                email: { type: string, format: email }
+                motDePasse: { type: string, minLength: 8 }
+      responses:
+        '200': { $ref: '#/components/responses/Session' }
+        '401': { $ref: '#/components/responses/NonAuthentifie' }
+        '429': { description: Trop de tentatives, réessayer dans 15 minutes }
+  /auth/rafraichir:
+    post:
+      tags: [Authentification]
+      summary: Obtenir un nouveau jeton d'accès (rotation du cookie)
+      security: []
+      responses:
+        '200': { $ref: '#/components/responses/Session' }
+        '401': { $ref: '#/components/responses/NonAuthentifie' }
+  /auth/deconnexion:
+    post:
+      tags: [Authentification]
+      summary: Révoquer la session de cet appareil
+      responses: { '204': { description: Déconnecté } }
+  /auth/mot-de-passe/oubli:
+    post:
+      tags: [Authentification]
+      summary: Recevoir un lien de réinitialisation
+      security: []
+      requestBody:
+        content: { application/json: { schema: { type: object, properties: { email: { type: string, format: email } } } } }
+      responses: { '202': { description: Toujours 202, que l'adresse existe ou non } }
+  /auth/mot-de-passe/reinitialiser:
+    post:
+      tags: [Authentification]
+      summary: Choisir un nouveau mot de passe
+      security: []
+      requestBody:
+        content: { application/json: { schema: { type: object, properties: { jeton: { type: string }, motDePasse: { type: string, minLength: 8 } } } } }
+      responses: { '204': { description: Mot de passe changé, sessions révoquées } }
+
+  /moi:
+    get:
+      tags: [Moi]
+      summary: Profil de l'utilisateur connecté
+      responses:
+        '200': { content: { application/json: { schema: { $ref: '#/components/schemas/Profil' } } }, description: OK }
+    patch:
+      tags: [Moi]
+      summary: Modifier nom, prénom, thème
+      responses: { '200': { description: OK } }
+    delete:
+      tags: [Moi]
+      summary: Supprimer son compte et ses données
+      responses: { '204': { description: Supprimé } }
+  /moi/preferences:
+    put:
+      tags: [Moi]
+      summary: Temps par jour, heure de rappel, jours de repos
+      requestBody:
+        content: { application/json: { schema: { $ref: '#/components/schemas/Preferences' } } }
+      responses: { '200': { description: OK, plans recalculés } }
+  /moi/disponibilites:
+    get:
+      tags: [Moi]
+      summary: Créneaux libres de la semaine type
+      responses:
+        '200': { description: OK, content: { application/json: { schema: { type: array, items: { $ref: '#/components/schemas/Creneau' } } } } }
+    put:
+      tags: [Moi]
+      summary: Remplacer les créneaux libres
+      requestBody:
+        content: { application/json: { schema: { type: array, items: { $ref: '#/components/schemas/Creneau' } } } }
+      responses: { '200': { description: OK, plans recalculés } }
+  /moi/export:
+    get:
+      tags: [Moi]
+      summary: Télécharger toutes ses données (JSON)
+      responses: { '200': { description: Archive JSON } }
+
+  /promotions/{promotionId}/matieres:
+    parameters: [ { $ref: '#/components/parameters/PromotionId' } ]
+    get:
+      tags: [Calendrier]
+      summary: Matières de la promo
+      responses: { '200': { description: OK } }
+    post:
+      tags: [Calendrier]
+      summary: Ajouter une matière (délégué)
+      responses: { '201': { description: Créée }, '403': { $ref: '#/components/responses/Interdit' } }
+  /devoirs:
+    get:
+      tags: [Calendrier]
+      summary: Devoirs à venir de ma promo
+      parameters:
+        - { name: depuis, in: query, schema: { type: string, format: date } }
+        - { name: jusqua, in: query, schema: { type: string, format: date } }
+      responses:
+        '200': { description: OK, content: { application/json: { schema: { type: array, items: { $ref: '#/components/schemas/Devoir' } } } } }
+    post:
+      tags: [Calendrier]
+      summary: Programmer un devoir (délégué)
+      requestBody:
+        content: { application/json: { schema: { $ref: '#/components/schemas/DevoirSaisie' } } }
+      responses: { '201': { description: Créé, étudiants prévenus }, '403': { $ref: '#/components/responses/Interdit' } }
+  /devoirs/{devoirId}:
+    parameters: [ { $ref: '#/components/parameters/DevoirId' } ]
+    put:
+      tags: [Calendrier]
+      summary: Déplacer ou modifier un devoir (délégué)
+      responses: { '200': { description: OK, plans recalculés, étudiants prévenus } }
+    delete:
+      tags: [Calendrier]
+      summary: Annuler un devoir (délégué)
+      responses: { '204': { description: Annulé } }
+  /devoirs/import:
+    post:
+      tags: [Calendrier]
+      summary: Importer un calendrier (CSV ou iCal)
+      requestBody:
+        content: { multipart/form-data: { schema: { type: object, properties: { fichier: { type: string, format: binary } } } } }
+      responses: { '200': { description: Rapport d'import (créés, ignorés, erreurs par ligne) } }
+  /emploi-du-temps:
+    get:
+      tags: [Calendrier]
+      summary: Emploi du temps de ma promo
+      responses: { '200': { description: OK } }
+  /emploi-du-temps/creneaux:
+    post:
+      tags: [Calendrier]
+      summary: Ajouter un créneau de cours (délégué)
+      responses: { '201': { description: Créé } }
+  /emploi-du-temps/creneaux/{creneauId}:
+    parameters: [ { name: creneauId, in: path, required: true, schema: { type: string, format: uuid } } ]
+    put: { tags: [Calendrier], summary: Modifier un créneau, responses: { '200': { description: OK } } }
+    delete: { tags: [Calendrier], summary: Supprimer un créneau, responses: { '204': { description: Supprimé } } }
+
+  /modules:
+    get:
+      tags: [Modules]
+      summary: Modules publiés pour ma promo, avec ma progression
+      responses:
+        '200': { description: OK, content: { application/json: { schema: { type: array, items: { $ref: '#/components/schemas/ModuleResume' } } } } }
+  /modules/{moduleId}:
+    parameters: [ { $ref: '#/components/parameters/ModuleId' } ]
+    get:
+      tags: [Modules]
+      summary: Parcours du module (niveaux et état de chacun)
+      responses: { '200': { description: OK, content: { application/json: { schema: { $ref: '#/components/schemas/Parcours' } } } } }
+  /modules/{moduleId}/paquet-hors-ligne:
+    parameters: [ { $ref: '#/components/parameters/ModuleId' } ]
+    get:
+      tags: [Modules]
+      summary: Tout le contenu du module en un seul paquet, pour le mode hors ligne
+      responses: { '200': { description: OK, headers: { ETag: { schema: { type: string } } } } }
+  /niveaux/{niveauId}:
+    parameters: [ { $ref: '#/components/parameters/NiveauId' } ]
+    get:
+      tags: [Modules]
+      summary: Fiche, cartes et questions d'un niveau (sans les corrigés)
+      responses: { '200': { description: OK }, '423': { description: Niveau encore verrouillé } }
+  /niveaux/{niveauId}/fiche-lue:
+    parameters: [ { $ref: '#/components/parameters/NiveauId' } ]
+    post: { tags: [Apprentissage], summary: Marquer la fiche comme lue, responses: { '204': { description: OK } } }
+  /ressources/{ressourceId}/fichier:
+    parameters: [ { name: ressourceId, in: path, required: true, schema: { type: string, format: uuid } } ]
+    get: { tags: [Modules], summary: Télécharger un document du cours (inscrits seulement), responses: { '302': { description: Lien signé de courte durée } } }
+
+  /niveaux/{niveauId}/tentatives:
+    parameters: [ { $ref: '#/components/parameters/NiveauId' } ]
+    post:
+      tags: [Apprentissage]
+      summary: Commencer un quiz
+      responses: { '201': { description: Tentative et questions tirées au sort } }
+  /modules/{moduleId}/examens-blancs:
+    parameters: [ { $ref: '#/components/parameters/ModuleId' } ]
+    post:
+      tags: [Apprentissage]
+      summary: Commencer un examen blanc chronométré
+      responses: { '201': { description: Tentative, durée, questions } }
+  /tentatives/{tentativeId}/terminer:
+    parameters: [ { name: tentativeId, in: path, required: true, schema: { type: string, format: uuid } } ]
+    post:
+      tags: [Apprentissage]
+      summary: Envoyer les réponses et obtenir la correction
+      requestBody:
+        content: { application/json: { schema: { type: array, items: { $ref: '#/components/schemas/Reponse' } } } }
+      responses: { '200': { description: OK, content: { application/json: { schema: { $ref: '#/components/schemas/ResultatTentative' } } } } }
+  /cartes/a-revoir:
+    get:
+      tags: [Apprentissage]
+      summary: Cartes dues aujourd'hui (tous modules)
+      parameters: [ { name: limite, in: query, schema: { type: integer, default: 30 } } ]
+      responses: { '200': { description: OK } }
+  /cartes/{flashcardId}/revision:
+    parameters: [ { name: flashcardId, in: path, required: true, schema: { type: string, format: uuid } } ]
+    post:
+      tags: [Apprentissage]
+      summary: Enregistrer le résultat d'une carte (Leitner)
+      requestBody:
+        content: { application/json: { schema: { type: object, properties: { resultat: { type: string, enum: [SU, HESITE, RATE] } } } } }
+      responses: { '200': { description: Nouvelle boîte et prochaine date } }
+  /synchronisation:
+    post:
+      tags: [Apprentissage]
+      summary: Envoyer les actions faites hors ligne (cartes, fiches, quiz)
+      responses: { '200': { description: Actions acceptées et rejetées } }
+  /carnet-erreurs:
+    get:
+      tags: [Apprentissage]
+      summary: Questions ratées, regroupées par module et par niveau
+      responses: { '200': { description: OK } }
+
+  /aujourdhui:
+    get:
+      tags: [Plans]
+      summary: Séances du jour, cartes dues, prochain devoir, message du jour
+      responses: { '200': { description: OK, content: { application/json: { schema: { $ref: '#/components/schemas/Aujourdhui' } } } } }
+  /devoirs/{devoirId}/plan:
+    parameters: [ { $ref: '#/components/parameters/DevoirId' } ]
+    post:
+      tags: [Plans]
+      summary: Générer mon plan pour ce devoir
+      responses: { '201': { description: OK, content: { application/json: { schema: { $ref: '#/components/schemas/Plan' } } } } }
+  /plans:
+    get: { tags: [Plans], summary: Mes plans actifs, responses: { '200': { description: OK } } }
+  /plans/{planId}:
+    parameters: [ { $ref: '#/components/parameters/PlanId' } ]
+    get: { tags: [Plans], summary: Détail d'un plan, responses: { '200': { description: OK } } }
+  /plans/{planId}/recalculer:
+    parameters: [ { $ref: '#/components/parameters/PlanId' } ]
+    post: { tags: [Plans], summary: Recalculer à la demande, responses: { '200': { description: Nouvelle version du plan } } }
+  /plans/{planId}/calendrier.ics:
+    parameters: [ { $ref: '#/components/parameters/PlanId' } ]
+    get: { tags: [Plans], summary: Export iCal à ajouter à l'agenda du téléphone, responses: { '200': { description: text/calendar } } }
+  /seances/{seanceId}:
+    parameters: [ { name: seanceId, in: path, required: true, schema: { type: string, format: uuid } } ]
+    patch:
+      tags: [Plans]
+      summary: Commencer, terminer ou reporter une séance
+      requestBody:
+        content: { application/json: { schema: { type: object, properties: { action: { type: string, enum: [COMMENCER, TERMINER, REPORTER] } } } } }
+      responses: { '200': { description: OK } }
+  /devoirs/{devoirId}/note:
+    parameters: [ { $ref: '#/components/parameters/DevoirId' } ]
+    put:
+      tags: [Plans]
+      summary: Déclarer sa note (facultatif, anonymisée dans les statistiques)
+      responses: { '204': { description: OK } }
+
+  /classement:
+    get:
+      tags: [Motivation]
+      summary: Classement de la promo
+      parameters:
+        - { name: periode, in: query, schema: { type: string, enum: [SEMAINE, MOIS, ANNEE], default: SEMAINE } }
+        - { name: module, in: query, schema: { type: string, format: uuid } }
+      responses: { '200': { description: OK } }
+  /moi/badges:
+    get: { tags: [Motivation], summary: Badges obtenus et à obtenir, responses: { '200': { description: OK } } }
+
+  /notifications:
+    get: { tags: [Notifications], summary: Centre de notifications, responses: { '200': { description: OK } } }
+  /notifications/{notificationId}/lue:
+    parameters: [ { name: notificationId, in: path, required: true, schema: { type: string, format: uuid } } ]
+    post: { tags: [Notifications], summary: Marquer comme lue, responses: { '204': { description: OK } } }
+  /push/cle-publique:
+    get: { tags: [Notifications], summary: Clé publique VAPID, security: [], responses: { '200': { description: OK } } }
+  /push/abonnements:
+    post:
+      tags: [Notifications]
+      summary: Enregistrer l'abonnement push de cet appareil
+      requestBody:
+        content: { application/json: { schema: { $ref: '#/components/schemas/AbonnementPush' } } }
+      responses: { '201': { description: OK } }
+  /signalements:
+    post:
+      tags: [Notifications]
+      summary: Signaler une erreur sur une fiche, une carte ou une question
+      responses: { '201': { description: Merci, transmis aux contributeurs } }
+
+  /atelier/modules:
+    get: { tags: [Atelier], summary: Mes modules et ceux à relire, responses: { '200': { description: OK } } }
+    post: { tags: [Atelier], summary: Créer un module vide, responses: { '201': { description: OK } } }
+  /atelier/modules/import:
+    post:
+      tags: [Atelier]
+      summary: Importer un module complet (format JSON documenté)
+      requestBody:
+        content: { application/json: { schema: { $ref: '#/components/schemas/ModuleImport' } } }
+      responses: { '201': { description: Créé en brouillon }, '422': { $ref: '#/components/responses/Invalide' } }
+  /atelier/modules/{moduleId}:
+    parameters: [ { $ref: '#/components/parameters/ModuleId' } ]
+    get: { tags: [Atelier], summary: Module complet avec corrigés, responses: { '200': { description: OK } } }
+    put: { tags: [Atelier], summary: Modifier un module en brouillon, responses: { '200': { description: OK }, '409': { description: Module publié, créer une nouvelle version } } }
+  /atelier/modules/{moduleId}/soumettre:
+    parameters: [ { $ref: '#/components/parameters/ModuleId' } ]
+    post: { tags: [Atelier], summary: Envoyer en relecture, responses: { '200': { description: OK } } }
+  /atelier/modules/{moduleId}/relectures:
+    parameters: [ { $ref: '#/components/parameters/ModuleId' } ]
+    post: { tags: [Atelier], summary: Approuver ou demander des corrections, responses: { '201': { description: OK } } }
+  /atelier/modules/{moduleId}/publier:
+    parameters: [ { $ref: '#/components/parameters/ModuleId' } ]
+    post: { tags: [Atelier], summary: Publier (administrateur), responses: { '200': { description: OK }, '409': { description: Relecture incomplète } } }
+  /atelier/modules/{moduleId}/nouvelle-version:
+    parameters: [ { $ref: '#/components/parameters/ModuleId' } ]
+    post: { tags: [Atelier], summary: Copier un module publié en brouillon, responses: { '201': { description: OK } } }
+  /atelier/niveaux/{niveauId}:
+    parameters: [ { $ref: '#/components/parameters/NiveauId' } ]
+    put: { tags: [Atelier], summary: Modifier fiche, cartes et questions d'un niveau, responses: { '200': { description: OK } } }
+  /atelier/signalements:
+    get: { tags: [Atelier], summary: Signalements ouverts, responses: { '200': { description: OK } } }
+
+  /admin/utilisateurs:
+    get:
+      tags: [Administration]
+      summary: Rechercher des comptes
+      parameters:
+        - { name: q, in: query, schema: { type: string } }
+        - { name: page, in: query, schema: { type: integer, default: 0 } }
+      responses: { '200': { description: Page de comptes } }
+  /admin/utilisateurs/{utilisateurId}/roles:
+    parameters: [ { name: utilisateurId, in: path, required: true, schema: { type: string, format: uuid } } ]
+    put: { tags: [Administration], summary: Attribuer les rôles (deux délégués au plus par promo), responses: { '200': { description: OK }, '409': { description: Limite de délégués atteinte } } }
+  /admin/promotions:
+    get: { tags: [Administration], summary: Promotions, responses: { '200': { description: OK } } }
+    post: { tags: [Administration], summary: Créer une promotion, responses: { '201': { description: OK } } }
+  /admin/promotions/{promotionId}/code:
+    parameters: [ { $ref: '#/components/parameters/PromotionId' } ]
+    post: { tags: [Administration], summary: Régénérer le code d'invitation, responses: { '200': { description: OK } } }
+  /admin/statistiques:
+    get: { tags: [Administration], summary: Indicateurs du cahier des charges, responses: { '200': { description: OK, content: { application/json: { schema: { $ref: '#/components/schemas/Statistiques' } } } } } }
+  /admin/journal:
+    get: { tags: [Administration], summary: Journal d'audit, responses: { '200': { description: OK } } }
+
+  /interne/taches:
+    post:
+      tags: [Interne]
+      summary: Exécuter les tâches planifiées (appelé par le cron cPanel)
+      security: [ { jetonService: [] } ]
+      responses: { '204': { description: OK }, '401': { $ref: '#/components/responses/NonAuthentifie' } }
+  /interne/sante:
+    get: { tags: [Interne], summary: État de l'API et de la base, security: [], responses: { '200': { description: OK } } }
+
+components:
+  securitySchemes:
+    jwt: { type: http, scheme: bearer, bearerFormat: JWT }
+    jetonService: { type: apiKey, in: header, name: X-Jeton-Taches }
+  parameters:
+    PromotionId: { name: promotionId, in: path, required: true, schema: { type: string, format: uuid } }
+    DevoirId: { name: devoirId, in: path, required: true, schema: { type: string, format: uuid } }
+    ModuleId: { name: moduleId, in: path, required: true, schema: { type: string, format: uuid } }
+    NiveauId: { name: niveauId, in: path, required: true, schema: { type: string, format: uuid } }
+    PlanId: { name: planId, in: path, required: true, schema: { type: string, format: uuid } }
+  responses:
+    Session:
+      description: Jeton d'accès ; le cookie de rafraîchissement est posé par l'en-tête Set-Cookie
+      content: { application/json: { schema: { $ref: '#/components/schemas/Session' } } }
+    NonAuthentifie: { description: Non authentifié, content: { application/problem+json: { schema: { $ref: '#/components/schemas/Probleme' } } } }
+    Interdit: { description: Rôle insuffisant, content: { application/problem+json: { schema: { $ref: '#/components/schemas/Probleme' } } } }
+    Conflit: { description: Conflit, content: { application/problem+json: { schema: { $ref: '#/components/schemas/Probleme' } } } }
+    Invalide: { description: Données invalides, content: { application/problem+json: { schema: { $ref: '#/components/schemas/Probleme' } } } }
+  schemas:
+    Probleme:
+      type: object
+      properties:
+        type: { type: string }
+        title: { type: string, example: Code d'invitation inconnu }
+        status: { type: integer }
+        detail: { type: string, example: Vérifie le code auprès de ton délégué. }
+        erreurs: { type: object, additionalProperties: { type: string } }
+    DemandeInscription:
+      type: object
+      required: [nom, prenom, email, motDePasse, codeInvitation]
+      properties:
+        nom: { type: string, maxLength: 80 }
+        prenom: { type: string, maxLength: 80 }
+        email: { type: string, format: email }
+        motDePasse: { type: string, minLength: 8 }
+        codeInvitation: { type: string, example: RSI-L3-2026 }
+    Session:
+      type: object
+      properties:
+        jetonAcces: { type: string }
+        expireDans: { type: integer, example: 900 }
+        profil: { $ref: '#/components/schemas/Profil' }
+    Profil:
+      type: object
+      properties:
+        id: { type: string, format: uuid }
+        nom: { type: string }
+        prenom: { type: string }
+        email: { type: string }
+        roles: { type: array, items: { type: string, enum: [ETUDIANT, DELEGUE, CONTRIBUTEUR, ADMIN] } }
+        promotion: { type: object, properties: { id: { type: string }, libelle: { type: string } } }
+        xpTotal: { type: integer }
+        serieJours: { type: integer }
+        membreClub: { type: boolean }
+    Preferences:
+      type: object
+      properties:
+        minutesParJour: { type: integer, minimum: 15, maximum: 240, example: 45 }
+        heureRappel: { type: string, example: '18:00' }
+        joursRepos: { type: array, items: { type: integer, minimum: 1, maximum: 7 } }
+        notifications: { type: boolean }
+    Creneau:
+      type: object
+      properties:
+        jour: { type: integer, minimum: 1, maximum: 7 }
+        heureDebut: { type: string, example: '19:00' }
+        heureFin: { type: string, example: '20:30' }
+    Devoir:
+      type: object
+      properties:
+        id: { type: string, format: uuid }
+        matiere: { type: object, properties: { id: { type: string }, intitule: { type: string }, couleur: { type: string } } }
+        type: { type: string, enum: [DEVOIR, EXAMEN, TP_NOTE, RATTRAPAGE] }
+        debut: { type: string, format: date-time }
+        dureeMinutes: { type: integer }
+        salle: { type: string }
+        coefficient: { type: integer }
+        statut: { type: string, enum: [PROGRAMME, DEPLACE, ANNULE, PASSE] }
+        joursRestants: { type: integer }
+        moduleId: { type: string, format: uuid, nullable: true }
+        preparation: { type: number, description: 'Pourcentage estimé pour l''utilisateur connecté' }
+    DevoirSaisie:
+      type: object
+      required: [matiereId, type, debut]
+      properties:
+        matiereId: { type: string, format: uuid }
+        type: { type: string }
+        debut: { type: string, format: date-time }
+        dureeMinutes: { type: integer }
+        salle: { type: string }
+        coefficient: { type: integer }
+        prevenirLaPromo: { type: boolean, default: true }
+    ModuleResume:
+      type: object
+      properties:
+        id: { type: string, format: uuid }
+        titre: { type: string }
+        matiere: { type: string }
+        couleur: { type: string }
+        nbNiveaux: { type: integer }
+        niveauxMaitrises: { type: integer }
+        prochainDevoir: { type: string, format: date-time, nullable: true }
+    Parcours:
+      type: object
+      properties:
+        module: { $ref: '#/components/schemas/ModuleResume' }
+        niveaux:
+          type: array
+          items:
+            type: object
+            properties:
+              id: { type: string, format: uuid }
+              ordre: { type: integer }
+              titre: { type: string }
+              dureeEstimeeMin: { type: integer }
+              maitrise: { type: integer, minimum: 0, maximum: 4 }
+              verrouille: { type: boolean }
+    Reponse:
+      type: object
+      properties:
+        questionId: { type: string, format: uuid }
+        valeur: { description: 'Identifiants de choix, texte, ordre ou nombre selon le type' }
+        tempsMs: { type: integer }
+    ResultatTentative:
+      type: object
+      properties:
+        score: { type: integer }
+        reussie: { type: boolean }
+        xpGagne: { type: integer }
+        maitrise: { type: integer }
+        corrections:
+          type: array
+          items:
+            type: object
+            properties:
+              questionId: { type: string }
+              correcte: { type: boolean }
+              bonneReponse: {}
+              explication: { type: string }
+        seanceAjoutee: { type: string, format: uuid, nullable: true }
+        badgesObtenus: { type: array, items: { type: string } }
+    Seance:
+      type: object
+      properties:
+        id: { type: string, format: uuid }
+        date: { type: string, format: date }
+        heureDebut: { type: string }
+        dureeMin: { type: integer }
+        type: { type: string, enum: [FICHE, FLASHCARDS, QUIZ, REVISION_CARTES, EXAMEN_BLANC, VEILLE, REPRISE] }
+        statut: { type: string, enum: [PLANIFIEE, EN_COURS, FAITE, MANQUEE, REPORTEE] }
+        niveau: { type: object, nullable: true, properties: { id: { type: string }, titre: { type: string }, ordre: { type: integer } } }
+        matiere: { type: object, properties: { intitule: { type: string }, couleur: { type: string } } }
+    Plan:
+      type: object
+      properties:
+        id: { type: string, format: uuid }
+        devoir: { $ref: '#/components/schemas/Devoir' }
+        version: { type: integer }
+        preparationEstimee: { type: number }
+        alerte: { type: string, nullable: true, example: 'Il manque 1 h 30. Passe à 60 min par jour ou ajoute un créneau le samedi.' }
+        seances: { type: array, items: { $ref: '#/components/schemas/Seance' } }
+    Aujourdhui:
+      type: object
+      properties:
+        message: { type: string, example: "Aujourd'hui : niveau 3, Héritage. 35 min et c'est bouclé." }
+        seances: { type: array, items: { $ref: '#/components/schemas/Seance' } }
+        cartesDues: { type: integer }
+        prochainDevoir: { $ref: '#/components/schemas/Devoir' }
+        serieJours: { type: integer }
+        actualiteClub: { type: object, nullable: true, properties: { titre: { type: string }, lien: { type: string } } }
+    AbonnementPush:
+      type: object
+      properties:
+        endpoint: { type: string }
+        keys: { type: object, properties: { p256dh: { type: string }, auth: { type: string } } }
+        appareil: { type: string }
+    ModuleImport:
+      type: object
+      description: Format d'échange des modules (identique à celui de Révision Droit, enrichi des questions de code)
+      required: [matiereId, titre, niveaux]
+      properties:
+        matiereId: { type: string, format: uuid }
+        titre: { type: string }
+        description: { type: string }
+        niveaux:
+          type: array
+          items:
+            type: object
+            properties:
+              titre: { type: string }
+              objectifs: { type: string }
+              dureeEstimeeMin: { type: integer }
+              fiche: { type: string, description: Markdown }
+              cartes: { type: array, items: { type: object, properties: { recto: { type: string }, verso: { type: string } } } }
+              questions: { type: array, items: { type: object } }
+    Statistiques:
+      type: object
+      properties:
+        inscrits: { type: integer }
+        actifsSemaine: { type: integer }
+        delaiMedianPremiereRevisionJours: { type: number }
+        tauxSeancesFaites: { type: number }
+        modulesPublies: { type: integer }
+        devoirsCouverts: { type: number }

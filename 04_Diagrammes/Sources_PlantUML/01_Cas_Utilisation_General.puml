@@ -1,0 +1,94 @@
+@startuml
+!include _style.iuml
+left to right direction
+title RSI Home Teacher : cas d'utilisation général
+actor "Étudiant" as E
+actor "Délégué de promo" as D
+actor "Contributeur" as C
+actor "Administrateur" as A
+actor "Horloge système" as H
+D --|> E
+A --|> C
+rectangle "Système RSI Home Teacher" {
+  package "Réviser" {
+    usecase "S'inscrire avec le code de promo" as U1
+    usecase "Suivre un parcours de niveaux" as U2
+    usecase "Lire une fiche" as U3
+    usecase "Réviser les flashcards" as U4
+    usecase "Passer un quiz" as U5
+    usecase "Faire un exercice de code" as U6
+    usecase "Passer un examen blanc" as U7
+    usecase "Consulter son carnet d'erreurs" as U8
+  }
+  package "Planifier" {
+    usecase "Renseigner ses disponibilités" as P1
+    usecase "Générer son plan de révision" as P2
+    usecase "Consulter la vue Aujourd'hui" as P3
+    usecase "Valider ou reporter une séance" as P4
+    usecase "Exporter le plan (iCal)" as P5
+  }
+  package "Suivre et se motiver" {
+    usecase "Consulter le classement" as M1
+    usecase "Recevoir les rappels" as M2
+    usecase "Signaler une erreur" as M3
+    usecase "Déclarer sa note" as M4
+  }
+  package "Délégué de promo" {
+    usecase "Saisir le calendrier des devoirs" as D1
+    usecase "Saisir l'emploi du temps" as D2
+    usecase "Gérer les matières" as D3
+    usecase "Annoncer un changement de date" as D4
+  }
+  package "Atelier de contenu" {
+    usecase "Créer ou importer un module" as C1
+    usecase "Rédiger niveaux, cartes, questions" as C2
+    usecase "Relire un module" as C3
+    usecase "Traiter les signalements" as C4
+  }
+  package "Administration" {
+    usecase "Publier ou archiver un module" as A1
+    usecase "Gérer comptes et rôles" as A2
+    usecase "Gérer promotions et codes" as A3
+    usecase "Consulter les statistiques" as A4
+    usecase "Consulter le journal d'audit" as A5
+  }
+  package "Tâches automatiques" {
+    usecase "Recalculer les plans" as H1
+    usecase "Envoyer les rappels planifiés" as H2
+    usecase "Marquer les séances manquées" as H3
+  }
+}
+E --> U1
+E --> U2
+E --> U3
+E --> U4
+E --> U5
+E --> U6
+E --> U7
+E --> U8
+E --> P1
+E --> P2
+E --> P3
+E --> P4
+E --> P5
+E --> M1
+E --> M2
+E --> M3
+E --> M4
+D --> D1
+D --> D2
+D --> D3
+D --> D4
+C --> C1
+C --> C2
+C --> C3
+C --> C4
+A --> A1
+A --> A2
+A --> A3
+A --> A4
+A --> A5
+H --> H1
+H --> H2
+H --> H3
+@enduml

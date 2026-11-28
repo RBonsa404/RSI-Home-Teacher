@@ -1,0 +1,30 @@
+# Profil de développement local : base PostgreSQL de développement (port 5433),
+# confirmation d'e-mail désactivée, comptes et données de démonstration chargés au démarrage.
+app:
+  inscription:
+    confirmation-email: false
+  cookie:
+    secure: false
+  taches:
+    jeton: jeton-taches-dev
+  demo:
+    actif: true
+    # Comptes de test locaux (jamais utilisés en production)
+    mot-de-passe: Demo2026rsi
+    comptes:
+      - email: president@demo.ist-club.bf
+        prenom: Abdoul Rachid
+        nom: BONSA
+        roles: ETUDIANT,CONTRIBUTEUR,ADMIN
+      - email: delegue@demo.ist-club.bf
+        prenom: Salif
+        nom: Zongo
+        roles: ETUDIANT,DELEGUE
+      - email: awa@demo.ist-club.bf
+        prenom: Awa
+        nom: Ouédraogo
+        roles: ETUDIANT
+
+logging:
+  level:
+    bf.ist.club.hometeacher: DEBUG

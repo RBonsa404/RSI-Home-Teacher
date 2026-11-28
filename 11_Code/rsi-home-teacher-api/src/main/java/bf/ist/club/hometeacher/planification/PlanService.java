@@ -1,0 +1,303 @@
+package bf.ist.club.hometeacher.planification;
+
+import bf.ist.club.hometeacher.apprentissage.Cartes;
+import bf.ist.club.hometeacher.apprentissage.Progression;
+import bf.ist.club.hometeacher.apprentissage.ProgressionNiveau;
+import bf.ist.club.hometeacher.calendrier.CreneauCours;
+import bf.ist.club.hometeacher.calendrier.CreneauCoursDepot;
+import bf.ist.club.hometeacher.calendrier.Devoir;
+import bf.ist.club.hometeacher.calendrier.DevoirDepot;
+import bf.ist.club.hometeacher.commun.Evenements;
+import bf.ist.club.hometeacher.commun.MetierException;
+import bf.ist.club.hometeacher.contenu.Niveau;
+import bf.ist.club.hometeacher.contenu.NiveauDepot;
+import bf.ist.club.hometeacher.gamification.Gamification;
+import bf.ist.club.hometeacher.promotion.Matiere;
+import bf.ist.club.hometeacher.promotion.MatiereDepot;
+import bf.ist.club.hometeacher.utilisateur.Disponibilite;
+import bf.ist.club.hometeacher.utilisateur.DisponibiliteDepot;
+import bf.ist.club.hometeacher.utilisateur.Preferences;
+import bf.ist.club.hometeacher.utilisateur.PreferencesDepot;
+import bf.ist.club.hometeacher.utilisateur.Utilisateur;
+import bf.ist.club.hometeacher.utilisateur.UtilisateurDepot;
+import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Propagation;
+import org.springframework.transaction.annotation.Transactional;
+import org.springframework.transaction.event.TransactionalEventListener;
+
+import java.time.Clock;
+import java.time.DayOfWeek;
+import java.time.Instant;
+import java.time.LocalDate;
+import java.time.LocalDateTime;
+import java.time.LocalTime;
+import java.util.ArrayList;
+import java.util.Comparator;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.Objects;
+import java.util.Set;
+import java.util.UUID;
+import java.util.stream.Collectors;
+
+/** Charge les données, appelle le planificateur et enregistre les séances (dossier technique, section 4.3). */
+@Service
+@RequiredArgsConstructor
+@Slf4j
+public class PlanService {
+
+    private final PlanRevisionDepot plans;
+    private final SeanceDepot seances;
+    private final DevoirDepot devoirs;
+    private final MatiereDepot matieres;
+    private final NiveauDepot niveaux;
+    private final CreneauCoursDepot cours;
+    private final PreferencesDepot preferences;
+    private final DisponibiliteDepot disponibilites;
+    private final UtilisateurDepot utilisateurs;
+    private final Progression progression;
+    private final Cartes cartes;
+    private final Gamification gamification;
+    private final Clock horloge;
+    private final Planificateur planificateur = new Planificateur();
+
+    record Fenetre(LocalTime debut, LocalTime fin) {
+        int minutes() {
+            return (int) java.time.Duration.between(debut, fin).toMinutes();
+        }
+    }
+
+    @Transactional
+    public PlanRevision creer(UUID utilisateurId, UUID devoirId) {
+        Utilisateur u = utilisateurs.findById(utilisateurId).orElseThrow();
+        Devoir d = devoirs.findById(devoirId).orElseThrow(() -> MetierException.introuvable("Devoir"));
+        Matiere m = matieres.findById(d.getMatiereId()).orElseThrow();
+        if (!m.getPromotionId().equals(u.getPromotionId())) throw MetierException.introuvable("Devoir");
+        if (!d.actif() || d.getDebut().toLocalDate().isBefore(LocalDate.now(horloge))) {
+            throw MetierException.conflit("Devoir passé", "Ce devoir est passé ou annulé.");
+        }
+        if (d.getModuleId() == null) {
+            throw MetierException.conflit("Module en préparation", "Le module de cette matière n'est pas encore publié par le Club.");
+        }
+        PlanRevision p = plans.findByUtilisateurIdAndDevoirId(utilisateurId, devoirId).orElseGet(() -> {
+            PlanRevision n = new PlanRevision();
+            n.setUtilisateurId(utilisateurId);
+            n.setDevoirId(devoirId);
+            return n;
+        });
+        p.setStatut("ACTIF");
+        plans.save(p);
+        recalculer(utilisateurId);
+        return p;
+    }
+
+    /** Recalcule tous les plans actifs d'un étudiant, en arbitrant entre ses devoirs (RG-23, RG-25). */
+    @Transactional
+    public void recalculer(UUID utilisateurId) {
+        LocalDate aujourdhui = LocalDate.now(horloge);
+        List<PlanRevision> actifs = new ArrayList<>(plans.findByUtilisateurIdAndStatut(utilisateurId, "ACTIF"));
+        Map<UUID, Devoir> dv = devoirs.findAllById(actifs.stream().map(PlanRevision::getDevoirId).toList()).stream()
+                .collect(Collectors.toMap(Devoir::getId, x -> x));
+        actifs.removeIf(p -> {
+            Devoir d = dv.get(p.getDevoirId());
+            if (d == null || !d.actif() || d.getDebut().toLocalDate().isBefore(aujourdhui) || d.getModuleId() == null) {
+                p.setStatut(d != null && d.getStatut() == Devoir.Statut.ANNULE ? "ABANDONNE" : "TERMINE");
+                return true;
+            }
+            return false;
+        });
+        if (actifs.isEmpty()) return;
+        List<UUID> idsPlans = actifs.stream().map(PlanRevision::getId).toList();
+        seances.supprimerAVenir(idsPlans, aujourdhui);
+        seances.flush();
+
+        Utilisateur u = utilisateurs.findById(utilisateurId).orElseThrow();
+        Preferences pref = preferences.findById(utilisateurId).orElseGet(() -> preferences.save(new Preferences(utilisateurId)));
+        LocalDate dernier = actifs.stream().map(p -> dv.get(p.getDevoirId()).getDebut().toLocalDate()).max(Comparator.naturalOrder()).orElse(aujourdhui);
+        Map<LocalDate, List<Fenetre>> libres = fenetresLibres(u, pref, aujourdhui, dernier);
+        Map<LocalDate, Integer> capacite = new HashMap<>();
+        libres.forEach((j, f) -> capacite.put(j, Math.min(pref.getMinutesParJour(), f.stream().mapToInt(Fenetre::minutes).sum())));
+        // le temps déjà passé aujourd'hui sur des séances faites est décompté
+        int faitAujourdhui = seances.findByPlanIdInAndDateBetweenOrderByDateAscOrdreAsc(idsPlans, aujourdhui, aujourdhui).stream()
+                .filter(s -> !"PLANIFIEE".equals(s.getStatut()) && !"REPORTEE".equals(s.getStatut())).mapToInt(Seance::getDureeMin).sum();
+        capacite.computeIfPresent(aujourdhui, (k, v) -> Math.max(0, v - faitAujourdhui));
+
+        List<Planificateur.DevoirPlan> entrees = new ArrayList<>();
+        for (PlanRevision p : actifs) {
+            Devoir d = dv.get(p.getDevoirId());
+            Matiere m = matieres.findById(d.getMatiereId()).orElseThrow();
+            List<Niveau> ns = niveaux.findByModuleIdOrderByOrdre(d.getModuleId());
+            Map<UUID, ProgressionNiveau> pr = progression.pour(utilisateurId, ns.stream().map(Niveau::getId).toList());
+            entrees.add(new Planificateur.DevoirPlan(d.getId(), m.getIntitule(), d.getDebut().toLocalDate(), d.getCoefficient(),
+                    d.getDureeMinutes(), ns.stream().map(n -> {
+                        ProgressionNiveau x = pr.get(n.getId());
+                        return new Planificateur.NiveauPlan(n.getId(), n.getOrdre(), n.getTitre(), n.getDureeEstimeeMin(),
+                                x == null ? 0 : x.getMaitrise(), x != null && x.isFicheLue(), x == null ? 0 : x.getMeilleurScore());
+                    }).toList()));
+        }
+        boolean cartesDues = cartes.nombreDues(utilisateurId) > 0;
+        Planificateur.Resultat r = planificateur.generer(new Planificateur.Entree(aujourdhui, entrees, capacite, true, pref.getMinutesParJour()));
+
+        Map<UUID, PlanRevision> parDevoir = actifs.stream().collect(Collectors.toMap(PlanRevision::getDevoirId, x -> x));
+        Map<LocalDate, List<Planificateur.SeancePlan>> parJour = r.seances().stream()
+                .filter(s -> cartesDues || !"REVISION_CARTES".equals(s.type()) || !s.date().equals(aujourdhui))
+                .collect(Collectors.groupingBy(Planificateur.SeancePlan::date));
+        LocalTime maintenant = LocalTime.now(horloge);
+        parJour.forEach((jour, liste) -> {
+            List<Fenetre> fen = libres.getOrDefault(jour, List.of());
+            int ordre = 0;
+            int curseurFenetre = 0;
+            LocalTime curseur = fen.isEmpty() ? LocalTime.of(18, 0) : fen.get(0).debut();
+            if (jour.equals(aujourdhui) && curseur.isBefore(maintenant)) curseur = arrondirQuart(maintenant);
+            for (Planificateur.SeancePlan sp : liste) {
+                while (curseurFenetre < fen.size() && !curseur.plusMinutes(Math.min(sp.minutes(), 30)).isBefore(fen.get(curseurFenetre).fin())
+                        && curseurFenetre + 1 < fen.size()) {
+                    curseurFenetre++;
+                    if (curseur.isBefore(fen.get(curseurFenetre).debut())) curseur = fen.get(curseurFenetre).debut();
+                }
+                Seance s = new Seance();
+                s.setPlanId(parDevoir.get(sp.devoirId()).getId());
+                s.setNiveauId(sp.niveauId());
+                s.setDate(jour);
+                s.setHeureDebut(curseur);
+                s.setOrdre(ordre++);
+                s.setDureeMin(sp.minutes());
+                s.setType(sp.type());
+                seances.save(s);
+                LocalTime suivant = curseur.plusMinutes(sp.minutes() + 5);
+                curseur = suivant.isBefore(curseur) ? LocalTime.of(23, 30) : suivant;
+            }
+        });
+        for (PlanRevision p : actifs) {
+            p.setVersion(p.getVersion() + 1);
+            p.setGenereLe(Instant.now());
+            p.setPreparationPrevue(r.preparationPrevue().getOrDefault(p.getDevoirId(), 0));
+            p.setAlerte(r.alertes().get(p.getDevoirId()));
+        }
+        log.debug("Plans recalculés pour {} : {} séances", utilisateurId, r.seances().size());
+    }
+
+    /** Créneaux libres de chaque jour : disponibilités moins les cours de la promo (RG-20). */
+    Map<LocalDate, List<Fenetre>> fenetresLibres(Utilisateur u, Preferences pref, LocalDate du, LocalDate au) {
+        Set<DayOfWeek> repos = pref.repos();
+        List<Disponibilite> dispos = disponibilites.findByUtilisateurIdOrderByJourAscHeureDebutAsc(u.getId());
+        List<CreneauCours> cr = u.getPromotionId() == null ? List.of() : cours.findByPromotionIdOrderByJourAscHeureDebutAsc(u.getPromotionId());
+        Map<LocalDate, List<Fenetre>> res = new HashMap<>();
+        for (LocalDate j = du; !j.isAfter(au); j = j.plusDays(1)) {
+            int jour = j.getDayOfWeek().getValue();
+            if (repos.contains(j.getDayOfWeek())) {
+                res.put(j, List.of());
+                continue;
+            }
+            List<Fenetre> f = new ArrayList<>();
+            List<Disponibilite> duJour = dispos.stream().filter(d -> d.getJour() == jour).toList();
+            if (dispos.isEmpty()) {
+                f.add(new Fenetre(LocalTime.of(18, 0), LocalTime.of(18, 0).plusMinutes(Math.max(pref.getMinutesParJour(), 60))));
+            } else {
+                for (Disponibilite d : duJour) f.add(new Fenetre(d.getHeureDebut(), d.getHeureFin()));
+            }
+            for (CreneauCours c : cr.stream().filter(c -> c.getJour() == jour).toList()) {
+                List<Fenetre> n = new ArrayList<>();
+                for (Fenetre x : f) {
+                    if (!c.getHeureFin().isAfter(x.debut()) || !c.getHeureDebut().isBefore(x.fin())) {
+                        n.add(x);
+                        continue;
+                    }
+                    if (c.getHeureDebut().isAfter(x.debut())) n.add(new Fenetre(x.debut(), c.getHeureDebut()));
+                    if (c.getHeureFin().isBefore(x.fin())) n.add(new Fenetre(c.getHeureFin(), x.fin()));
+                }
+                f = n;
+            }
+            f.sort(Comparator.comparing(Fenetre::debut));
+            res.put(j, f);
+        }
+        return res;
+    }
+
+    private static LocalTime arrondirQuart(LocalTime t) {
+        int m = ((t.getMinute() + 14) / 15) * 15;
+        LocalTime r = t.withMinute(0).withSecond(0).withNano(0).plusMinutes(m);
+        return r.isBefore(t.withSecond(0).withNano(0)) ? LocalTime.of(23, 30) : r;
+    }
+
+    @Transactional
+    public void recalculerPromo(UUID promotionId) {
+        utilisateurs.findByPromotionIdAndStatut(promotionId, Utilisateur.Statut.ACTIF).forEach(u -> {
+            if (!plans.findByUtilisateurIdAndStatut(u.getId(), "ACTIF").isEmpty()) recalculer(u.getId());
+        });
+    }
+
+    /** Une activité terminée valide la séance correspondante du jour (RG-30) ; un quiz relance le calcul. */
+    @Transactional
+    public void activiteTerminee(Evenements.ActiviteTerminee a) {
+        LocalDate j = LocalDate.now(horloge);
+        List<UUID> ids = plans.findByUtilisateurIdAndStatut(a.utilisateurId(), "ACTIF").stream().map(PlanRevision::getId).toList();
+        if (!ids.isEmpty()) {
+            List<String> types = switch (a.type()) {
+                case "QUIZ" -> List.of("QUIZ", "REPRISE");
+                case "EXAMEN_BLANC" -> List.of("EXAMEN_BLANC", "VEILLE");
+                default -> List.of(a.type());
+            };
+            seances.findByPlanIdInAndDateBetweenOrderByDateAscOrdreAsc(ids, j, j).stream()
+                    .filter(s -> ("PLANIFIEE".equals(s.getStatut()) || "EN_COURS".equals(s.getStatut()))
+                            && types.contains(s.getType()) && (a.niveauId() == null ? s.getNiveauId() == null || "EXAMEN_BLANC".equals(a.type())
+                            : Objects.equals(a.niveauId(), s.getNiveauId())))
+                    .findFirst().ifPresent(s -> {
+                        s.setStatut("FAITE");
+                        s.setFaiteLe(Instant.now());
+                        gamification.ajouter(a.utilisateurId(), "SEANCE", Gamification.XP_SEANCE);
+                        if (LocalDateTime.now(horloge).getHour() < 7) gamification.attribuer(a.utilisateurId(), "LEVE_TOT");
+                    });
+        }
+        if ("QUIZ".equals(a.type()) || "EXAMEN_BLANC".equals(a.type())) recalculer(a.utilisateurId());
+    }
+
+    @Transactional
+    public Seance agir(UUID utilisateurId, UUID seanceId, String action) {
+        Seance s = seances.findById(seanceId).orElseThrow(() -> MetierException.introuvable("Séance"));
+        PlanRevision p = plans.findById(s.getPlanId()).filter(x -> x.getUtilisateurId().equals(utilisateurId))
+                .orElseThrow(() -> MetierException.introuvable("Séance"));
+        switch (action) {
+            case "COMMENCER" -> {
+                if ("PLANIFIEE".equals(s.getStatut())) s.setStatut("EN_COURS");
+            }
+            case "TERMINER" -> {
+                if (!"FAITE".equals(s.getStatut())) {
+                    s.setStatut("FAITE");
+                    s.setFaiteLe(Instant.now());
+                    gamification.ajouter(utilisateurId, "SEANCE", Gamification.XP_SEANCE);
+                }
+            }
+            case "REPORTER" -> {
+                s.setStatut("REPORTEE");
+                seances.flush();
+                recalculer(p.getUtilisateurId());
+            }
+            default -> throw MetierException.invalide("Action inconnue : " + action);
+        }
+        return s;
+    }
+
+    // ---------- écoute des événements, après validation de la transaction d'origine ----------
+
+    @TransactionalEventListener(fallbackExecution = true)
+    @Transactional(propagation = Propagation.REQUIRES_NEW)
+    public void surRecalculEtudiant(Evenements.RecalculEtudiant e) {
+        recalculer(e.utilisateurId());
+    }
+
+    @TransactionalEventListener(fallbackExecution = true)
+    @Transactional(propagation = Propagation.REQUIRES_NEW)
+    public void surRecalculPromo(Evenements.RecalculPromo e) {
+        recalculerPromo(e.promotionId());
+    }
+
+    @TransactionalEventListener(fallbackExecution = true)
+    @Transactional(propagation = Propagation.REQUIRES_NEW)
+    public void surActivite(Evenements.ActiviteTerminee e) {
+        activiteTerminee(e);
+    }
+}

@@ -1,0 +1,27 @@
+@startuml
+!include _style.iuml
+title Déploiement
+node "Téléphone" {
+  artifact "Application Android (Capacitor)" as APK
+  artifact "PWA installée" as PWA
+}
+node "o2switch" {
+  artifact "Front Angular statique\nteacher.informatique.ist-club.bf" as FRONT
+  component "Coffre de fichiers" as COFFRE
+  component "SMTP et Cron cPanel" as CRON
+}
+node "Render (Docker)" {
+  artifact "rsi-home-teacher-api.jar\napi-teacher.informatique.ist-club.bf" as API
+}
+node "Supabase" {
+  database "PostgreSQL 16" as DB
+}
+cloud "Services push des navigateurs" as PUSH
+PWA --> FRONT : HTTPS
+APK --> API : HTTPS /api/v1
+FRONT ..> API : appels du navigateur
+CRON --> API : POST /interne/taches
+API --> DB : JDBC, TLS
+API --> PUSH : Web Push (VAPID)
+API --> COFFRE : fichiers
+@enduml

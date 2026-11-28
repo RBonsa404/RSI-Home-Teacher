@@ -1,0 +1,1897 @@
+{
+ "matiereCode": "POO-JAVA",
+ "titre": "Programmation orientée objet (Java)",
+ "description": "Parcours de révision du cours et des TD de POO Java, RSI L3 2026-2027 : neuf niveaux, de la JVM aux exceptions, et un examen blanc sur le modèle du sujet type.",
+ "niveaux": [
+  {
+   "titre": "Bases du langage et JVM",
+   "dureeEstimeeMin": 25,
+   "referencesPages": "Cours p. 1 à 10",
+   "objectifs": "Situer Java, comprendre le rôle du JDK et de la JVM, écrire et exécuter un premier programme.",
+   "fiche": "## Java en une page\n\nJava est un langage **orienté objet** créé par James Gosling chez Sun Microsystems (première version publique en 1995, racheté ensuite par Oracle). Son slogan : **« Write Once, Run Anywhere »**.\n\n### Du code source à l'exécution\n\n```java\npublic class Bonjour {\n    public static void main(String[] args) {\n        System.out.println(\"Bonjour, Java !\");\n    }\n}\n```\n\n- `javac Bonjour.java` **compile** le code source en **bytecode** : un fichier `Bonjour.class`.\n- `java Bonjour` **exécute** ce bytecode sur la **JVM** (Java Virtual Machine).\n\n### Pourquoi la JVM est essentielle\n\nLe bytecode n'est pas lié à un processeur ni à un système. La JVM le traduit pour la machine sur laquelle elle tourne (Windows, Linux, macOS, Android). C'est elle qui rend Java **portable**. Elle gère aussi la mémoire grâce au **ramasse-miettes** (garbage collector) et contrôle l'exécution, ce qui rend Java **robuste et sûr**.\n\n### Les outils\n\n| Outil | Rôle |\n|---|---|\n| JDK | Kit de développement : `javac`, `java`, `javadoc`, `jshell` |\n| JVM | Exécute le bytecode |\n| Maven, Gradle | Dépendances et construction du projet |\n| JUnit | Tests unitaires |\n\n> **À retenir pour la copie** : la JVM joue un rôle important parce qu'elle exécute le même bytecode sur toutes les plateformes (portabilité) et qu'elle gère la mémoire et la sécurité.\n\n### Les types primitifs\n\n`int`, `double`, `float`, `char`, `boolean`, `byte`, `short`, `long`. Java est **fortement typé** : chaque variable a un type déclaré. `final` rend une variable constante : `final double TAUX_TVA = 0.20;`\n\n> **Piège fréquent** : `float f = 2.5;` ne compile pas, il faut `2.5f`. De même un `long` s'écrit `123456L`.\n",
+   "cartes": [
+    {
+     "recto": "Que produit la commande javac ?",
+     "verso": "Du bytecode, dans un fichier .class.",
+     "indice": "Compilation"
+    },
+    {
+     "recto": "Que fait la commande java Bonjour ?",
+     "verso": "Elle lance la JVM qui exécute le bytecode de la classe Bonjour."
+    },
+    {
+     "recto": "Que signifie « Write Once, Run Anywhere » ?",
+     "verso": "Le même bytecode s'exécute sur toute plateforme qui possède une JVM."
+    },
+    {
+     "recto": "Pourquoi la JVM est-elle importante ?",
+     "verso": "Portabilité du bytecode, gestion de la mémoire (garbage collector) et sécurité de l'exécution."
+    },
+    {
+     "recto": "Différence entre JDK et JVM ?",
+     "verso": "Le JDK sert à développer (compilateur, outils) ; la JVM sert à exécuter le bytecode."
+    },
+    {
+     "recto": "Signature de la méthode principale ?",
+     "verso": "public static void main(String[] args)"
+    },
+    {
+     "recto": "Mot-clé pour une constante ?",
+     "verso": "final, par exemple final double PI = 3.14;"
+    },
+    {
+     "recto": "Que vaut 10 % 3 en Java ?",
+     "verso": "1 (reste de la division entière)"
+    }
+   ],
+   "questions": [
+    {
+     "type": "QCM",
+     "enonce": "Quel outil transforme le code source Java en bytecode ?",
+     "choix": [
+      {
+       "libelle": "javac",
+       "correct": true
+      },
+      {
+       "libelle": "java",
+       "correct": false
+      },
+      {
+       "libelle": "jshell",
+       "correct": false
+      },
+      {
+       "libelle": "javadoc",
+       "correct": false
+      }
+     ],
+     "explication": "javac compile ; java exécute.",
+     "difficulte": 2
+    },
+    {
+     "type": "QCM",
+     "enonce": "Pourquoi la JVM joue-t-elle un rôle important dans la plateforme Java ?",
+     "choix": [
+      {
+       "libelle": "Elle compile le code source en langage machine une fois pour toutes",
+       "correct": false
+      },
+      {
+       "libelle": "Elle remplace le système d'exploitation",
+       "correct": false
+      },
+      {
+       "libelle": "Elle sert seulement à afficher des fenêtres",
+       "correct": false
+      },
+      {
+       "libelle": "Elle exécute le même bytecode sur toutes les plateformes",
+       "correct": true
+      }
+     ],
+     "explication": "Le bytecode est universel ; c'est la JVM de chaque plateforme qui l'exécute. Elle gère aussi la mémoire.",
+     "difficulte": 2
+    },
+    {
+     "type": "VRAI_FAUX",
+     "enonce": "Un fichier .class contient du code machine propre au processeur.",
+     "explication": "Il contient du bytecode, indépendant du processeur.",
+     "choix": [
+      {
+       "libelle": "Vrai",
+       "correct": false
+      },
+      {
+       "libelle": "Faux",
+       "correct": true
+      }
+     ]
+    },
+    {
+     "type": "LECTURE_CODE",
+     "enonce": "Qu'affiche ce programme ?",
+     "choix": [
+      {
+       "libelle": "1",
+       "correct": true
+      },
+      {
+       "libelle": "3",
+       "correct": false
+      },
+      {
+       "libelle": "3.33",
+       "correct": false
+      },
+      {
+       "libelle": "0",
+       "correct": false
+      }
+     ],
+     "explication": "% donne le reste de la division entière : 10 = 3 × 3 + 1.",
+     "difficulte": 2,
+     "extraitCode": "int a = 10, b = 3;\nSystem.out.println(a % b);",
+     "langage": "java"
+    },
+    {
+     "type": "LECTURE_CODE",
+     "enonce": "Qu'affiche ce programme ?",
+     "choix": [
+      {
+       "libelle": "3",
+       "correct": true
+      },
+      {
+       "libelle": "3.5",
+       "correct": false
+      },
+      {
+       "libelle": "4",
+       "correct": false
+      },
+      {
+       "libelle": "Erreur de compilation",
+       "correct": false
+      }
+     ],
+     "explication": "Division entre deux int : le résultat est entier, la partie décimale est perdue.",
+     "difficulte": 2,
+     "extraitCode": "int x = 7;\nint y = 2;\nSystem.out.println(x / y);",
+     "langage": "java"
+    },
+    {
+     "type": "TEXTE_A_TROUS",
+     "enonce": "Complète : la méthode principale s'écrit public static void ____(String[] args).",
+     "reponsesAdmises": [
+      "main"
+     ],
+     "explication": "La JVM cherche la méthode main pour démarrer le programme."
+    },
+    {
+     "type": "QCM",
+     "enonce": "Laquelle de ces déclarations ne compile pas ?",
+     "choix": [
+      {
+       "libelle": "long l = 123456L;",
+       "correct": false
+      },
+      {
+       "libelle": "float f = 2.5;",
+       "correct": true
+      },
+      {
+       "libelle": "float g = 2.5f;",
+       "correct": false
+      },
+      {
+       "libelle": "double d = 2.5;",
+       "correct": false
+      }
+     ],
+     "explication": "2.5 est un double ; pour un float il faut écrire 2.5f.",
+     "difficulte": 2
+    },
+    {
+     "type": "REDACTION",
+     "enonce": "Explique en deux phrases pourquoi Java est dit portable.",
+     "reponsesAdmises": [
+      "bytecode",
+      "JVM",
+      "plateforme"
+     ],
+     "explication": "Le compilateur produit du bytecode ; ce bytecode s'exécute sur n'importe quelle plateforme équipée d'une JVM."
+    }
+   ]
+  },
+  {
+   "titre": "Classes et objets",
+   "dureeEstimeeMin": 30,
+   "referencesPages": "Cours p. 19 à 20",
+   "objectifs": "Définir une classe, créer des objets avec new, distinguer attributs et méthodes, méthode Java et fonction C.",
+   "fiche": "## Classe et objet\n\nUne **classe** est un **modèle** qui décrit des objets : leurs **attributs** (données) et leurs **méthodes** (comportements). Un **objet** est une **instance** de cette classe, créée avec `new`.\n\n```java\npublic class Chien {\n    String nom;      // attribut\n    int age;         // attribut\n\n    void aboyer() {  // méthode\n        System.out.println(nom + \" aboie !\");\n    }\n}\n\nChien c = new Chien();   // création d'un objet\nc.nom = \"Rex\";\nc.aboyer();              // Rex aboie !\n```\n\n### Une variable objet est une référence\n\n`Chien c` ne contient pas l'objet lui-même mais une **référence** vers lui. Deux variables peuvent désigner le **même** objet :\n\n```java\nChien a = new Chien();\nChien b = a;      // b et a désignent le même objet\nb.nom = \"Tobi\";\nSystem.out.println(a.nom);   // Tobi\n```\n\n### Passage des paramètres\n\nLes types primitifs sont passés **par valeur** (copie). Pour un objet ou un tableau, c'est la référence qui est copiée : la méthode peut **modifier l'objet d'origine**.\n\n> **À retenir pour la copie** : une méthode Java appartient à une classe et agit sur les données d'un objet (ou de la classe si elle est `static`). Une fonction C est indépendante, sans objet ni classe.\n\n### Définition à savoir par cœur\n\n**Classe** : modèle qui regroupe des attributs et des méthodes et à partir duquel on crée des objets (instances).\n\n> **Piège fréquent** : comparer deux objets avec `==` compare les références, pas le contenu. Pour des `String`, on utilise `equals`.\n",
+   "cartes": [
+    {
+     "recto": "Définition d'une classe ?",
+     "verso": "Un modèle qui regroupe des attributs et des méthodes, à partir duquel on crée des objets."
+    },
+    {
+     "recto": "Qu'est-ce qu'un objet ?",
+     "verso": "Une instance d'une classe, créée avec new."
+    },
+    {
+     "recto": "Différence entre une méthode Java et une fonction C ?",
+     "verso": "La méthode appartient à une classe et agit sur un objet ; la fonction C est indépendante."
+    },
+    {
+     "recto": "Que contient une variable de type objet ?",
+     "verso": "Une référence vers l'objet en mémoire."
+    },
+    {
+     "recto": "Comment compare-t-on le contenu de deux String ?",
+     "verso": "Avec equals ; == compare les références."
+    },
+    {
+     "recto": "Passage d'un int à une méthode ?",
+     "verso": "Par valeur : la variable d'origine n'est pas modifiée."
+    },
+    {
+     "recto": "Passage d'un tableau à une méthode ?",
+     "verso": "La référence est copiée : la méthode peut modifier le tableau d'origine."
+    }
+   ],
+   "questions": [
+    {
+     "type": "LECTURE_CODE",
+     "enonce": "Qu'affiche ce programme ?",
+     "choix": [
+      {
+       "libelle": "Tobi",
+       "correct": true
+      },
+      {
+       "libelle": "Rex",
+       "correct": false
+      },
+      {
+       "libelle": "null",
+       "correct": false
+      },
+      {
+       "libelle": "Erreur d'exécution",
+       "correct": false
+      }
+     ],
+     "explication": "a et b désignent le même objet : modifier b.nom modifie a.nom.",
+     "difficulte": 2,
+     "extraitCode": "Chien a = new Chien();\na.nom = \"Rex\";\nChien b = a;\nb.nom = \"Tobi\";\nSystem.out.println(a.nom);",
+     "langage": "java"
+    },
+    {
+     "type": "LECTURE_CODE",
+     "enonce": "Qu'affiche ce programme ?",
+     "choix": [
+      {
+       "libelle": "5",
+       "correct": true
+      },
+      {
+       "libelle": "10",
+       "correct": false
+      },
+      {
+       "libelle": "0",
+       "correct": false
+      },
+      {
+       "libelle": "Erreur de compilation",
+       "correct": false
+      }
+     ],
+     "explication": "Un int est passé par valeur : doubler modifie une copie.",
+     "difficulte": 2,
+     "extraitCode": "static void doubler(int x) { x = x * 2; }\n\nint a = 5;\ndoubler(a);\nSystem.out.println(a);",
+     "langage": "java"
+    },
+    {
+     "type": "LECTURE_CODE",
+     "enonce": "Qu'affiche ce programme ?",
+     "choix": [
+      {
+       "libelle": "99",
+       "correct": true
+      },
+      {
+       "libelle": "1",
+       "correct": false
+      },
+      {
+       "libelle": "0",
+       "correct": false
+      },
+      {
+       "libelle": "Erreur d'exécution",
+       "correct": false
+      }
+     ],
+     "explication": "La référence du tableau est copiée : la méthode modifie le tableau d'origine.",
+     "difficulte": 2,
+     "extraitCode": "static void modifier(int[] t) { t[0] = 99; }\n\nint[] t = {1, 2, 3};\nmodifier(t);\nSystem.out.println(t[0]);",
+     "langage": "java"
+    },
+    {
+     "type": "QCM",
+     "enonce": "Quel mot-clé crée un objet ?",
+     "choix": [
+      {
+       "libelle": "create",
+       "correct": false
+      },
+      {
+       "libelle": "this",
+       "correct": false
+      },
+      {
+       "libelle": "class",
+       "correct": false
+      },
+      {
+       "libelle": "new",
+       "correct": true
+      }
+     ],
+     "explication": "new réserve la mémoire et appelle le constructeur.",
+     "difficulte": 2
+    },
+    {
+     "type": "VRAI_FAUX",
+     "enonce": "Une classe peut servir à créer plusieurs objets différents.",
+     "explication": "Chaque new crée une nouvelle instance avec ses propres attributs.",
+     "choix": [
+      {
+       "libelle": "Vrai",
+       "correct": true
+      },
+      {
+       "libelle": "Faux",
+       "correct": false
+      }
+     ]
+    },
+    {
+     "type": "LECTURE_CODE",
+     "enonce": "Qu'affiche ce programme ?",
+     "choix": [
+      {
+       "libelle": "false",
+       "correct": true
+      },
+      {
+       "libelle": "true",
+       "correct": false
+      },
+      {
+       "libelle": "Java",
+       "correct": false
+      },
+      {
+       "libelle": "Erreur de compilation",
+       "correct": false
+      }
+     ],
+     "explication": "new crée deux objets distincts : == compare les références.",
+     "difficulte": 2,
+     "extraitCode": "String a = new String(\"Java\");\nString b = new String(\"Java\");\nSystem.out.println(a == b);",
+     "langage": "java"
+    },
+    {
+     "type": "TEXTE_A_TROUS",
+     "enonce": "Complète : un objet est une ____ d'une classe.",
+     "reponsesAdmises": [
+      "instance"
+     ],
+     "explication": "On dit aussi qu'on instancie la classe."
+    },
+    {
+     "type": "REDACTION",
+     "enonce": "Donne la définition d'une classe (question de cours, 1 point).",
+     "reponsesAdmises": [
+      "modèle",
+      "attributs",
+      "méthodes",
+      "objets"
+     ],
+     "explication": "Une classe est un modèle qui regroupe des attributs et des méthodes, et à partir duquel on crée des objets."
+    }
+   ]
+  },
+  {
+   "titre": "Encapsulation",
+   "dureeEstimeeMin": 30,
+   "referencesPages": "Cours p. 20 à 21",
+   "objectifs": "Protéger les attributs avec private, écrire accesseurs et mutateurs, connaître les quatre niveaux d'accès.",
+   "fiche": "## Encapsuler, c'est protéger\n\nOn rend les attributs **privés** et on y accède par des méthodes **publiques**. L'objet contrôle ainsi ses propres données.\n\n```java\npublic class CompteBancaire {\n    private double solde;\n\n    public void deposer(double montant) {\n        if (montant > 0) solde += montant;\n    }\n\n    public double getSolde() {   // accesseur (getter)\n        return solde;\n    }\n}\n```\n\n`cb.solde = -500;` ne compile plus depuis une autre classe : on doit passer par `deposer`, qui vérifie le montant.\n\n### Accesseurs et mutateurs\n\n```java\nprivate double reel;\npublic double getReel() { return reel; }\npublic void setReel(double reel) { this.reel = reel; }\n```\n\n`this` désigne l'objet courant : `this.reel` est l'attribut, `reel` seul est le paramètre.\n\n### Les niveaux d'accès\n\n| Modificateur | Classe | Paquetage | Sous-classe | Partout |\n|---|---|---|---|---|\n| `private` | oui | non | non | non |\n| (aucun, accès par défaut) | oui | oui | non | non |\n| `protected` | oui | oui | oui | non |\n| `public` | oui | oui | oui | oui |\n\n> **À retenir pour la copie** : le droit d'accès le plus restrictif qui laisse passer une autre classe du **même paquetage** est l'accès **par défaut** (aucun mot-clé).\n\n> **Piège fréquent** : dans un setter, oublier `this` (`reel = reel;`) n'affecte pas l'attribut : le paramètre s'affecte à lui-même.\n",
+   "cartes": [
+    {
+     "recto": "But de l'encapsulation ?",
+     "verso": "Protéger les données d'un objet en rendant les attributs private et en y accédant par des méthodes."
+    },
+    {
+     "recto": "Qu'est-ce qu'un accesseur ?",
+     "verso": "Une méthode publique qui renvoie la valeur d'un attribut privé (getX)."
+    },
+    {
+     "recto": "Qu'est-ce qu'un mutateur ?",
+     "verso": "Une méthode publique qui modifie un attribut privé, souvent avec contrôle (setX)."
+    },
+    {
+     "recto": "Que désigne this ?",
+     "verso": "L'objet courant, sur lequel la méthode est appelée."
+    },
+    {
+     "recto": "Accès le plus restrictif pour une autre classe du même paquetage ?",
+     "verso": "L'accès par défaut (aucun modificateur)."
+    },
+    {
+     "recto": "Qui voit un membre protected ?",
+     "verso": "La classe, son paquetage et ses sous-classes."
+    },
+    {
+     "recto": "Qui voit un membre private ?",
+     "verso": "Seulement la classe où il est déclaré."
+    }
+   ],
+   "questions": [
+    {
+     "type": "QCM",
+     "enonce": "Quel est le droit d'accès le plus restrictif pour donner l'accès aux membres d'une autre classe du même paquetage ?",
+     "choix": [
+      {
+       "libelle": "abstract",
+       "correct": false
+      },
+      {
+       "libelle": "protected",
+       "correct": false
+      },
+      {
+       "libelle": "default access",
+       "correct": true
+      },
+      {
+       "libelle": "public",
+       "correct": false
+      }
+     ],
+     "explication": "Sans modificateur, un membre est visible dans tout le paquetage, et seulement là. QCM de l'examen type.",
+     "difficulte": 2
+    },
+    {
+     "type": "LECTURE_CODE",
+     "enonce": "Que se passe-t-il à la compilation ?",
+     "choix": [
+      {
+       "libelle": "Une exception à l'exécution",
+       "correct": false
+      },
+      {
+       "libelle": "Erreur : solde a un accès private",
+       "correct": true
+      },
+      {
+       "libelle": "Rien, la ligne est ignorée",
+       "correct": false
+      },
+      {
+       "libelle": "Le solde passe à -500",
+       "correct": false
+      }
+     ],
+     "explication": "Un attribut private n'est pas accessible depuis une autre classe.",
+     "difficulte": 2,
+     "extraitCode": "class CompteBancaire { private double solde; }\n\n// dans une autre classe :\nCompteBancaire cb = new CompteBancaire();\ncb.solde = -500;",
+     "langage": "java"
+    },
+    {
+     "type": "LECTURE_CODE",
+     "enonce": "Qu'affiche ce programme ?",
+     "choix": [
+      {
+       "libelle": "0.0",
+       "correct": true
+      },
+      {
+       "libelle": "3.0",
+       "correct": false
+      },
+      {
+       "libelle": "Erreur de compilation",
+       "correct": false
+      },
+      {
+       "libelle": "null",
+       "correct": false
+      }
+     ],
+     "explication": "Sans this, le paramètre reel s'affecte à lui-même ; l'attribut garde 0.0.",
+     "difficulte": 2,
+     "extraitCode": "class Complexe {\n    private double reel;\n    void setReel(double reel) { reel = reel; }\n    double getReel() { return reel; }\n}\nComplexe z = new Complexe();\nz.setReel(3);\nSystem.out.println(z.getReel());",
+     "langage": "java"
+    },
+    {
+     "type": "CODE_A_COMPLETER",
+     "enonce": "Complète le mutateur pour qu'il affecte bien l'attribut.",
+     "reponsesAdmises": [
+      "this.imaginaire"
+     ],
+     "explication": "this.imaginaire désigne l'attribut de l'objet courant.",
+     "extraitCode": "private double imaginaire;\npublic void setImaginaire(double imaginaire) {\n    ____ = imaginaire;\n}",
+     "langage": "java"
+    },
+    {
+     "type": "VRAI_FAUX",
+     "enonce": "Un attribut protected est visible par les sous-classes.",
+     "explication": "protected : classe, paquetage et sous-classes.",
+     "choix": [
+      {
+       "libelle": "Vrai",
+       "correct": true
+      },
+      {
+       "libelle": "Faux",
+       "correct": false
+      }
+     ]
+    },
+    {
+     "type": "QCM",
+     "enonce": "Quels sont les avantages de l'encapsulation ?",
+     "choix": [
+      {
+       "libelle": "Contrôler les valeurs affectées aux attributs",
+       "correct": true
+      },
+      {
+       "libelle": "Pouvoir changer l'implémentation sans casser le code qui utilise la classe",
+       "correct": true
+      },
+      {
+       "libelle": "Supprimer le besoin de constructeurs",
+       "correct": false
+      },
+      {
+       "libelle": "Rendre le programme plus rapide",
+       "correct": false
+      }
+     ],
+     "explication": "L'objet garde le contrôle de ses données et cache ses détails internes.",
+     "difficulte": 2
+    },
+    {
+     "type": "TEXTE_A_TROUS",
+     "enonce": "Complète : une méthode getSolde() est appelée un ____.",
+     "reponsesAdmises": [
+      "accesseur",
+      "getter"
+     ],
+     "explication": "Accesseur (getter) pour lire, mutateur (setter) pour modifier."
+    }
+   ]
+  },
+  {
+   "titre": "Constructeurs et static",
+   "dureeEstimeeMin": 35,
+   "referencesPages": "Cours p. 20, TD examen 1 et 2",
+   "objectifs": "Écrire plusieurs constructeurs, chaîner avec this(...), générer un code unique avec un attribut static.",
+   "fiche": "## Le constructeur\n\nUn **constructeur** initialise l'objet à sa création. Il porte le **nom de la classe** et **n'a pas de type de retour**.\n\n```java\npublic class Complexe {\n    private double reel, imaginaire;\n\n    public Complexe() { this(0, 0); }                    // sans paramètre\n    public Complexe(double r, double i) { reel = r; imaginaire = i; }\n    public Complexe(Complexe z) { this(z.reel, z.imaginaire); }   // copie\n}\n```\n\n- Plusieurs constructeurs avec des paramètres différents : c'est de la **surcharge**.\n- `this(...)` appelle un autre constructeur de la même classe ; il doit être en **première ligne**.\n- Si on n'écrit **aucun** constructeur, Java fournit un constructeur vide. Dès qu'on en écrit un, ce constructeur par défaut **disparaît**.\n\n### static : partagé par toute la classe\n\nUn attribut `static` a **une valeur unique pour toutes les instances**. On s'en sert pour un compteur ou un identifiant unique :\n\n```java\npublic class Article {\n    private static int compteur = 0;\n    protected int code;\n    protected String nom;\n    protected double prixHT;\n\n    public Article(String nom, double prixHT) {\n        this.code = ++compteur;   // code unique pour chaque article\n        this.nom = nom;\n        this.prixHT = prixHT;\n    }\n}\n```\n\nUne méthode `static` s'appelle sur la classe (`Math.sqrt(2)`) et n'a pas accès à `this`.\n\n> **À retenir pour la copie** : `static` associé à un attribut signifie que cet attribut a une **valeur unique pour toutes les instances** de la classe. Ce n'est **pas** une constante (c'est `final`).\n\n> **Piège fréquent** : écrire `void Article(...)` crée une méthode, pas un constructeur.\n",
+   "cartes": [
+    {
+     "recto": "Rôle d'un constructeur ?",
+     "verso": "Initialiser l'objet au moment de sa création avec new."
+    },
+    {
+     "recto": "Deux règles d'écriture d'un constructeur ?",
+     "verso": "Même nom que la classe, aucun type de retour."
+    },
+    {
+     "recto": "Que signifie static sur un attribut ?",
+     "verso": "Une valeur unique, partagée par toutes les instances de la classe."
+    },
+    {
+     "recto": "static et final, quelle différence ?",
+     "verso": "static : partagé par la classe ; final : valeur non modifiable."
+    },
+    {
+     "recto": "Que fait this(...) dans un constructeur ?",
+     "verso": "Il appelle un autre constructeur de la même classe, en première ligne."
+    },
+    {
+     "recto": "Quand Java fournit-il un constructeur par défaut ?",
+     "verso": "Seulement si la classe ne déclare aucun constructeur."
+    },
+    {
+     "recto": "Comment donner un code unique à chaque objet ?",
+     "verso": "Un compteur static incrémenté dans le constructeur : code = ++compteur;"
+    },
+    {
+     "recto": "Comment créer une instance d'Article ?",
+     "verso": "Article a = new Article(\"Frigo\", 250000);"
+    }
+   ],
+   "questions": [
+    {
+     "type": "QCM",
+     "enonce": "Que signifie le mot-clé static associé à un attribut ?",
+     "choix": [
+      {
+       "libelle": "Que cet attribut n'est visible que dans la classe où il est défini",
+       "correct": false
+      },
+      {
+       "libelle": "Que cet attribut a une valeur unique pour toutes les instances de la classe",
+       "correct": true
+      },
+      {
+       "libelle": "Que la valeur de cet attribut est constante",
+       "correct": false
+      },
+      {
+       "libelle": "Que cet attribut sera toujours passé par valeur",
+       "correct": false
+      }
+     ],
+     "explication": "Question du QCM de l'examen type. Constante = final ; visibilité limitée = private.",
+     "difficulte": 2
+    },
+    {
+     "type": "LECTURE_CODE",
+     "enonce": "Qu'affiche ce programme ?",
+     "choix": [
+      {
+       "libelle": "1 2",
+       "correct": true
+      },
+      {
+       "libelle": "1 1",
+       "correct": false
+      },
+      {
+       "libelle": "0 1",
+       "correct": false
+      },
+      {
+       "libelle": "2 2",
+       "correct": false
+      }
+     ],
+     "explication": "compteur est static : il est partagé et augmente à chaque création.",
+     "difficulte": 2,
+     "extraitCode": "class Article {\n    static int compteur = 0;\n    int code;\n    Article() { code = ++compteur; }\n}\nArticle a = new Article();\nArticle b = new Article();\nSystem.out.println(a.code + \" \" + b.code);",
+     "langage": "java"
+    },
+    {
+     "type": "LECTURE_CODE",
+     "enonce": "Pourquoi ce code ne compile-t-il pas ?",
+     "choix": [
+      {
+       "libelle": "new est interdit sur Personne",
+       "correct": false
+      },
+      {
+       "libelle": "nom doit être public",
+       "correct": false
+      },
+      {
+       "libelle": "Il manque un return dans le constructeur",
+       "correct": false
+      },
+      {
+       "libelle": "La classe n'a plus de constructeur sans paramètre",
+       "correct": true
+      }
+     ],
+     "explication": "Dès qu'un constructeur est déclaré, le constructeur vide implicite disparaît.",
+     "difficulte": 2,
+     "extraitCode": "class Personne {\n    String nom;\n    Personne(String n) { nom = n; }\n}\nPersonne p = new Personne();",
+     "langage": "java"
+    },
+    {
+     "type": "CODE_A_COMPLETER",
+     "enonce": "Complète le constructeur pour que chaque article reçoive un code unique.",
+     "reponsesAdmises": [
+      "++compteur",
+      "++Article.compteur"
+     ],
+     "explication": "On incrémente le compteur partagé puis on l'affecte au code.",
+     "extraitCode": "private static int compteur = 0;\npublic Article(String nom, double prixHT) {\n    this.code = ____;\n    this.nom = nom;\n    this.prixHT = prixHT;\n}",
+     "langage": "java"
+    },
+    {
+     "type": "VRAI_FAUX",
+     "enonce": "Un constructeur peut avoir le type de retour void.",
+     "explication": "Avec void, ce n'est plus un constructeur mais une méthode ordinaire.",
+     "choix": [
+      {
+       "libelle": "Vrai",
+       "correct": false
+      },
+      {
+       "libelle": "Faux",
+       "correct": true
+      }
+     ]
+    },
+    {
+     "type": "LECTURE_CODE",
+     "enonce": "Que fait le troisième constructeur ?",
+     "choix": [
+      {
+       "libelle": "Il ne compile pas",
+       "correct": false
+      },
+      {
+       "libelle": "Il crée une copie du nombre complexe passé en paramètre",
+       "correct": true
+      },
+      {
+       "libelle": "Il compare deux complexes",
+       "correct": false
+      },
+      {
+       "libelle": "Il modifie z",
+       "correct": false
+      }
+     ],
+     "explication": "this(...) appelle le constructeur à deux paramètres avec les valeurs de z.",
+     "difficulte": 2,
+     "extraitCode": "public Complexe(Complexe z) {\n    this(z.reel, z.imaginaire);\n}",
+     "langage": "java"
+    },
+    {
+     "type": "TEXTE_A_TROUS",
+     "enonce": "Complète : un constructeur porte le même nom que la ____.",
+     "reponsesAdmises": [
+      "classe"
+     ],
+     "explication": "Et il n'a pas de type de retour."
+    },
+    {
+     "type": "REDACTION",
+     "enonce": "Écris le constructeur sans paramètre de Complexe qui initialise les deux parties à zéro (Examen 2, question 2).",
+     "reponsesAdmises": [
+      "public Complexe()",
+      "reel = 0",
+      "imaginaire = 0"
+     ],
+     "explication": "public Complexe() { this.reel = 0; this.imaginaire = 0; } ou this(0, 0);"
+    }
+   ]
+  },
+  {
+   "titre": "Héritage",
+   "dureeEstimeeMin": 35,
+   "referencesPages": "Cours p. 21, TD exercice 4, examen 1",
+   "objectifs": "Utiliser extends et super, ordonner les constructeurs, redéfinir une méthode, distinguer surcharge et redéfinition.",
+   "fiche": "## Hériter pour réutiliser\n\nUne classe fille **hérite** des attributs et méthodes de sa classe mère avec `extends`. Elle peut ajouter ses propres membres et **redéfinir** une méthode héritée.\n\n```java\npublic class CompteBancaire {\n    protected double solde;\n    public void retirer(double m) { solde -= m; }\n}\n\npublic class CompteEpargne extends CompteBancaire {\n    @Override\n    public void retirer(double m) {\n        if (m <= 50000) super.retirer(m);   // limite de retrait\n    }\n}\n```\n\n### super\n\n- `super(...)` appelle le **constructeur** de la mère : obligatoirement en **première ligne** du constructeur de la fille.\n- `super.methode()` appelle la version de la **mère** d'une méthode redéfinie.\n\n```java\npublic class Fragile extends Article {\n    private String emballage;\n    public Fragile(String nom, double prixHT) { super(nom, prixHT); }\n    public Fragile(String nom, double prixHT, String emballage) {\n        super(nom, prixHT);\n        this.emballage = emballage;\n    }\n    @Override\n    public double prixTransport() { return 2 * super.prixTransport(); }\n}\n```\n\n### Surcharge ou redéfinition ?\n\n| | Surcharge | Redéfinition |\n|---|---|---|\n| Où | même classe | classe fille |\n| Signature | paramètres **différents** | **même** signature |\n| Choix | à la compilation | à l'exécution (type réel) |\n\n> **À retenir pour la copie** : Java n'autorise qu'**une seule classe mère** (`extends`), mais une classe peut implémenter **plusieurs interfaces**. Toutes les classes héritent de `Object`.\n\n> **Piège fréquent** : sans `super(...)` explicite, Java appelle `super()` sans argument. Si la mère n'a pas de constructeur vide, la fille **ne compile pas**.\n",
+   "cartes": [
+    {
+     "recto": "Mot-clé pour hériter d'une classe ?",
+     "verso": "extends"
+    },
+    {
+     "recto": "Combien de classes mères peut avoir une classe Java ?",
+     "verso": "Une seule (mais plusieurs interfaces)."
+    },
+    {
+     "recto": "Que contient la première ligne du constructeur d'une fille ?",
+     "verso": "Un appel super(...) ; sinon Java insère super() sans argument."
+    },
+    {
+     "recto": "Que fait super.methode() ?",
+     "verso": "Il appelle la version de la classe mère d'une méthode redéfinie."
+    },
+    {
+     "recto": "Surcharge : définition ?",
+     "verso": "Même nom de méthode, paramètres différents, dans la même classe."
+    },
+    {
+     "recto": "Redéfinition : définition ?",
+     "verso": "Même signature, dans la classe fille, pour changer le comportement hérité."
+    },
+    {
+     "recto": "Rôle de @Override ?",
+     "verso": "Demander au compilateur de vérifier qu'on redéfinit bien une méthode de la mère."
+    },
+    {
+     "recto": "De quelle classe héritent toutes les classes ?",
+     "verso": "Object"
+    }
+   ],
+   "questions": [
+    {
+     "type": "LECTURE_CODE",
+     "enonce": "Qu'affiche ce programme ?",
+     "choix": [
+      {
+       "libelle": "Le chat miaule",
+       "correct": true
+      },
+      {
+       "libelle": "L'animal fait un bruit",
+       "correct": false
+      },
+      {
+       "libelle": "Rien",
+       "correct": false
+      },
+      {
+       "libelle": "Erreur de compilation",
+       "correct": false
+      }
+     ],
+     "explication": "Chat redéfinit parler().",
+     "difficulte": 2,
+     "extraitCode": "class Animal { void parler() { System.out.println(\"L'animal fait un bruit\"); } }\nclass Chat extends Animal { void parler() { System.out.println(\"Le chat miaule\"); } }\n\nnew Chat().parler();",
+     "langage": "java"
+    },
+    {
+     "type": "LECTURE_CODE",
+     "enonce": "Pourquoi CompteCheque ne compile-t-il pas ?",
+     "choix": [
+      {
+       "libelle": "Une fille ne peut pas avoir de constructeur",
+       "correct": false
+      },
+      {
+       "libelle": "Java appelle super() implicitement et CompteBancaire n'a pas de constructeur vide",
+       "correct": true
+      },
+      {
+       "libelle": "extends est mal placé",
+       "correct": false
+      },
+      {
+       "libelle": "solde est private",
+       "correct": false
+      }
+     ],
+     "explication": "Il faut écrire super(solde) en première ligne.",
+     "difficulte": 2,
+     "extraitCode": "class CompteBancaire {\n    protected double solde;\n    CompteBancaire(double solde) { this.solde = solde; }\n}\nclass CompteCheque extends CompteBancaire {\n    CompteCheque() { }\n}",
+     "langage": "java"
+    },
+    {
+     "type": "QCM",
+     "enonce": "Le prix de transport d'un article fragile vaut deux fois le prix normal. Quel code est juste ?",
+     "choix": [
+      {
+       "libelle": "return 2 * this.prixHT;",
+       "correct": false
+      },
+      {
+       "libelle": "return 2 * prixTransport();",
+       "correct": false
+      },
+      {
+       "libelle": "return super(2 * prixTransport());",
+       "correct": false
+      },
+      {
+       "libelle": "return 2 * super.prixTransport();",
+       "correct": true
+      }
+     ],
+     "explication": "super.prixTransport() réutilise le calcul de la mère ; appeler prixTransport() seul serait un appel récursif infini.",
+     "difficulte": 2
+    },
+    {
+     "type": "CODE_A_COMPLETER",
+     "enonce": "Complète le constructeur de Fragile à partir de celui d'Article.",
+     "reponsesAdmises": [
+      "super(nom, prixHT)",
+      "super(nom,prixHT);"
+     ],
+     "explication": "super(...) appelle le constructeur de la classe de base.",
+     "extraitCode": "public Fragile(String nom, double prixHT) {\n    ____;\n}",
+     "langage": "java"
+    },
+    {
+     "type": "VRAI_FAUX",
+     "enonce": "Une classe Java peut hériter de deux classes avec extends A, B.",
+     "explication": "Héritage simple seulement ; pour plusieurs contrats on utilise des interfaces.",
+     "choix": [
+      {
+       "libelle": "Vrai",
+       "correct": false
+      },
+      {
+       "libelle": "Faux",
+       "correct": true
+      }
+     ]
+    },
+    {
+     "type": "QCM",
+     "enonce": "Dans le TD, CompteEpargne et CompteCheque « surchargent » retirer() avec la même signature. Quel est le terme exact ?",
+     "choix": [
+      {
+       "libelle": "Redéfinition",
+       "correct": true
+      },
+      {
+       "libelle": "Surcharge",
+       "correct": false
+      },
+      {
+       "libelle": "Instanciation",
+       "correct": false
+      },
+      {
+       "libelle": "Encapsulation",
+       "correct": false
+      }
+     ],
+     "explication": "Même signature dans une sous-classe : c'est une redéfinition (override).",
+     "difficulte": 2
+    },
+    {
+     "type": "LECTURE_CODE",
+     "enonce": "Qu'affiche ce programme ?",
+     "choix": [
+      {
+       "libelle": "A puis B",
+       "correct": true
+      },
+      {
+       "libelle": "B puis A",
+       "correct": false
+      },
+      {
+       "libelle": "B seulement",
+       "correct": false
+      },
+      {
+       "libelle": "A seulement",
+       "correct": false
+      }
+     ],
+     "explication": "Le constructeur de la mère s'exécute toujours avant le corps de celui de la fille.",
+     "difficulte": 2,
+     "extraitCode": "class A { A() { System.out.println(\"A\"); } }\nclass B extends A { B() { System.out.println(\"B\"); } }\n\nnew B();",
+     "langage": "java"
+    },
+    {
+     "type": "TEXTE_A_TROUS",
+     "enonce": "Complète : pour hériter d'Article, on écrit class Fragile ____ Article.",
+     "reponsesAdmises": [
+      "extends"
+     ],
+     "explication": "extends pour une classe, implements pour une interface."
+    }
+   ]
+  },
+  {
+   "titre": "Polymorphisme et redéfinition",
+   "dureeEstimeeMin": 40,
+   "referencesPages": "Cours p. 21 à 22, examen 1 question 6",
+   "objectifs": "Prévoir la méthode exécutée selon le type réel, utiliser une référence de type mère, redéfinir toString().",
+   "fiche": "## Un même appel, des comportements différents\n\nUne variable de type **mère** peut désigner un objet **fille**. À l'exécution, Java appelle la méthode du **type réel** de l'objet : c'est la **liaison dynamique**.\n\n```java\nAnimal a1 = new Chien();\na1.parler();               // Le chien aboie\n```\n\n### Type déclaré et type réel\n\n- Le **type déclaré** (`Animal`) décide de ce qu'on a le **droit d'appeler** (vérifié à la compilation).\n- Le **type réel** (`Chien`) décide de la **version exécutée**.\n\n```java\nArticle tv = new Fragile(\"LG\", 7000.00);\ndouble p = tv.prixTransport();   // version de Fragile : 2 × 5 % × 7000 = 700.0\n```\n\nOui, on peut écrire `Article tv = new Fragile(...)` : un `Fragile` **est un** `Article`.\n\n### Collections polymorphes\n\n```java\nList<Forme> formes = List.of(new Cercle(1), new Rectangle(2, 3));\nfor (Forme f : formes) System.out.println(f.getSurface());\n```\n\n### toString()\n\nRedéfinir `toString()` dans chaque classe donne une représentation lisible de l'objet, utilisée automatiquement par `System.out.println(objet)` et par la concaténation de chaînes.\n\n> **À retenir pour la copie** : l'intérêt de redéfinir `toString()` est d'afficher un objet de façon lisible (sinon on obtient `NomClasse@1b6d3586`).\n\n> **Piège fréquent** : les **attributs** ne sont pas polymorphes, seules les méthodes le sont. Et une méthode `static` ou `final` ne se redéfinit pas.\n",
+   "cartes": [
+    {
+     "recto": "Qu'est-ce que le polymorphisme ?",
+     "verso": "Un même appel de méthode produit des comportements différents selon le type réel de l'objet."
+    },
+    {
+     "recto": "Qui choisit la méthode exécutée ?",
+     "verso": "Le type réel de l'objet, à l'exécution (liaison dynamique)."
+    },
+    {
+     "recto": "Qui décide des méthodes qu'on peut appeler ?",
+     "verso": "Le type déclaré de la variable, à la compilation."
+    },
+    {
+     "recto": "Article tv = new Fragile(\"LG\", 7000) est-il correct ?",
+     "verso": "Oui : un Fragile est un Article. Son prix de transport vaut 700.0."
+    },
+    {
+     "recto": "Intérêt de redéfinir toString() ?",
+     "verso": "Obtenir un affichage lisible de l'objet, utilisé par println et la concaténation."
+    },
+    {
+     "recto": "Affichage d'un objet sans toString() redéfini ?",
+     "verso": "NomDeClasse@ suivi d'un code de hachage."
+    },
+    {
+     "recto": "Une méthode final peut-elle être redéfinie ?",
+     "verso": "Non."
+    }
+   ],
+   "questions": [
+    {
+     "type": "LECTURE_CODE",
+     "enonce": "Qu'affiche ce programme ?",
+     "choix": [
+      {
+       "libelle": "BA",
+       "correct": true
+      },
+      {
+       "libelle": "AA",
+       "correct": false
+      },
+      {
+       "libelle": "AB",
+       "correct": false
+      },
+      {
+       "libelle": "Erreur de compilation à la ligne 4",
+       "correct": false
+      }
+     ],
+     "explication": "x désigne un objet B : x.nom() exécute la version de B ; new A().nom() renvoie A.",
+     "difficulte": 2,
+     "extraitCode": "class A { String nom() { return \"A\"; } }\nclass B extends A { String nom() { return \"B\"; } }\n\nA x = new B();\nSystem.out.println(x.nom() + new A().nom());",
+     "langage": "java"
+    },
+    {
+     "type": "LECTURE_CODE",
+     "enonce": "Quel est le prix de transport de tv ? (prixTransport d'Article = 5 % du prix HT, Fragile le double)",
+     "choix": [
+      {
+       "libelle": "700.0",
+       "correct": true
+      },
+      {
+       "libelle": "350.0",
+       "correct": false
+      },
+      {
+       "libelle": "7000.0",
+       "correct": false
+      },
+      {
+       "libelle": "Erreur de compilation",
+       "correct": false
+      }
+     ],
+     "explication": "Le type réel est Fragile : 2 × 0,05 × 7000 = 700.",
+     "difficulte": 2,
+     "extraitCode": "Article tv = new Fragile(\"LG\", 7000.00);\nSystem.out.println(tv.prixTransport());",
+     "langage": "java"
+    },
+    {
+     "type": "LECTURE_CODE",
+     "enonce": "Pourquoi la ligne 3 ne compile-t-elle pas ?",
+     "choix": [
+      {
+       "libelle": "Le type déclaré Animal ne possède pas la méthode rapporter()",
+       "correct": true
+      },
+      {
+       "libelle": "new Chien() est interdit",
+       "correct": false
+      },
+      {
+       "libelle": "Chien n'hérite pas d'Animal",
+       "correct": false
+      },
+      {
+       "libelle": "rapporter() est static",
+       "correct": false
+      }
+     ],
+     "explication": "Le compilateur ne regarde que le type déclaré. Il faudrait un transtypage : ((Chien) a).rapporter().",
+     "difficulte": 2,
+     "extraitCode": "class Animal { }\nclass Chien extends Animal { void rapporter() { } }\nAnimal a = new Chien();\na.rapporter();",
+     "langage": "java"
+    },
+    {
+     "type": "LECTURE_CODE",
+     "enonce": "Qu'affiche ce programme ?",
+     "choix": [
+      {
+       "libelle": "A",
+       "correct": true
+      },
+      {
+       "libelle": "B",
+       "correct": false
+      },
+      {
+       "libelle": "AB",
+       "correct": false
+      },
+      {
+       "libelle": "Erreur de compilation",
+       "correct": false
+      }
+     ],
+     "explication": "Les attributs ne sont pas polymorphes : x.nom lit l'attribut du type déclaré A.",
+     "difficulte": 2,
+     "extraitCode": "class A { String nom = \"A\"; }\nclass B extends A { String nom = \"B\"; }\n\nA x = new B();\nSystem.out.println(x.nom);",
+     "langage": "java"
+    },
+    {
+     "type": "VRAI_FAUX",
+     "enonce": "On peut ranger des Cercle et des Rectangle dans une List<Forme>.",
+     "explication": "Chaque élément est une Forme ; getSurface() appelle la version de chaque classe.",
+     "choix": [
+      {
+       "libelle": "Vrai",
+       "correct": true
+      },
+      {
+       "libelle": "Faux",
+       "correct": false
+      }
+     ]
+    },
+    {
+     "type": "QCM",
+     "enonce": "Quel est l'intérêt de redéfinir toString() dans toutes vos classes ?",
+     "choix": [
+      {
+       "libelle": "Afficher les objets de façon lisible",
+       "correct": true
+      },
+      {
+       "libelle": "Accélérer le programme",
+       "correct": false
+      },
+      {
+       "libelle": "Rendre les objets comparables",
+       "correct": false
+      },
+      {
+       "libelle": "Permettre l'héritage",
+       "correct": false
+      }
+     ],
+     "explication": "println(objet) et la concaténation appellent toString().",
+     "difficulte": 2
+    },
+    {
+     "type": "REDACTION",
+     "enonce": "Écris la méthode toString() d'Article qui renvoie le code suivi du nom.",
+     "reponsesAdmises": [
+      "public String toString()",
+      "return",
+      "code",
+      "nom"
+     ],
+     "explication": "public String toString() { return this.code + \" \" + this.nom; }"
+    }
+   ]
+  },
+  {
+   "titre": "Classes abstraites et interfaces",
+   "dureeEstimeeMin": 45,
+   "referencesPages": "Cours p. 22, TD exercices 3 et 5, examen 1",
+   "objectifs": "Définir une classe abstraite et une interface, savoir ce qu'elles peuvent contenir, choisir entre les deux.",
+   "fiche": "## Classe abstraite\n\nUne classe **abstraite** est une classe **incomplète** : elle ne peut **pas être instanciée**. Elle peut contenir des méthodes **abstraites** (sans corps), que ses filles concrètes doivent implémenter, mais aussi des attributs, des constructeurs et des méthodes normales.\n\n```java\npublic abstract class Forme {\n    public abstract double surface();\n    public abstract double perimetre();\n}\n\npublic class Cercle extends Forme {\n    private double rayon;\n    public Cercle(double r) { rayon = r; }\n    public double surface()   { return Math.PI * rayon * rayon; }\n    public double perimetre() { return 2 * Math.PI * rayon; }\n}\n```\n\n## Interface\n\nUne **interface** est un **contrat** : elle déclare des méthodes que les classes s'engagent à fournir avec `implements`.\n\n```java\npublic interface Forme {\n    double getSurface();        // implicitement public abstract\n}\n\npublic class Rectangle implements Forme {\n    private double l, h;\n    public double getSurface() { return l * h; }\n}\n```\n\nUne interface peut contenir des **déclarations de méthodes et des constantes** (`public static final`), et depuis Java 8 des méthodes `default` et `static`. Elle **ne contient pas de constructeur** ni d'attribut d'instance.\n\n### Choisir\n\n| | Classe abstraite | Interface |\n|---|---|---|\n| Mot-clé | `abstract class`, `extends` | `interface`, `implements` |\n| Héritage | une seule | plusieurs |\n| Contenu | attributs, constructeurs, méthodes concrètes et abstraites | méthodes et constantes |\n| Usage | partager du code entre classes proches | imposer un comportement (ex. `Exportable`) |\n\n> **À retenir pour la copie** : une classe abstraite **n'est pas obligée** de contenir une méthode abstraite. Pour rendre des articles exportables : créer une interface `Exportable` (par ex. `double prixExport()`) et la faire implémenter par les articles concernés.\n\n> **Piège fréquent** : oublier `public` en implémentant une méthode d'interface : la méthode de l'interface est publique, réduire sa visibilité ne compile pas.\n",
+   "cartes": [
+    {
+     "recto": "Peut-on instancier une classe abstraite ?",
+     "verso": "Non, jamais avec new."
+    },
+    {
+     "recto": "Une classe abstraite doit-elle avoir une méthode abstraite ?",
+     "verso": "Non, ce n'est pas obligatoire."
+    },
+    {
+     "recto": "Que contient une interface ?",
+     "verso": "Des déclarations de méthodes et des constantes (plus default et static depuis Java 8)."
+    },
+    {
+     "recto": "Une interface peut-elle avoir un constructeur ?",
+     "verso": "Non."
+    },
+    {
+     "recto": "Syntaxe pour définir une interface ?",
+     "verso": "public interface Nom { type methode(); }"
+    },
+    {
+     "recto": "Différence classe abstraite et interface ?",
+     "verso": "La classe abstraite peut contenir du code et des attributs, une seule par classe ; l'interface est un contrat, on peut en implémenter plusieurs."
+    },
+    {
+     "recto": "Mot-clé pour implémenter une interface ?",
+     "verso": "implements"
+    },
+    {
+     "recto": "Comment rendre un article exportable ?",
+     "verso": "Créer une interface Exportable et la faire implémenter par les classes d'articles concernées."
+    }
+   ],
+   "questions": [
+    {
+     "type": "QCM",
+     "enonce": "Au sujet du mot-clé abstract, quelle assertion est FAUSSE ?",
+     "choix": [
+      {
+       "libelle": "Une classe abstraite ne peut être instanciée",
+       "correct": false
+      },
+      {
+       "libelle": "Une méthode abstraite n'a pas d'implémentation",
+       "correct": false
+      },
+      {
+       "libelle": "Une classe abstraite doit contenir au moins une méthode abstraite",
+       "correct": true
+      },
+      {
+       "libelle": "Une classe abstraite n'a pas forcément de classe fille",
+       "correct": false
+      }
+     ],
+     "explication": "Une classe peut être abstraite sans aucune méthode abstraite, simplement pour interdire son instanciation.",
+     "difficulte": 2
+    },
+    {
+     "type": "QCM",
+     "enonce": "Une interface en Java peut contenir :",
+     "choix": [
+      {
+       "libelle": "Uniquement des méthodes static",
+       "correct": false
+      },
+      {
+       "libelle": "Des déclarations de méthodes et de constructeurs",
+       "correct": false
+      },
+      {
+       "libelle": "Des attributs d'instance",
+       "correct": false
+      },
+      {
+       "libelle": "Des déclarations de méthodes et de constantes",
+       "correct": true
+      }
+     ],
+     "explication": "QCM de l'examen type : méthodes et constantes, jamais de constructeur.",
+     "difficulte": 2
+    },
+    {
+     "type": "LECTURE_CODE",
+     "enonce": "Pourquoi la ligne 2 ne compile-t-elle pas ?",
+     "choix": [
+      {
+       "libelle": "surface() doit être static",
+       "correct": false
+      },
+      {
+       "libelle": "Forme est abstraite et ne peut pas être instanciée",
+       "correct": true
+      },
+      {
+       "libelle": "Il manque un paramètre",
+       "correct": false
+      },
+      {
+       "libelle": "Forme doit être une interface",
+       "correct": false
+      }
+     ],
+     "explication": "On instancie une sous-classe concrète : Forme f = new Cercle(2);",
+     "difficulte": 2,
+     "extraitCode": "abstract class Forme { abstract double surface(); }\nForme f = new Forme();",
+     "langage": "java"
+    },
+    {
+     "type": "QCM",
+     "enonce": "Une classe peut-elle implémenter deux interfaces ?",
+     "choix": [
+      {
+       "libelle": "Seulement si elle est abstraite",
+       "correct": false
+      },
+      {
+       "libelle": "Oui : class Canard implements Volant, Nageant",
+       "correct": true
+      },
+      {
+       "libelle": "Seulement avec extends",
+       "correct": false
+      },
+      {
+       "libelle": "Non, une seule",
+       "correct": false
+      }
+     ],
+     "explication": "C'est la façon d'obtenir plusieurs contrats malgré l'héritage simple.",
+     "difficulte": 2
+    },
+    {
+     "type": "CODE_A_COMPLETER",
+     "enonce": "Complète la déclaration pour que Rectangle respecte le contrat Forme.",
+     "reponsesAdmises": [
+      "implements"
+     ],
+     "explication": "implements pour une interface.",
+     "extraitCode": "public class Rectangle ____ Forme {\n    public double getSurface() { return l * h; }\n}",
+     "langage": "java"
+    },
+    {
+     "type": "VRAI_FAUX",
+     "enonce": "Une méthode abstraite possède un corps entre accolades.",
+     "explication": "Elle se termine par un point-virgule : abstract double aire();",
+     "choix": [
+      {
+       "libelle": "Vrai",
+       "correct": false
+      },
+      {
+       "libelle": "Faux",
+       "correct": true
+      }
+     ]
+    },
+    {
+     "type": "LECTURE_CODE",
+     "enonce": "Qu'affiche ce programme ?",
+     "choix": [
+      {
+       "libelle": "12.0",
+       "correct": true
+      },
+      {
+       "libelle": "0.0",
+       "correct": false
+      },
+      {
+       "libelle": "7.0",
+       "correct": false
+      },
+      {
+       "libelle": "Erreur de compilation",
+       "correct": false
+      }
+     ],
+     "explication": "Le type déclaré est l'interface, la méthode exécutée est celle de Rectangle : 3 × 4.",
+     "difficulte": 2,
+     "extraitCode": "interface Forme { double getSurface(); }\nclass Rectangle implements Forme {\n    double l = 3, h = 4;\n    public double getSurface() { return l * h; }\n}\nForme f = new Rectangle();\nSystem.out.println(f.getSurface());",
+     "langage": "java"
+    },
+    {
+     "type": "REDACTION",
+     "enonce": "Quelle est la différence entre une classe abstraite et une interface ? Donne la syntaxe d'une interface (question de cours).",
+     "reponsesAdmises": [
+      "instancier",
+      "implements",
+      "plusieurs",
+      "interface"
+     ],
+     "explication": "Classe abstraite : peut contenir attributs et code, une seule classe mère. Interface : contrat, on peut en implémenter plusieurs. Syntaxe : public interface Volant { void voler(); }"
+    }
+   ]
+  },
+  {
+   "titre": "Collections et génériques",
+   "dureeEstimeeMin": 35,
+   "referencesPages": "Cours p. 27 à 30, TD exercices 1 et 2",
+   "objectifs": "Choisir entre ArrayList, LinkedList, HashSet, TreeSet et HashMap, parcourir avec for-each, comprendre <T>.",
+   "fiche": "## Les collections du cours\n\n| Collection | Ce qu'il faut retenir |\n|---|---|\n| `ArrayList` | tableau dynamique : **accès rapide par indice** |\n| `LinkedList` | liste chaînée : **insertion et suppression rapides** (en tête, au milieu) |\n| `HashSet` | ensemble **sans doublons**, non trié |\n| `TreeSet` | ensemble sans doublons, **trié** |\n| `HashMap` | associe une **clé** à une **valeur** |\n| `TreeMap` | map triée par clé |\n\n> **À retenir pour la copie** : une `List` peut contenir **deux fois le même élément**, un `Set` non.\n\n### La banque du TD\n\n```java\npublic class Banque {\n    private List<Compte> comptes = new ArrayList<>();\n\n    public void ajouter(Compte c)   { comptes.add(c); }\n    public void supprimer(Compte c) { comptes.remove(c); }\n    public boolean contient(Compte c) { return comptes.contains(c); }\n}\n```\n\nLa relation entre `Magasin` et `Article` est une **agrégation** (un magasin contient des articles) : on la code par un attribut `List<Article>` dans `Magasin`.\n\n### for-each et génériques\n\n```java\nfor (Compte c : comptes) System.out.println(c);\n```\n\n`public class MaClass<T> { ... }` définit un **type générique** : `T` sera remplacé par un vrai type à l'usage (`MaClass<String>`). Une `ArrayList<Integer>` n'accepte que des `Integer`.\n\n> **Piège fréquent** : dans un `Set<Integer>`, `s.add('2')` ne compile pas : `'2'` est un `char`, il n'est pas converti en `Integer`.\n",
+   "cartes": [
+    {
+     "recto": "ArrayList ou LinkedList pour accéder souvent par indice ?",
+     "verso": "ArrayList : accès direct par indice."
+    },
+    {
+     "recto": "ArrayList ou LinkedList pour insérer souvent en tête ?",
+     "verso": "LinkedList : insertion et suppression rapides."
+    },
+    {
+     "recto": "Différence entre List et Set ?",
+     "verso": "Une List accepte les doublons, un Set non."
+    },
+    {
+     "recto": "HashSet ou TreeSet pour un affichage trié ?",
+     "verso": "TreeSet."
+    },
+    {
+     "recto": "À quoi sert une HashMap ?",
+     "verso": "Associer une clé à une valeur : put(cle, valeur), get(cle)."
+    },
+    {
+     "recto": "Que définit public class MaClass<T> ?",
+     "verso": "Un type générique."
+    },
+    {
+     "recto": "Quelle relation entre Magasin et Article ?",
+     "verso": "Une agrégation : le magasin contient une collection d'articles."
+    },
+    {
+     "recto": "Méthodes add() et contains() du Magasin ?",
+     "verso": "articles.add(a); et return articles.contains(a);"
+    }
+   ],
+   "questions": [
+    {
+     "type": "QCM",
+     "enonce": "Quelle différence existe-t-il entre les interfaces List et Set ?",
+     "choix": [
+      {
+       "libelle": "Un Set peut contenir deux fois le même élément, pas une List",
+       "correct": false
+      },
+      {
+       "libelle": "Une List peut contenir deux fois le même élément, pas un Set",
+       "correct": true
+      },
+      {
+       "libelle": "Une List peut contenir une référence null, pas un Set",
+       "correct": false
+      },
+      {
+       "libelle": "Un Set peut contenir une référence null, pas une List",
+       "correct": false
+      }
+     ],
+     "explication": "QCM de l'examen type.",
+     "difficulte": 2
+    },
+    {
+     "type": "QCM",
+     "enonce": "La déclaration public class MaClass<T> { } permet de définir :",
+     "choix": [
+      {
+       "libelle": "Une classe abstraite dont T hérite forcément",
+       "correct": false
+      },
+      {
+       "libelle": "Un type générique",
+       "correct": true
+      },
+      {
+       "libelle": "Rien du tout en Java",
+       "correct": false
+      },
+      {
+       "libelle": "Un type comparable avec T",
+       "correct": false
+      }
+     ],
+     "explication": "QCM de l'examen type.",
+     "difficulte": 2
+    },
+    {
+     "type": "LECTURE_CODE",
+     "enonce": "Que fait ce code ?",
+     "choix": [
+      {
+       "libelle": "Il affiche [3, 1, 2]",
+       "correct": false
+      },
+      {
+       "libelle": "Il affiche [1, 2, 3]",
+       "correct": false
+      },
+      {
+       "libelle": "Il ne compile pas",
+       "correct": true
+      },
+      {
+       "libelle": "Il compile mais lève une exception",
+       "correct": false
+      }
+     ],
+     "explication": "'2' est un char : il n'est pas accepté par un Set<Integer>. Question piège de l'examen type.",
+     "difficulte": 2,
+     "extraitCode": "Set<Integer> s = new TreeSet<Integer>();\ns.add(3);\ns.add(1);\ns.add('2');\nSystem.out.println(s);",
+     "langage": "java"
+    },
+    {
+     "type": "LECTURE_CODE",
+     "enonce": "Qu'affiche ce programme ?",
+     "choix": [
+      {
+       "libelle": "[10, 20]",
+       "correct": true
+      },
+      {
+       "libelle": "[20, 10]",
+       "correct": false
+      },
+      {
+       "libelle": "[20, 10, 20]",
+       "correct": false
+      },
+      {
+       "libelle": "[10, 20, 20]",
+       "correct": false
+      }
+     ],
+     "explication": "TreeSet : pas de doublon et ordre croissant.",
+     "difficulte": 2,
+     "extraitCode": "TreeSet<Integer> n = new TreeSet<>();\nn.add(20);\nn.add(10);\nn.add(20);\nSystem.out.println(n);",
+     "langage": "java"
+    },
+    {
+     "type": "LECTURE_CODE",
+     "enonce": "Qu'affiche ce programme ?",
+     "choix": [
+      {
+       "libelle": "2",
+       "correct": true
+      },
+      {
+       "libelle": "3",
+       "correct": false
+      },
+      {
+       "libelle": "1",
+       "correct": false
+      },
+      {
+       "libelle": "Erreur de compilation",
+       "correct": false
+      }
+     ],
+     "explication": "Le HashSet ignore le second \"Java\".",
+     "difficulte": 2,
+     "extraitCode": "HashSet<String> e = new HashSet<>();\ne.add(\"Java\");\ne.add(\"Python\");\ne.add(\"Java\");\nSystem.out.println(e.size());",
+     "langage": "java"
+    },
+    {
+     "type": "CODE_A_COMPLETER",
+     "enonce": "Complète la méthode contains() du Magasin, le plus simplement possible.",
+     "reponsesAdmises": [
+      "return articles.contains(a);"
+     ],
+     "explication": "La liste fait déjà le travail.",
+     "extraitCode": "private List<Article> articles = new ArrayList<>();\npublic boolean contains(Article a) {\n    ____\n}",
+     "langage": "java"
+    },
+    {
+     "type": "QCM",
+     "enonce": "Quelle collection choisir pour retrouver l'âge d'un étudiant à partir de son nom ?",
+     "choix": [
+      {
+       "libelle": "ArrayList<Integer>",
+       "correct": false
+      },
+      {
+       "libelle": "TreeSet<String>",
+       "correct": false
+      },
+      {
+       "libelle": "LinkedList<String>",
+       "correct": false
+      },
+      {
+       "libelle": "HashMap<String, Integer>",
+       "correct": true
+      }
+     ],
+     "explication": "Une map associe une clé (le nom) à une valeur (l'âge).",
+     "difficulte": 2
+    },
+    {
+     "type": "REDACTION",
+     "enonce": "Quelle est la différence entre ArrayList et LinkedList ? (question de cours)",
+     "reponsesAdmises": [
+      "tableau",
+      "indice",
+      "chaînée",
+      "insertion"
+     ],
+     "explication": "ArrayList repose sur un tableau dynamique : accès rapide par indice. LinkedList est une liste chaînée : insertion et suppression rapides."
+    }
+   ]
+  },
+  {
+   "titre": "Exceptions",
+   "dureeEstimeeMin": 30,
+   "referencesPages": "Cours p. 24 à 26, examen 2 question 11",
+   "objectifs": "Utiliser try, catch, finally, lever une exception avec throw, créer sa propre exception, distinguer vérifiées et non vérifiées.",
+   "fiche": "## Gérer les erreurs\n\nUne **exception** est une erreur qui interrompt l'exécution normale. On la **traite** avec `try / catch / finally`.\n\n```java\ntry {\n    int division = 10 / 0;\n} catch (ArithmeticException e) {\n    System.out.println(\"Erreur : division par zéro !\");\n} finally {\n    System.out.println(\"Toujours exécuté\");\n}\n```\n\n- `try` : le code risqué.\n- `catch` : capture et traite. On peut en mettre **plusieurs** à la suite d'un même `try`, du plus précis au plus général.\n- `finally` : **toujours exécuté**, même après un `return` (libération de ressources).\n\n### Lever une exception\n\n```java\npublic Complexe diviser(Complexe z) {\n    double d = z.reel * z.reel + z.imaginaire * z.imaginaire;\n    if (d == 0) throw new ArithmeticException(\"Division par un complexe nul\");\n    return new Complexe((reel * z.reel + imaginaire * z.imaginaire) / d,\n                        (imaginaire * z.reel - reel * z.imaginaire) / d);\n}\n```\n\n### Créer sa propre exception\n\n```java\nclass MonException extends Exception {\n    public MonException(String message) { super(message); }\n}\nstatic void verifierAge(int age) throws MonException {\n    if (age < 18) throw new MonException(\"Mineur non autorisé !\");\n}\n```\n\n### Deux familles\n\n| | Vérifiées (checked) | Non vérifiées (unchecked) |\n|---|---|---|\n| Héritent de | `Exception` | `RuntimeException` |\n| Obligation | traiter (`try/catch`) ou déclarer (`throws`) | aucune |\n| Exemples | `IOException`, `SQLException` | `ArithmeticException`, `NullPointerException`, `ArrayIndexOutOfBoundsException` |\n\n> **À retenir pour la copie** : `try-catch-finally` sert à **traiter les exceptions**. `throw` lève une exception, `throws` la déclare dans la signature.\n\n> **Piège fréquent** : un `catch (Exception e)` placé avant un `catch (ArithmeticException e)` rend le second inaccessible : erreur de compilation.\n",
+   "cartes": [
+    {
+     "recto": "À quoi sert try-catch-finally ?",
+     "verso": "À traiter les exceptions."
+    },
+    {
+     "recto": "Quand le bloc finally s'exécute-t-il ?",
+     "verso": "Toujours, qu'une exception survienne ou non, même après un return."
+    },
+    {
+     "recto": "Peut-on mettre plusieurs catch après un try ?",
+     "verso": "Oui, du plus précis au plus général."
+    },
+    {
+     "recto": "throw ou throws ?",
+     "verso": "throw lève une exception ; throws la déclare dans la signature de la méthode."
+    },
+    {
+     "recto": "Comment créer sa propre exception ?",
+     "verso": "Une classe qui hérite d'Exception (ou de RuntimeException) et appelle super(message)."
+    },
+    {
+     "recto": "Exception vérifiée : exemple et règle ?",
+     "verso": "IOException : il faut la traiter ou la déclarer avec throws."
+    },
+    {
+     "recto": "Exception non vérifiée : de quoi hérite-t-elle ?",
+     "verso": "De RuntimeException ; la traiter n'est pas obligatoire."
+    },
+    {
+     "recto": "Quelle exception pour une division par un complexe nul ?",
+     "verso": "ArithmeticException."
+    }
+   ],
+   "questions": [
+    {
+     "type": "QCM",
+     "enonce": "Dans quelle situation utilise-t-on la séquence try-catch-finally ?",
+     "choix": [
+      {
+       "libelle": "Pour déboguer le code",
+       "correct": false
+      },
+      {
+       "libelle": "Pour sortir du programme",
+       "correct": false
+      },
+      {
+       "libelle": "Pour traiter les exceptions",
+       "correct": true
+      }
+     ],
+     "explication": "QCM de l'examen type.",
+     "difficulte": 2
+    },
+    {
+     "type": "VRAI_FAUX",
+     "enonce": "On peut utiliser plusieurs blocs catch après un bloc try.",
+     "explication": "Chaque catch traite un type d'exception. QCM de l'examen type.",
+     "choix": [
+      {
+       "libelle": "Vrai",
+       "correct": true
+      },
+      {
+       "libelle": "Faux",
+       "correct": false
+      }
+     ]
+    },
+    {
+     "type": "LECTURE_CODE",
+     "enonce": "Qu'affiche ce programme ?",
+     "choix": [
+      {
+       "libelle": "Erreur puis Fin",
+       "correct": true
+      },
+      {
+       "libelle": "Fin",
+       "correct": false
+      },
+      {
+       "libelle": "Erreur",
+       "correct": false
+      },
+      {
+       "libelle": "Rien, le programme plante",
+       "correct": false
+      }
+     ],
+     "explication": "L'exception est capturée, puis finally s'exécute.",
+     "difficulte": 2,
+     "extraitCode": "try {\n    int x = 10 / 0;\n    System.out.println(\"OK\");\n} catch (ArithmeticException e) {\n    System.out.println(\"Erreur\");\n} finally {\n    System.out.println(\"Fin\");\n}",
+     "langage": "java"
+    },
+    {
+     "type": "LECTURE_CODE",
+     "enonce": "Quelle exception est levée ?",
+     "choix": [
+      {
+       "libelle": "NullPointerException",
+       "correct": false
+      },
+      {
+       "libelle": "IOException",
+       "correct": false
+      },
+      {
+       "libelle": "ArithmeticException",
+       "correct": false
+      },
+      {
+       "libelle": "ArrayIndexOutOfBoundsException",
+       "correct": true
+      }
+     ],
+     "explication": "La case 5 n'existe pas dans un tableau de 2 cases.",
+     "difficulte": 2,
+     "extraitCode": "int[] tab = new int[2];\nSystem.out.println(tab[5]);",
+     "langage": "java"
+    },
+    {
+     "type": "CODE_A_COMPLETER",
+     "enonce": "Complète pour lever l'exception demandée quand le diviseur est nul.",
+     "reponsesAdmises": [
+      "throw"
+     ],
+     "explication": "throw lève l'exception ; throws la déclare.",
+     "extraitCode": "if (d == 0) ____ new ArithmeticException(\"Division par zéro\");",
+     "langage": "java"
+    },
+    {
+     "type": "QCM",
+     "enonce": "Quelle exception est vérifiée (checked) ?",
+     "choix": [
+      {
+       "libelle": "IOException",
+       "correct": true
+      },
+      {
+       "libelle": "ArithmeticException",
+       "correct": false
+      },
+      {
+       "libelle": "NullPointerException",
+       "correct": false
+      },
+      {
+       "libelle": "ArrayIndexOutOfBoundsException",
+       "correct": false
+      }
+     ],
+     "explication": "IOException hérite directement d'Exception ; les trois autres de RuntimeException.",
+     "difficulte": 2
+    },
+    {
+     "type": "LECTURE_CODE",
+     "enonce": "Pourquoi ce code ne compile-t-il pas ?",
+     "choix": [
+      {
+       "libelle": "finally manque",
+       "correct": false
+      },
+      {
+       "libelle": "On ne peut pas capturer ArithmeticException",
+       "correct": false
+      },
+      {
+       "libelle": "Le try est vide",
+       "correct": false
+      },
+      {
+       "libelle": "Le second catch est inaccessible : Exception attrape déjà tout",
+       "correct": true
+      }
+     ],
+     "explication": "Il faut placer le catch le plus précis en premier.",
+     "difficulte": 2,
+     "extraitCode": "try { int x = 1 / 0; }\ncatch (Exception e) { }\ncatch (ArithmeticException e) { }",
+     "langage": "java"
+    },
+    {
+     "type": "TEXTE_A_TROUS",
+     "enonce": "Complète : pour créer sa propre exception vérifiée, la classe hérite de ____.",
+     "reponsesAdmises": [
+      "Exception"
+     ],
+     "explication": "class MonException extends Exception { ... }"
+    },
+    {
+     "type": "QCM",
+     "enonce": "Quelle instruction crée un nouveau tableau d'entiers de type int de 5 cases ?",
+     "choix": [
+      {
+       "libelle": "int t = new int[5];",
+       "correct": false
+      },
+      {
+       "libelle": "Array t = new int[5];",
+       "correct": false
+      },
+      {
+       "libelle": "Array t = new Array(\"int\", 5);",
+       "correct": false
+      },
+      {
+       "libelle": "int[] t = new int[4];",
+       "correct": false
+      },
+      {
+       "libelle": "int[] t = new int[5];",
+       "correct": true
+      }
+     ],
+     "explication": "QCM de l'examen type.",
+     "difficulte": 2,
+     "examenSeulement": true
+    },
+    {
+     "type": "QCM",
+     "enonce": "Quel est le module du nombre complexe 3 + 4i ?",
+     "choix": [
+      {
+       "libelle": "1",
+       "correct": false
+      },
+      {
+       "libelle": "5",
+       "correct": true
+      },
+      {
+       "libelle": "7",
+       "correct": false
+      },
+      {
+       "libelle": "25",
+       "correct": false
+      }
+     ],
+     "explication": "√(3² + 4²) = √25 = 5.",
+     "difficulte": 2,
+     "examenSeulement": true
+    },
+    {
+     "type": "QCM",
+     "enonce": "Que renvoie conjugue() pour z = 2 − 5i ?",
+     "choix": [
+      {
+       "libelle": "z modifié en 2 + 5i",
+       "correct": false
+      },
+      {
+       "libelle": "−2 + 5i",
+       "correct": false
+      },
+      {
+       "libelle": "−2 − 5i",
+       "correct": false
+      },
+      {
+       "libelle": "Un nouvel objet 2 + 5i",
+       "correct": true
+      }
+     ],
+     "explication": "Le conjugué change le signe de la partie imaginaire et ne modifie pas l'objet initial.",
+     "difficulte": 2,
+     "examenSeulement": true
+    },
+    {
+     "type": "REDACTION",
+     "enonce": "Écris la méthode additionner(Complexe z) qui renvoie un nouvel objet.",
+     "reponsesAdmises": [
+      "new Complexe",
+      "reel + z.reel",
+      "imaginaire + z.imaginaire"
+     ],
+     "explication": "return new Complexe(this.reel + z.reel, this.imaginaire + z.imaginaire);",
+     "examenSeulement": true
+    },
+    {
+     "type": "QCM",
+     "enonce": "Pourquoi compare-t-on deux double avec une tolérance (10⁻⁹) dans estEgalA ?",
+     "choix": [
+      {
+       "libelle": "== est interdit sur les double",
+       "correct": false
+      },
+      {
+       "libelle": "Pour aller plus vite",
+       "correct": false
+      },
+      {
+       "libelle": "Les calculs en virgule flottante produisent de petites imprécisions",
+       "correct": true
+      },
+      {
+       "libelle": "Parce que double ne gère pas les négatifs",
+       "correct": false
+      }
+     ],
+     "explication": "Math.abs(a - b) <= 1e-9 plutôt que a == b.",
+     "difficulte": 2,
+     "examenSeulement": true
+    }
+   ]
+  }
+ ]
+}

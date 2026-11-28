@@ -1,0 +1,24 @@
+@startuml
+!include _style.iuml
+title Cycles de vie
+state Module {
+  [*] --> BROUILLON : créer / importer
+  BROUILLON --> EN_RELECTURE : soumettre
+  EN_RELECTURE --> BROUILLON : corrections
+  EN_RELECTURE --> PUBLIE : publier [relu]
+  PUBLIE --> EN_RELECTURE : nouvelle version
+  PUBLIE --> ARCHIVE : archiver
+  ARCHIVE --> [*]
+}
+state Seance {
+  [*] --> PLANIFIEE
+  PLANIFIEE --> EN_COURS : commencer
+  EN_COURS --> PLANIFIEE : interrompre
+  EN_COURS --> FAITE : terminer
+  PLANIFIEE --> MANQUEE : minuit passé
+  MANQUEE --> REPORTEE : recalcul du plan
+  PLANIFIEE --> REPORTEE : reporter
+  REPORTEE --> PLANIFIEE : replanifiée
+  FAITE --> [*]
+}
+@enduml

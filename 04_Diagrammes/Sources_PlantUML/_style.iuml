@@ -1,0 +1,13 @@
+skinparam defaultFontName "Inter"
+skinparam shadowing false
+skinparam roundCorner 10
+skinparam ArrowColor #334155
+skinparam ClassBorderColor #1d4ed8
+skinparam ClassHeaderBackgroundColor #dbeafe
+skinparam ActorBorderColor #0b1e3f
+skinparam UsecaseBorderColor #1d4ed8
+skinparam UsecaseBackgroundColor #eff6ff
+skinparam ParticipantBorderColor #1d4ed8
+skinparam ParticipantBackgroundColor #eff6ff
+skinparam NoteBackgroundColor #fffbeb
+skinparam NoteBorderColor #d97706

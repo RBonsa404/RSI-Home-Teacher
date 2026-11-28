@@ -1,0 +1,221 @@
+@startuml
+!include _style.iuml
+title RSI Home Teacher : diagramme de classes du domaine
+hide circle
+class Utilisateur {
+  id : UUID
+  nom, prenom : String
+  email : String
+  motDePasseHash : String
+  roles : Set<Role>
+  statut : StatutCompte
+  membreClub : boolean
+  xpTotal : int
+  serieJours : int
+  --
+  estDelegue() : boolean
+  ajouterXp(points)
+}
+class Promotion {
+  id : UUID
+  code : String
+  libelle : String
+  filiere : String
+  anneeAcademique : String
+  codeInvitation : String
+  ouverte : boolean
+}
+class PreferencesRevision {
+  minutesParJour : int
+  heureRappel : LocalTime
+  joursRepos : Set<DayOfWeek>
+  notifications : boolean
+}
+class Disponibilite {
+  jour : DayOfWeek
+  heureDebut : LocalTime
+  heureFin : LocalTime
+}
+class Matiere {
+  id : UUID
+  code, intitule : String
+  couleur : String
+  enseignant : String
+}
+class Devoir {
+  id : UUID
+  type : TypeEvaluation
+  debut : OffsetDateTime
+  dureeMinutes : int
+  salle : String
+  coefficient : int
+  statut : StatutDevoir
+  --
+  joursRestants() : int
+}
+class CreneauCours {
+  jour : DayOfWeek
+  heureDebut, heureFin : LocalTime
+  type : TypeCreneau
+  salle : String
+}
+class Module {
+  id : UUID
+  titre : String
+  version : int
+  statut : StatutModule
+  publieLe : Instant
+  --
+  soumettre()
+  publier()
+  archiver()
+}
+class Niveau {
+  ordre : int
+  titre : String
+  objectifs : String
+  dureeEstimeeMin : int
+  seuilReussite : int = 70
+}
+class Fiche {
+  contenu : Markdown
+  referencesPages : String
+}
+class Flashcard {
+  recto : String
+  verso : String
+  indice : String
+}
+class Question {
+  type : TypeQuestion
+  enonce : String
+  extraitCode : String
+  langage : String
+  explication : String
+  difficulte : int
+}
+class ChoixReponse {
+  libelle : String
+  correct : boolean
+}
+class Ressource {
+  type : TypeRessource
+  titre : String
+  cheminFichier : String
+}
+class PlanRevision {
+  id : UUID
+  version : int
+  statut : StatutPlan
+  genereLe : Instant
+  preparation : double
+  --
+  recalculer()
+}
+class Seance {
+  date : LocalDate
+  heureDebut : LocalTime
+  dureeMin : int
+  type : TypeSeance
+  statut : StatutSeance
+  --
+  valider()
+  reporter()
+}
+class ProgressionNiveau {
+  maitrise : int
+  meilleurScore : int
+  tentatives : int
+  ficheLue : boolean
+}
+class EtatCarte {
+  boite : int
+  prochaineRevision : LocalDate
+  echecs : int
+  --
+  reviser(resultat)
+}
+class Tentative {
+  type : TypeTentative
+  debut, fin : Instant
+  score : int
+  reussie : boolean
+}
+class ReponseDonnee {
+  reponse : JSON
+  correcte : boolean
+  tempsMs : int
+}
+class EntreeCarnet {
+  nbErreurs : int
+  derniereErreur : Instant
+  resolue : boolean
+}
+class Notification {
+  type : TypeNotification
+  titre, corps : String
+  canal : Canal
+  planifieePour : Instant
+  lue : boolean
+}
+Utilisateur "0..*" --> "1" Promotion : appartient à
+Utilisateur *-- "1" PreferencesRevision
+Utilisateur *-- "0..*" Disponibilite
+Promotion *-- "1..*" Matiere
+Promotion *-- "0..*" CreneauCours
+Matiere "1" -- "0..*" Devoir : évaluée par
+Matiere "1" -- "0..*" Module : contenus
+Devoir "0..*" --> "0..1" Module : prépare
+Module *-- "1..*" Niveau : ordonné
+Module *-- "0..*" Ressource
+Niveau *-- "1" Fiche
+Niveau *-- "0..*" Flashcard
+Niveau *-- "0..*" Question
+Question *-- "0..*" ChoixReponse
+Utilisateur "1" -- "0..*" PlanRevision : possède
+PlanRevision "0..*" --> "1" Devoir : pour
+PlanRevision *-- "1..*" Seance
+Seance "0..*" --> "0..1" Niveau : cible
+ProgressionNiveau "0..*" --> "1" Niveau
+EtatCarte "0..*" --> "1" Flashcard
+Tentative *-- "1..*" ReponseDonnee
+ReponseDonnee "0..*" --> "1" Question
+EntreeCarnet "0..*" --> "1" Question
+Utilisateur "1" -- "0..*" Notification
+enum Role {
+  ETUDIANT
+  DELEGUE
+  CONTRIBUTEUR
+  ADMIN
+}
+enum StatutModule {
+  BROUILLON
+  EN_RELECTURE
+  PUBLIE
+  ARCHIVE
+}
+enum TypeSeance {
+  FICHE
+  FLASHCARDS
+  QUIZ
+  EXAMEN_BLANC
+  VEILLE
+}
+enum StatutSeance {
+  PLANIFIEE
+  EN_COURS
+  FAITE
+  MANQUEE
+  REPORTEE
+}
+enum TypeQuestion {
+  QCM
+  VRAI_FAUX
+  TEXTE_A_TROUS
+  REMISE_EN_ORDRE
+  LECTURE_CODE
+  CODE_A_COMPLETER
+  REDACTION
+  CALCUL
+}
+@enduml

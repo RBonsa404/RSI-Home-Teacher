@@ -1,0 +1,23 @@
+@startuml
+!include _style.iuml
+title Rappels planifiés et séances manquées
+participant "Cron cPanel" as K
+participant "TacheController" as T
+participant "ServiceRappels" as S
+database "PostgreSQL" as DB
+participant "ServiceWebPush" as W
+participant "Téléphone" as Tel
+K -> T : POST /api/v1/interne/taches (jeton de service)
+T -> T : vérifie le jeton, verrou ShedLock
+T -> S : executer(maintenant)
+S -> DB : UPDATE seance SET statut = MANQUEE
+S -> DB : rappels dus non envoyés
+DB --> S : liste
+loop pour chaque rappel
+  S -> W : envoyer(abonnement, charge chiffrée)
+  W -> Tel : notification
+  W --> S : 201, ou 410 si expiré
+end
+S -> DB : marque envoyé, purge les expirés
+T --> K : 204
+@enduml

@@ -1,0 +1,129 @@
+/*
+  RSI Home Teacher · Jetons de design V1
+  Base : charte du Club Informatique de l'IST (palette, typographies, rayons, thèmes).
+  Ajouts propres à l'application : échelle de maîtrise, couleurs de matières,
+  urgence des devoirs, coloration du code, dégradé « Maison ».
+  À copier tel quel dans le front Angular : src/styles/tokens.css (Tailwind CSS 4).
+*/
+
+@theme {
+  /* 1. Palette du Club (inchangée) */
+  --color-blue-royal: #1d4ed8;
+  --color-blue-royal-hover: #1e40af;
+  --color-amber-tech: #fbbf24;
+  --color-amber-hover: #f59e0b;
+  --color-white: #ffffff;
+  --color-blue-night: #0b1e3f;
+  --color-cyan-circuit: #38bdf8;
+  --color-slate-gray: #64748b;
+  --color-night-ink: #0f172a;
+
+  /* 2. Statuts */
+  --color-success: #10b981;
+  --color-warning: #f59e0b;
+  --color-danger: #ef4444;
+  --color-info: #0ea5e9;
+
+  /* 3. Échelle de maîtrise d'un niveau ou d'une notion (0 à 4) */
+  --color-mastery-0: #94a3b8; /* pas commencé */
+  --color-mastery-1: #93c5fd; /* découverte */
+  --color-mastery-2: #3b82f6; /* en cours */
+  --color-mastery-3: #1d4ed8; /* solide */
+  --color-mastery-4: #10b981; /* maîtrisé */
+
+  /* 4. Urgence d'un devoir (compte à rebours) */
+  --color-due-far: #0ea5e9;    /* plus de 14 jours */
+  --color-due-mid: #1d4ed8;    /* 7 à 14 jours */
+  --color-due-near: #f59e0b;   /* 3 à 6 jours */
+  --color-due-now: #ef4444;    /* moins de 3 jours */
+
+  /* 5. Couleurs de matières (pastilles, en-têtes de module) */
+  --color-subject-prog: #6366f1;     /* programmation, POO */
+  --color-subject-reseau: #0ea5e9;   /* réseaux */
+  --color-subject-systeme: #14b8a6;  /* systèmes, administration */
+  --color-subject-bdd: #8b5cf6;      /* bases de données */
+  --color-subject-telecom: #06b6d4;  /* télécommunications */
+  --color-subject-math: #22c55e;     /* mathématiques, algorithmique */
+  --color-subject-droit: #f43f5e;    /* droit, gestion */
+  --color-subject-langue: #eab308;   /* anglais, communication */
+
+  /* 6. Coloration du code (exercices Java, SQL, Python) */
+  --color-code-bg: #0b1222;
+  --color-code-text: #e2e8f0;
+  --color-code-keyword: #60a5fa;
+  --color-code-type: #38bdf8;
+  --color-code-string: #86efac;
+  --color-code-number: #fbbf24;
+  --color-code-comment: #64748b;
+  --color-code-method: #c4b5fd;
+
+  /* 7. Typographies */
+  --font-heading: 'Poppins', 'Segoe UI', Roboto, sans-serif;
+  --font-body: 'Inter', 'Segoe UI', Roboto, sans-serif;
+  --font-mono: 'JetBrains Mono', Consolas, monospace;
+
+  /* 8. Rayons */
+  --radius-xs: 4px;
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+  --radius-full: 9999px;
+
+  /* 9. Points de rupture (identiques au Club) */
+  --breakpoint-sm: 600px;
+  --breakpoint-md: 768px;
+  --breakpoint-lg: 1024px;
+  --breakpoint-xl: 1280px;
+  --breakpoint-2xl: 1440px;
+}
+
+:root {
+  --gradient-maison: linear-gradient(135deg, #1d4ed8 0%, #38bdf8 100%);
+  --gradient-nuit: linear-gradient(160deg, #132a57 0%, #0b1e3f 100%);
+  --transition-fast: 0.15s ease-in-out;
+  --transition-normal: 0.25s ease-in-out;
+  --transition-slow: 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  --header-height: 64px;
+  --sidebar-width: 264px;
+  --bottom-nav-height: 68px;
+  --touch-min: 44px;
+}
+
+/* Thème sombre : celui du Club, choisi par défaut le soir (préférence système) */
+[data-theme='dark'] {
+  color-scheme: dark;
+  --bg-app: #070d1e;
+  --bg-canvas: #0b1e3f;
+  --bg-surface: #0f172a;
+  --bg-surface-elevated: #162447;
+  --bg-surface-hover: #1e293b;
+  --text-primary: #f8fafc;
+  --text-secondary: #cbd5e1;
+  --text-muted: #94a3b8;
+  --border-subtle: rgba(255, 255, 255, 0.1);
+  --border-strong: rgba(56, 189, 248, 0.3);
+  --accent-primary: #3b82f6;
+  --accent-glow: #38bdf8;
+  --accent-amber: #fbbf24;
+  --focus-outline: #38bdf8;
+}
+
+/* Thème clair */
+[data-theme='light'] {
+  color-scheme: light;
+  --bg-app: #f8fafc;
+  --bg-canvas: #f1f5f9;
+  --bg-surface: #ffffff;
+  --bg-surface-elevated: #f8fafc;
+  --bg-surface-hover: #e2e8f0;
+  --text-primary: #0f172a;
+  --text-secondary: #334155;
+  --text-muted: #566378;
+  --border-subtle: #e2e8f0;
+  --border-strong: #cbd5e1;
+  --accent-primary: #1d4ed8;
+  --accent-glow: #0369a1;
+  --accent-amber: #b45309;
+  --focus-outline: #1d4ed8;
+}

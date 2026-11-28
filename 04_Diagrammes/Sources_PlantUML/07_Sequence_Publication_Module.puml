@@ -1,0 +1,28 @@
+@startuml
+!include _style.iuml
+title Du contenu déposé au module publié
+actor "Contributeur" as C
+participant "Atelier (Angular)" as A
+participant "AtelierController" as AC
+participant "ServiceContenu" as SC
+participant "ServiceNotification" as N
+actor "Administrateur" as AD
+C -> A : importe ou rédige le module
+A -> AC : POST /api/v1/atelier/modules/import
+AC -> SC : valide le schéma, crée en BROUILLON
+C -> A : corrige niveaux, cartes, questions
+A -> AC : POST /atelier/modules/{id}/soumettre
+AC -> SC : soumettre(module)
+SC -> SC : EN_RELECTURE
+SC -> N : prévenir les relecteurs
+N -> AD : « Module à relire »
+alt approuvé
+  AD -> AC : POST /atelier/modules/{id}/publier
+  AC -> SC : publier(module)
+  SC -> SC : PUBLIE, version + 1, lié au devoir
+  SC -> N : annoncer à la promo
+else corrections demandées
+  AD -> AC : retour avec commentaires
+  AC -> SC : BROUILLON
+end
+@enduml

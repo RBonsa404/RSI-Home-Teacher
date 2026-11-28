@@ -1,0 +1,544 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Charte graphique · RSI Home Teacher · V1</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="../08_Logo/SVG/Favicon.svg">
+<style>
+@font-face{font-family:'Poppins';font-weight:500;src:url('../Ressources/Polices/poppins-latin-500-normal.woff2') format('woff2')}
+@font-face{font-family:'Poppins';font-weight:600;src:url('../Ressources/Polices/poppins-latin-600-normal.woff2') format('woff2')}
+@font-face{font-family:'Poppins';font-weight:700;src:url('../Ressources/Polices/poppins-latin-700-normal.woff2') format('woff2')}
+@font-face{font-family:'Poppins';font-weight:800;src:url('../Ressources/Polices/poppins-latin-800-normal.woff2') format('woff2')}
+@font-face{font-family:'Inter';font-weight:400;src:url('../Ressources/Polices/inter-latin-400-normal.woff2') format('woff2')}
+@font-face{font-family:'Inter';font-weight:500;src:url('../Ressources/Polices/inter-latin-500-normal.woff2') format('woff2')}
+@font-face{font-family:'Inter';font-weight:600;src:url('../Ressources/Polices/inter-latin-600-normal.woff2') format('woff2')}
+@font-face{font-family:'Inter';font-weight:700;src:url('../Ressources/Polices/inter-latin-700-normal.woff2') format('woff2')}
+@font-face{font-family:'JetBrains Mono';font-weight:400;src:url('../Ressources/Polices/jetbrains-mono-latin-400-normal.woff2') format('woff2')}
+@page{size:A4;margin:0}
+:root{--royal:#1d4ed8;--night:#0b1e3f;--cyan:#38bdf8;--amber:#fbbf24;--ink:#0f172a;--slate:#64748b;--line:#e2e8f0;--soft:#f1f5f9}
+*{box-sizing:border-box}
+html,body{margin:0;background:#cbd5e1}
+body{font-family:Inter,'Segoe UI',sans-serif;color:var(--ink);font-size:9.6pt;line-height:1.5;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.page{width:210mm;min-height:297mm;height:297mm;margin:10mm auto;background:#fff;position:relative;overflow:hidden;padding:17mm 18mm 20mm;page-break-after:always;break-after:page}
+@media print{html,body{background:#fff}.page{margin:0;box-shadow:none}}
+.page::after{content:attr(data-n);position:absolute;bottom:9mm;right:18mm;font-size:8pt;color:var(--slate);font-family:Inter}
+.foot{position:absolute;bottom:9mm;left:18mm;font-size:8pt;color:var(--slate);display:flex;gap:8px;align-items:center}
+.foot img{height:14px}
+h1,h2,h3,h4{font-family:Poppins,'Segoe UI',sans-serif;margin:0;color:var(--ink);letter-spacing:-.01em}
+h1{font-size:26pt;font-weight:800;line-height:1.1}
+h2{font-size:19pt;font-weight:700;margin-bottom:4mm}
+h3{font-size:11.5pt;font-weight:600;margin:4.5mm 0 2mm}
+.kicker{font-family:Inter;font-weight:600;font-size:8pt;letter-spacing:.22em;text-transform:uppercase;color:var(--royal);margin-bottom:2mm}
+p{margin:0 0 3mm}
+.lead{font-size:11.5pt;color:#334155}
+.muted{color:var(--slate)}
+.grid{display:grid;gap:5mm}
+.g2{grid-template-columns:1fr 1fr}.g3{grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:repeat(4,1fr)}.g5{grid-template-columns:repeat(5,1fr)}
+.card{border:1px solid var(--line);border-radius:12px;padding:5mm}
+.box{border-radius:12px;padding:6mm;display:flex;align-items:center;justify-content:center}
+.dark{background:var(--night);color:#fff}
+.soft{background:var(--soft)}
+table{width:100%;border-collapse:collapse;font-size:8.8pt}
+th{text-align:left;font-family:Poppins;font-weight:600;font-size:8.5pt;color:var(--slate);text-transform:uppercase;letter-spacing:.06em;border-bottom:2px solid var(--line);padding:2mm}
+td{border-bottom:1px solid var(--line);padding:1.6mm 2mm;vertical-align:top}
+code,.mono{font-family:'JetBrains Mono',Consolas,monospace;font-size:8.8pt}
+.sw{border-radius:12px;overflow:hidden;border:1px solid var(--line)}
+.sw .c{height:18mm;display:flex;align-items:flex-end;padding:3mm;font-family:Poppins;font-weight:600;font-size:9pt}
+.sw .d{padding:2.5mm 3mm;font-size:8.3pt;line-height:1.45}
+.sw .d b{font-family:Poppins;font-size:9pt}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:99px;font-size:8.5pt;font-weight:600}
+.dot{width:9px;height:9px;border-radius:50%;display:inline-block}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:40px;padding:0 18px;border-radius:10px;font-family:Inter;font-weight:600;font-size:9.5pt;border:1.5px solid transparent}
+.b1{background:var(--royal);color:#fff}.b2{border-color:var(--royal);color:var(--royal);background:#fff}.b3{color:var(--royal);background:#eff6ff}.b4{background:var(--amber);color:var(--night)}.b5{background:#ef4444;color:#fff}
+.do,.dont{border-radius:10px;padding:3mm 4mm;font-size:9pt}
+.do{background:#ecfdf5;border:1px solid #a7f3d0}.dont{background:#fef2f2;border:1px solid #fecaca}
+.do b{color:#065f46}.dont b{color:#991b1b}
+.circuit{position:absolute;inset:0;background-image:url('../Ressources/Club/Motif_Circuit.svg');background-size:160px;opacity:.07;filter:invert(1)}
+ul{margin:0 0 3mm;padding-left:5mm}li{margin-bottom:1.2mm}
+.toc li{display:flex;justify-content:space-between;border-bottom:1px dotted #cbd5e1;padding:1.6mm 0;margin:0}
+.toc{list-style:none;padding:0}
+.code{background:#0b1222;color:#e2e8f0;border-radius:10px;padding:4mm 5mm;font-family:'JetBrains Mono';font-size:8.6pt;line-height:1.7;white-space:pre}
+.k{color:#60a5fa}.t{color:#38bdf8}.s{color:#86efac}.n{color:#fbbf24}.cm{color:#64748b}.m{color:#c4b5fd}
+.phone{width:62mm;border-radius:22px;border:7px solid #0f172a;background:#f8fafc;overflow:hidden;font-size:8pt}
+</style>
+</head>
+<body>
+
+<!-- 1. Couverture -->
+<section class="page dark" style="background:linear-gradient(160deg,#132a57,#0b1e3f);padding:0" data-n="">
+  <div class="circuit" style="opacity:.10"></div>
+  <div style="position:absolute;inset:0;display:flex;flex-direction:column;justify-content:space-between;padding:22mm 20mm">
+    <div style="display:flex;justify-content:space-between;align-items:center">
+      <img src="../Ressources/Club/Logo_Club_Informatique_IST.png" style="height:22mm;background:#fff;border-radius:12px;padding:2mm" alt="Club Informatique de l'IST">
+      <span style="font-size:9pt;letter-spacing:.2em;color:#cbd5e1">DOCUMENT DE RÉFÉRENCE</span>
+    </div>
+    <div>
+      <img src="../08_Logo/SVG/Symbole_Negatif.svg" style="width:52mm;margin-left:-5mm" alt="">
+      <div class="kicker" style="color:#38bdf8;margin-top:6mm">RSI Home Teacher</div>
+      <h1 style="color:#fff;font-size:40pt">Charte graphique</h1>
+      <p style="color:#cbd5e1;font-size:13pt;max-width:130mm;margin-top:4mm">Identité visuelle, couleurs, typographies, composants et règles d'usage de l'application de révision des étudiants RSI.</p>
+    </div>
+    <div style="display:flex;justify-content:space-between;align-items:flex-end;color:#cbd5e1;font-size:9.5pt">
+      <div>Version 1.0 · Novembre 2026<br>Présidence du Club Informatique de l'IST</div>
+      <div style="text-align:right">Diffusion : bureau du Club,<br>contributeurs et équipe de développement</div>
+    </div>
+  </div>
+</section>
+
+<!-- 2. Sommaire + introduction -->
+<section class="page" data-n="2">
+  <div class="kicker">Avant-propos</div>
+  <h2>Pourquoi une charte propre à l'application</h2>
+  <p class="lead">RSI Home Teacher est un produit du Club Informatique de l'IST. Il hérite donc de la charte du Club : mêmes couleurs, mêmes polices, même motif de circuit. Une application de révision a toutefois des besoins que le site du Club n'a pas : montrer une progression, signaler l'urgence d'un devoir, distinguer les matières, afficher du code lisible.</p>
+  <p>Cette charte fixe ces ajouts sans trahir l'identité du Club. Quand une règle n'y figure pas, la charte du Club s'applique.</p>
+  <div class="grid g2" style="margin-top:6mm">
+    <div class="card"><h3 style="margin-top:0">Ce qui reste identique</h3>
+      <ul><li>La palette : bleu royal, bleu nuit, cyan circuit, ambre tech, blanc</li><li>Poppins pour les titres, Inter pour le texte, JetBrains Mono pour le code</li><li>Les rayons, les points de rupture, les thèmes clair et sombre</li><li>Le motif de circuit en filigrane</li></ul></div>
+    <div class="card"><h3 style="margin-top:0">Ce que l'application ajoute</h3>
+      <ul><li>Un logo et une icône d'application</li><li>L'échelle de maîtrise, de « pas commencé » à « maîtrisé »</li><li>Les couleurs d'urgence des devoirs et les couleurs de matières</li><li>Une coloration du code pour les exercices techniques</li><li>Des composants dédiés : niveaux, cartes, quiz, compte à rebours</li></ul></div>
+  </div>
+  <h3 style="margin-top:9mm">Sommaire</h3>
+  <ol class="toc">
+    <li><span>1. Le logo et son concept</span><span>3</span></li>
+    <li><span>2. Déclinaisons et règles d'usage du logo</span><span>4</span></li>
+    <li><span>3. Couleurs de marque</span><span>5</span></li>
+    <li><span>4. Couleurs fonctionnelles</span><span>6</span></li>
+    <li><span>5. Typographies</span><span>7</span></li>
+    <li><span>6. Iconographie, motif et illustrations</span><span>8</span></li>
+    <li><span>7. Composants d'interface</span><span>9</span></li>
+    <li><span>8. Mise en page et responsive</span><span>10</span></li>
+    <li><span>9. Ton éditorial</span><span>11</span></li>
+    <li><span>10. Présence du Club Informatique</span><span>12</span></li>
+    <li><span>11. Fichiers et jetons de design</span><span>13</span></li>
+  </ol>
+  <div class="foot"><img src="../08_Logo/SVG/Favicon.svg" alt="">RSI Home Teacher · Charte graphique V1</div>
+</section>
+
+<!-- 3. Logo concept -->
+<section class="page" data-n="3">
+  <div class="kicker">1 · Le logo</div>
+  <h2>Une maison, un livre, un signal</h2>
+  <div class="box soft" style="height:60mm;margin-bottom:5mm"><img src="../08_Logo/SVG/Logo_Horizontal_Clair.svg" style="width:150mm" alt="Logo horizontal"></div>
+  <div class="grid g2">
+    <div>
+      <h3 style="margin-top:0">Lecture du symbole</h3>
+      <table>
+        <tr><td style="width:34mm"><b>Le toit en chevron</b></td><td>La maison du nom « Home Teacher » : réviser chez soi, à son rythme. Le chevron rappelle aussi une flèche qui monte, celle des niveaux que l'on débloque.</td></tr>
+        <tr><td><b>Le livre ouvert</b></td><td>Le cours. La page gauche porte des lignes de texte, la page droite une invite de terminal <code>&gt;_</code> : la théorie et la pratique, propres à une filière technique.</td></tr>
+        <tr><td><b>La cheminée</b></td><td>Une piste de circuit terminée par un anneau ambre, reprise directe du logo du Club. Elle figure le rappel, la notification qui arrive au bon moment.</td></tr>
+      </table>
+    </div>
+    <div>
+      <h3 style="margin-top:0">Construction</h3>
+      <p>Le symbole est dessiné sur une grille de 512 unités. Le toit a une épaisseur de 40 unités, les pistes de 12. Les deux pages sont séparées par un espace de 12 unités qui forme la reliure.</p>
+      <h3>Zone de protection</h3>
+      <p>Autour du logo, on laisse un vide au moins égal au diamètre de l'anneau ambre. Aucun texte, bord ou image n'entre dans cette zone.</p>
+      <h3>Tailles minimales</h3>
+      <table><tr><td>Logo horizontal</td><td>120 px de large à l'écran, 35 mm à l'impression</td></tr><tr><td>Symbole seul</td><td>24 px, 8 mm</td></tr><tr><td>En dessous de 32 px</td><td>Favicon simplifié (sans lignes de texte)</td></tr></table>
+    </div>
+  </div>
+  <div class="foot"><img src="../08_Logo/SVG/Favicon.svg" alt="">RSI Home Teacher · Charte graphique V1</div>
+</section>
+
+<!-- 4. Déclinaisons -->
+<section class="page" data-n="4">
+  <div class="kicker">2 · Déclinaisons</div>
+  <h2>Un logo pour chaque support</h2>
+  <div class="grid g2">
+    <div class="box soft" style="height:34mm"><img src="../08_Logo/SVG/Logo_Horizontal_Clair.svg" style="width:72mm" alt=""></div>
+    <div class="box" style="height:34mm;background:#0b1e3f"><img src="../08_Logo/SVG/Logo_Horizontal_Sombre.svg" style="width:76mm" alt=""></div>
+    <div class="box soft" style="height:36mm"><img src="../08_Logo/SVG/Logo_Vertical_Clair.svg" style="width:52mm" alt=""></div>
+    <div class="box" style="height:36mm;background:#0b1e3f"><img src="../08_Logo/SVG/Logo_Vertical_Sombre.svg" style="width:56mm" alt=""></div>
+  </div>
+  <div class="grid g5" style="margin-top:5mm">
+    <div class="box soft" style="flex-direction:column;gap:2mm"><img src="../08_Logo/SVG/Icone_RSI_Home_Teacher.svg" style="width:15mm" alt=""><span class="muted" style="font-size:8pt">Icône d'application</span></div>
+    <div class="box soft" style="flex-direction:column;gap:2mm"><img src="../08_Logo/SVG/Symbole_Couleur.svg" style="width:15mm" alt=""><span class="muted" style="font-size:8pt">Symbole couleur</span></div>
+    <div class="box" style="flex-direction:column;gap:2mm;background:#0b1e3f"><img src="../08_Logo/SVG/Symbole_Negatif.svg" style="width:15mm" alt=""><span style="font-size:8pt;color:#cbd5e1">Négatif</span></div>
+    <div class="box soft" style="flex-direction:column;gap:2mm"><img src="../08_Logo/SVG/Symbole_Monochrome_Bleu_Nuit.svg" style="width:15mm" alt=""><span class="muted" style="font-size:8pt">Monochrome</span></div>
+    <div class="box soft" style="flex-direction:column;gap:2mm"><img src="../08_Logo/SVG/Favicon.svg" style="width:12mm" alt=""><span class="muted" style="font-size:8pt">Favicon</span></div>
+  </div>
+  <h3>Choisir la bonne version</h3>
+  <table>
+    <tr><th>Support</th><th>Version</th></tr>
+    <tr><td>En-tête web, documents, affiches</td><td>Horizontal clair ou sombre selon le fond</td></tr>
+    <tr><td>Écran de démarrage, page de connexion, réseaux sociaux</td><td>Vertical</td></tr>
+    <tr><td>Téléphone (écran d'accueil, PWA, Android)</td><td>Icône d'application ; icône adaptable Android avec marge de sécurité</td></tr>
+    <tr><td>Tampon, gravure, impression une couleur</td><td>Monochrome bleu nuit ou blanc</td></tr>
+  </table>
+  <h3>Interdits</h3>
+  <div class="grid g3">
+    <div class="dont"><b>Déformer</b><br>Étirer, écraser ou pivoter le logo.</div>
+    <div class="dont"><b>Recolorer</b><br>Changer les couleurs, ajouter un dégradé sur le texte.</div>
+    <div class="dont"><b>Décorer</b><br>Ombre portée, contour, effet néon ou relief.</div>
+    <div class="dont"><b>Surcharger</b><br>Poser le logo sur une photo chargée sans aplat.</div>
+    <div class="dont"><b>Recomposer</b><br>Séparer le symbole du nom ou changer la police.</div>
+    <div class="dont"><b>Remplacer le Club</b><br>Utiliser le logo du Club à la place de celui de l'application dans l'appli.</div>
+  </div>
+  <div class="foot"><img src="../08_Logo/SVG/Favicon.svg" alt="">RSI Home Teacher · Charte graphique V1</div>
+</section>
+
+<!-- 5. Couleurs de marque -->
+<section class="page" data-n="5">
+  <div class="kicker">3 · Couleurs de marque</div>
+  <h2>La palette du Club, sans changement</h2>
+  <p>Les couleurs sont celles du Club Informatique. Le bleu royal porte l'action, le bleu nuit porte la marque, le cyan éclaire et l'ambre se réserve aux moments de réussite.</p>
+  <div class="grid g5" style="margin-top:5mm">
+    <div class="sw"><div class="c" style="background:#1d4ed8;color:#fff">Bleu royal</div><div class="d"><b>#1D4ED8</b><br>RVB 29 78 216<br>Boutons, liens, sélection</div></div>
+    <div class="sw"><div class="c" style="background:#0b1e3f;color:#fff">Bleu nuit</div><div class="d"><b>#0B1E3F</b><br>RVB 11 30 63<br>Fonds de marque, thème sombre</div></div>
+    <div class="sw"><div class="c" style="background:#38bdf8;color:#0b1e3f">Cyan circuit</div><div class="d"><b>#38BDF8</b><br>RVB 56 189 248<br>Accents, focus, graphiques</div></div>
+    <div class="sw"><div class="c" style="background:#fbbf24;color:#0b1e3f">Ambre tech</div><div class="d"><b>#FBBF24</b><br>RVB 251 191 36<br>XP, badges, séries</div></div>
+    <div class="sw"><div class="c" style="background:#0f172a;color:#fff">Encre nuit</div><div class="d"><b>#0F172A</b><br>RVB 15 23 42<br>Texte principal en clair</div></div>
+  </div>
+  <div class="grid g4" style="margin-top:4mm">
+    <div class="sw"><div class="c" style="background:#ffffff;color:#0f172a;height:14mm">Blanc</div><div class="d"><b>#FFFFFF</b> · surfaces</div></div>
+    <div class="sw"><div class="c" style="background:#f8fafc;color:#0f172a;height:14mm">Fond clair</div><div class="d"><b>#F8FAFC</b> · fond d'appli</div></div>
+    <div class="sw"><div class="c" style="background:#64748b;color:#fff;height:14mm">Ardoise</div><div class="d"><b>#64748B</b> · textes secondaires</div></div>
+    <div class="sw"><div class="c" style="background:#162447;color:#fff;height:14mm">Nuit élevée</div><div class="d"><b>#162447</b> · cartes en sombre</div></div>
+  </div>
+  <h3>Le dégradé « Maison »</h3>
+  <div style="display:flex;gap:5mm;align-items:center">
+    <div style="flex:1;height:20mm;border-radius:12px;background:linear-gradient(135deg,#1d4ed8,#38bdf8)"></div>
+    <p style="flex:1.3;margin:0">Bleu royal vers cyan, à 135°. C'est la seule fantaisie propre à l'application : bannière du jour, barres de progression, anneau de préparation. Jamais sur du texte courant, jamais plus d'une fois par écran.</p>
+  </div>
+  <h3>Proportions</h3>
+  <div style="display:flex;height:12mm;border-radius:10px;overflow:hidden;font-size:8.5pt;font-weight:600">
+    <div style="flex:60;background:#f8fafc;display:flex;align-items:center;padding-left:3mm;border:1px solid #e2e8f0">Neutres 60 %</div>
+    <div style="flex:25;background:#0b1e3f;color:#fff;display:flex;align-items:center;padding-left:3mm">Nuit 25 %</div>
+    <div style="flex:10;background:#1d4ed8;color:#fff;display:flex;align-items:center;padding-left:3mm">Royal 10 %</div>
+    <div style="flex:5;background:#fbbf24"></div>
+  </div>
+  <p class="muted" style="margin-top:2mm">L'ambre ne dépasse jamais 5 % d'un écran. S'il est partout, il ne récompense plus rien.</p>
+  <h3>Contrastes vérifiés</h3>
+  <table>
+    <tr><th>Texte</th><th>Fond</th><th>Rapport</th><th>Usage autorisé</th></tr>
+    <tr><td>Blanc</td><td>Bleu royal</td><td>6,7 : 1</td><td>Tout texte</td></tr>
+    <tr><td>Encre nuit</td><td>Blanc</td><td>17,9 : 1</td><td>Tout texte</td></tr>
+    <tr><td>Bleu nuit</td><td>Ambre tech</td><td>9,9 : 1</td><td>Tout texte</td></tr>
+    <tr><td>Cyan circuit</td><td>Bleu nuit</td><td>7,7 : 1</td><td>Tout texte en thème sombre</td></tr>
+    <tr><td>Ambre tech</td><td>Blanc</td><td>1,7 : 1</td><td>Interdit pour du texte, utiliser #92400E</td></tr>
+  </table>
+  <div class="foot"><img src="../08_Logo/SVG/Favicon.svg" alt="">RSI Home Teacher · Charte graphique V1</div>
+</section>
+
+<!-- 6. Couleurs fonctionnelles -->
+<section class="page" data-n="6">
+  <div class="kicker">4 · Couleurs fonctionnelles</div>
+  <h2>Des couleurs qui informent</h2>
+  <p>Ces couleurs ne décorent pas : chacune porte une information. Elles s'accompagnent toujours d'un texte ou d'une icône, pour les personnes qui distinguent mal les couleurs.</p>
+  <h3>Échelle de maîtrise</h3>
+  <div class="grid g5">
+    <div class="sw"><div class="c" style="background:#94a3b8;color:#fff;height:14mm">0</div><div class="d"><b>Pas commencé</b><br>#94A3B8</div></div>
+    <div class="sw"><div class="c" style="background:#93c5fd;color:#0b1e3f;height:14mm">1</div><div class="d"><b>Découverte</b><br>#93C5FD · fiche lue</div></div>
+    <div class="sw"><div class="c" style="background:#3b82f6;color:#fff;height:14mm">2</div><div class="d"><b>En cours</b><br>#3B82F6 · quiz tenté</div></div>
+    <div class="sw"><div class="c" style="background:#1d4ed8;color:#fff;height:14mm">3</div><div class="d"><b>Solide</b><br>#1D4ED8 · quiz ≥ 70 %</div></div>
+    <div class="sw"><div class="c" style="background:#10b981;color:#fff;height:14mm">4</div><div class="d"><b>Maîtrisé</b><br>#10B981 · ≥ 90 % et cartes à jour</div></div>
+  </div>
+  <h3>Urgence d'un devoir</h3>
+  <div style="display:flex;gap:3mm;flex-wrap:wrap">
+    <span class="chip" style="background:#e0f2fe;color:#075985"><span class="dot" style="background:#0ea5e9"></span>J-21 · lointain (plus de 14 jours)</span>
+    <span class="chip" style="background:#dbeafe;color:#1e3a8a"><span class="dot" style="background:#1d4ed8"></span>J-10 · à préparer (7 à 14 jours)</span>
+    <span class="chip" style="background:#fef3c7;color:#92400e"><span class="dot" style="background:#f59e0b"></span>J-5 · proche (3 à 6 jours)</span>
+    <span class="chip" style="background:#fee2e2;color:#991b1b"><span class="dot" style="background:#ef4444"></span>J-2 · dernière ligne droite</span>
+  </div>
+  <h3>Couleurs de matières</h3>
+  <p>Chaque matière reçoit une couleur, visible sur la pastille, l'en-tête du module et les séances du plan. Le délégué choisit la couleur à la création de la matière, dans cette liste.</p>
+  <div class="grid g4">
+    <div class="card" style="padding:3mm"><span class="dot" style="background:#6366f1"></span> <b>Programmation</b><br><span class="muted mono">#6366F1</span></div>
+    <div class="card" style="padding:3mm"><span class="dot" style="background:#0ea5e9"></span> <b>Réseaux</b><br><span class="muted mono">#0EA5E9</span></div>
+    <div class="card" style="padding:3mm"><span class="dot" style="background:#14b8a6"></span> <b>Systèmes</b><br><span class="muted mono">#14B8A6</span></div>
+    <div class="card" style="padding:3mm"><span class="dot" style="background:#8b5cf6"></span> <b>Bases de données</b><br><span class="muted mono">#8B5CF6</span></div>
+    <div class="card" style="padding:3mm"><span class="dot" style="background:#06b6d4"></span> <b>Télécoms</b><br><span class="muted mono">#06B6D4</span></div>
+    <div class="card" style="padding:3mm"><span class="dot" style="background:#22c55e"></span> <b>Mathématiques</b><br><span class="muted mono">#22C55E</span></div>
+    <div class="card" style="padding:3mm"><span class="dot" style="background:#f43f5e"></span> <b>Droit, gestion</b><br><span class="muted mono">#F43F5E</span></div>
+    <div class="card" style="padding:3mm"><span class="dot" style="background:#eab308"></span> <b>Langues</b><br><span class="muted mono">#EAB308</span></div>
+  </div>
+  <h3>Statuts</h3>
+  <div style="display:flex;gap:3mm;flex-wrap:wrap">
+    <span class="chip" style="background:#d1fae5;color:#065f46">Réussi · #10B981</span>
+    <span class="chip" style="background:#fef3c7;color:#92400e">À revoir · #F59E0B</span>
+    <span class="chip" style="background:#fee2e2;color:#991b1b">Erreur · #EF4444</span>
+    <span class="chip" style="background:#e0f2fe;color:#075985">Information · #0EA5E9</span>
+  </div>
+  <h3>Coloration du code</h3>
+  <div class="code"><span class="k">public abstract class</span> <span class="t">Forme</span> {
+    <span class="cm">// surface et périmètre calculés par chaque sous-classe</span>
+    <span class="k">public abstract</span> <span class="t">double</span> <span class="m">getSurface</span>();
+}
+<span class="k">class</span> <span class="t">Cercle</span> <span class="k">extends</span> <span class="t">Forme</span> {
+    <span class="k">private</span> <span class="t">double</span> rayon = <span class="n">2.5</span>; <span class="cm">// nom = </span><span class="s">"Cercle"</span>
+    <span class="k">public</span> <span class="t">double</span> <span class="m">getSurface</span>() { <span class="k">return</span> <span class="t">Math</span>.PI * rayon * rayon; }
+}</div>
+  <div class="foot"><img src="../08_Logo/SVG/Favicon.svg" alt="">RSI Home Teacher · Charte graphique V1</div>
+</section>
+
+<!-- 7. Typo -->
+<section class="page" data-n="7">
+  <div class="kicker">5 · Typographies</div>
+  <h2>Trois polices, trois rôles</h2>
+  <div class="grid g3">
+    <div class="card"><div style="font-family:Poppins;font-weight:700;font-size:34pt;line-height:1">Aa</div><h3>Poppins</h3><p class="muted">Titres, chiffres clés, boutons de marque. Graisses 500 à 800.</p></div>
+    <div class="card"><div style="font-family:Inter;font-weight:500;font-size:34pt;line-height:1">Aa</div><h3>Inter</h3><p class="muted">Texte courant, formulaires, fiches. Graisses 400 à 700.</p></div>
+    <div class="card"><div style="font-family:'JetBrains Mono';font-size:30pt;line-height:1.1">{ }</div><h3>JetBrains Mono</h3><p class="muted">Code, commandes, adresses IP, valeurs.</p></div>
+  </div>
+  <h3>Échelle typographique</h3>
+  <table>
+    <tr><th>Rôle</th><th>Police</th><th>Bureau</th><th>Mobile</th><th>Exemple</th></tr>
+    <tr><td>Titre d'écran</td><td>Poppins 700</td><td>30 / 38</td><td>24 / 32</td><td style="font-family:Poppins;font-weight:700;font-size:15pt">Aujourd'hui</td></tr>
+    <tr><td>Titre de section</td><td>Poppins 600</td><td>22 / 30</td><td>19 / 26</td><td style="font-family:Poppins;font-weight:600;font-size:12.5pt">Tes devoirs à venir</td></tr>
+    <tr><td>Titre de carte</td><td>Poppins 600</td><td>17 / 24</td><td>16 / 22</td><td style="font-family:Poppins;font-weight:600">Niveau 3 · Héritage</td></tr>
+    <tr><td>Texte</td><td>Inter 400</td><td>16 / 26</td><td>15 / 24</td><td>Une sous-classe hérite des attributs…</td></tr>
+    <tr><td>Texte secondaire</td><td>Inter 500</td><td>14 / 20</td><td>13 / 18</td><td class="muted">35 min · 12 cartes</td></tr>
+    <tr><td>Étiquette</td><td>Inter 600 capitales</td><td>12 / 16</td><td>11 / 16</td><td style="font-size:8pt;font-weight:600;letter-spacing:.12em">PROGRAMMATION</td></tr>
+    <tr><td>Code</td><td>JetBrains Mono 400</td><td>14 / 22</td><td>13 / 20</td><td class="mono">super.deposer(m);</td></tr>
+  </table>
+  <h3>Règles</h3>
+  <div class="grid g2">
+    <div class="do"><b>À faire</b><ul style="margin-top:2mm"><li>Une seule taille de titre d'écran par page</li><li>Lignes de 60 à 75 caractères dans les fiches</li><li>Chiffres en Poppins pour les scores et comptes à rebours</li><li>Polices hébergées par l'application (aucun appel à un service externe)</li></ul></div>
+    <div class="dont"><b>À éviter</b><ul style="margin-top:2mm"><li>Texte entier en capitales hors étiquettes</li><li>Italique pour souligner : préférer le gras</li><li>Texte sous 13 px sur mobile</li><li>Code dans une autre police que JetBrains Mono</li></ul></div>
+  </div>
+  <p class="muted" style="margin-top:4mm">Dans les documents Word, Poppins et Inter sont remplacées par Segoe UI, présente sur tous les postes Windows.</p>
+  <div class="foot"><img src="../08_Logo/SVG/Favicon.svg" alt="">RSI Home Teacher · Charte graphique V1</div>
+</section>
+
+<!-- 8. Icono -->
+<section class="page" data-n="8">
+  <div class="kicker">6 · Iconographie, motif et illustrations</div>
+  <h2>Des icônes au trait, un motif discret</h2>
+  <h3>Icônes</h3>
+  <p>Jeu d'icônes Lucide (paquet <code>lucide-angular</code>), au trait de 2 px, coins arrondis. Tailles : 20 px dans le texte et les listes, 24 px dans la navigation, 32 px dans les états vides.</p>
+  <table>
+    <tr><th>Fonction</th><th>Icône Lucide</th><th>Fonction</th><th>Icône Lucide</th></tr>
+    <tr><td>Aujourd'hui</td><td><code>sun</code></td><td>Flashcards</td><td><code>layers</code></td></tr>
+    <tr><td>Plan de révision</td><td><code>calendar-range</code></td><td>Quiz</td><td><code>list-checks</code></td></tr>
+    <tr><td>Devoirs</td><td><code>alarm-clock</code></td><td>Exercice de code</td><td><code>square-terminal</code></td></tr>
+    <tr><td>Modules</td><td><code>book-open</code></td><td>Carnet d'erreurs</td><td><code>notebook-pen</code></td></tr>
+    <tr><td>Classement</td><td><code>trophy</code></td><td>Série de jours</td><td><code>flame</code> (ambre)</td></tr>
+    <tr><td>Notifications</td><td><code>bell</code></td><td>Hors ligne</td><td><code>cloud-off</code></td></tr>
+  </table>
+  <h3>Motif de circuit</h3>
+  <div style="display:flex;gap:5mm;align-items:center">
+    <div style="flex:1;height:26mm;border-radius:12px;position:relative;overflow:hidden;background:#0b1e3f"><div class="circuit" style="opacity:.16"></div></div>
+    <p style="flex:1.3;margin:0">Le motif du Club s'utilise en filigrane, à 12 % d'opacité en thème sombre et 5 % en clair. Il habille la bannière du jour, l'écran de démarrage et les pages de connexion. Jamais derrière une fiche ou un quiz : la lecture passe avant tout.</p>
+  </div>
+  <h3>Illustrations et images</h3>
+  <ul>
+    <li>Pas de banques d'images génériques. Les visuels sont des schémas (UML, réseaux, architecture) dessinés aux couleurs de la charte.</li>
+    <li>Les photos d'étudiants viennent des activités du Club, avec l'accord des personnes.</li>
+    <li>Les états vides utilisent une icône de 32 px dans un cercle bleu pâle et une phrase utile : « Aucun devoir saisi pour l'instant. Ton délégué s'en occupe. »</li>
+  </ul>
+  <h3>Mouvement</h3>
+  <table>
+    <tr><th>Action</th><th>Durée</th><th>Courbe</th></tr>
+    <tr><td>Survol, pression</td><td>150 ms</td><td>ease-in-out</td></tr>
+    <tr><td>Ouverture d'un panneau, retournement de carte</td><td>250 ms</td><td>ease-in-out</td></tr>
+    <tr><td>Niveau débloqué, badge obtenu</td><td>400 ms</td><td>cubic-bezier(0.16, 1, 0.3, 1)</td></tr>
+  </table>
+  <p class="muted" style="margin:0">Toutes les animations se coupent si le téléphone demande moins de mouvement (<code>prefers-reduced-motion</code>).</p>
+  <div class="foot"><img src="../08_Logo/SVG/Favicon.svg" alt="">RSI Home Teacher · Charte graphique V1</div>
+</section>
+
+<!-- 9. Composants -->
+<section class="page" data-n="9">
+  <div class="kicker">7 · Composants</div>
+  <h2>Les briques de l'interface</h2>
+  <h3>Boutons</h3>
+  <div style="display:flex;gap:3mm;flex-wrap:wrap;align-items:center">
+    <span class="btn b1">Commencer la séance</span><span class="btn b2">Voir le plan</span><span class="btn b3">Plus tard</span><span class="btn b4">+ 40 XP</span><span class="btn b5">Supprimer</span>
+  </div>
+  <p class="muted" style="margin-top:2mm">Hauteur 44 px sur mobile, 40 px sur bureau. Un seul bouton principal par écran. Le bouton ambre est réservé aux récompenses.</p>
+  <div class="grid g2" style="margin-top:3mm">
+    <div>
+      <h3>Carte de séance</h3>
+      <div class="card" style="border-left:5px solid #6366f1">
+        <div style="font-size:7.5pt;font-weight:600;letter-spacing:.12em;color:#6366f1">PROGRAMMATION · POO JAVA</div>
+        <div style="font-family:Poppins;font-weight:600;font-size:11pt;margin:1mm 0">Niveau 3 · Héritage</div>
+        <div class="muted" style="font-size:8.5pt">Fiche + 12 cartes + quiz · 35 min</div>
+        <div style="height:6px;background:#e2e8f0;border-radius:9px;margin-top:3mm"><div style="width:40%;height:6px;border-radius:9px;background:linear-gradient(90deg,#1d4ed8,#38bdf8)"></div></div>
+      </div>
+      <h3>Compte à rebours</h3>
+      <div class="card" style="display:flex;gap:4mm;align-items:center">
+        <div style="width:18mm;height:18mm;border-radius:50%;background:conic-gradient(#1d4ed8 0 62%,#e2e8f0 62% 100%);display:flex;align-items:center;justify-content:center"><div style="width:13mm;height:13mm;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;font-family:Poppins;font-weight:700;font-size:10pt">62%</div></div>
+        <div><b style="font-family:Poppins">Devoir de POO Java</b><br><span class="chip" style="background:#fef3c7;color:#92400e;margin-top:1mm">J-5 · mardi 2 décembre, 8 h</span></div>
+      </div>
+    </div>
+    <div>
+      <h3>Parcours de niveaux</h3>
+      <div class="card" style="display:flex;justify-content:space-between;align-items:center">
+        <div style="text-align:center"><div style="width:11mm;height:11mm;border-radius:50%;background:#10b981;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700">✓</div><div style="font-size:7.5pt;margin-top:1mm">Classes</div></div>
+        <div style="flex:1;height:3px;background:#10b981"></div>
+        <div style="text-align:center"><div style="width:11mm;height:11mm;border-radius:50%;background:#1d4ed8;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700">2</div><div style="font-size:7.5pt;margin-top:1mm">Encapsul.</div></div>
+        <div style="flex:1;height:3px;background:#93c5fd"></div>
+        <div style="text-align:center"><div style="width:11mm;height:11mm;border-radius:50%;border:3px solid #1d4ed8;color:#1d4ed8;display:flex;align-items:center;justify-content:center;font-weight:700;box-shadow:0 0 0 4px #dbeafe">3</div><div style="font-size:7.5pt;margin-top:1mm">Héritage</div></div>
+        <div style="flex:1;height:3px;background:#e2e8f0"></div>
+        <div style="text-align:center"><div style="width:11mm;height:11mm;border-radius:50%;background:#e2e8f0;color:#94a3b8;display:flex;align-items:center;justify-content:center">🔒</div><div style="font-size:7.5pt;margin-top:1mm">Polym.</div></div>
+      </div>
+      <h3>Option de quiz</h3>
+      <div style="display:grid;gap:2mm">
+        <div class="card" style="padding:2.5mm 4mm">A · Une classe peut hériter de plusieurs classes</div>
+        <div class="card" style="padding:2.5mm 4mm;border:2px solid #10b981;background:#ecfdf5">B · Une classe peut implémenter plusieurs interfaces ✓</div>
+        <div class="card" style="padding:2.5mm 4mm;border:2px solid #ef4444;background:#fef2f2">C · Une interface contient des attributs d'instance ✗</div>
+      </div>
+      <h3>Champ de saisie</h3>
+      <div style="font-size:8.5pt;font-weight:600;margin-bottom:1mm">Code d'invitation de ta promo</div>
+      <div class="card" style="padding:2.5mm 4mm;border:2px solid #1d4ed8;box-shadow:0 0 0 4px rgba(29,78,216,.15);font-family:'JetBrains Mono'">RSI-L3-2026</div>
+    </div>
+  </div>
+  <div class="foot"><img src="../08_Logo/SVG/Favicon.svg" alt="">RSI Home Teacher · Charte graphique V1</div>
+</section>
+
+<!-- 10. Mise en page -->
+<section class="page" data-n="10">
+  <div class="kicker">8 · Mise en page et responsive</div>
+  <h2>Pensé pour le téléphone, à l'aise sur grand écran</h2>
+  <p>La plupart des étudiants révisent sur leur téléphone, souvent avec peu de données. Chaque écran est d'abord dessiné à 360 px de large, puis enrichi pour la tablette et l'ordinateur.</p>
+  <table>
+    <tr><th>Format</th><th>Largeur</th><th>Grille</th><th>Navigation</th></tr>
+    <tr><td>Téléphone</td><td>360 à 599 px</td><td>4 colonnes, marges 16 px</td><td>Barre du bas, 5 entrées</td></tr>
+    <tr><td>Grand téléphone, petite tablette</td><td>600 à 1023 px</td><td>8 colonnes, marges 24 px</td><td>Barre du bas, contenu centré</td></tr>
+    <tr><td>Ordinateur</td><td>1024 px et plus</td><td>12 colonnes, contenu 1200 px max</td><td>Barre latérale de 264 px</td></tr>
+  </table>
+  <div style="display:flex;gap:8mm;align-items:flex-start;margin-top:4mm">
+    <div class="phone">
+      <div style="background:#0b1e3f;color:#fff;padding:3mm 4mm;font-family:Poppins;font-weight:600">Aujourd'hui</div>
+      <div style="padding:3mm;display:grid;gap:2mm">
+        <div style="height:16mm;border-radius:10px;background:linear-gradient(135deg,#1d4ed8,#38bdf8)"></div>
+        <div style="height:10mm;border-radius:8px;background:#fff;border:1px solid #e2e8f0"></div>
+        <div style="height:10mm;border-radius:8px;background:#fff;border:1px solid #e2e8f0"></div>
+      </div>
+      <div style="display:flex;justify-content:space-around;border-top:1px solid #e2e8f0;padding:2.5mm 0;background:#fff;font-size:7pt;color:#64748b"><b style="color:#1d4ed8">Jour</b><span>Plan</span><span>Modules</span><span>Devoirs</span><span>Moi</span></div>
+    </div>
+    <div style="flex:1;border:7px solid #0f172a;border-radius:12px;overflow:hidden;display:flex;height:56mm">
+      <div style="width:28%;background:#0b1e3f;padding:3mm;display:grid;gap:2mm;align-content:start"><div style="height:6mm;background:rgba(255,255,255,.15);border-radius:6px"></div><div style="height:5mm;background:#1d4ed8;border-radius:6px"></div><div style="height:5mm;background:rgba(255,255,255,.08);border-radius:6px"></div><div style="height:5mm;background:rgba(255,255,255,.08);border-radius:6px"></div><div style="height:5mm;background:rgba(255,255,255,.08);border-radius:6px"></div></div>
+      <div style="flex:1;background:#f8fafc;padding:3mm;display:grid;grid-template-columns:2fr 1fr;gap:2mm;align-content:start">
+        <div style="grid-column:1/3;height:16mm;border-radius:10px;background:linear-gradient(135deg,#1d4ed8,#38bdf8)"></div>
+        <div style="height:26mm;border-radius:8px;background:#fff;border:1px solid #e2e8f0"></div>
+        <div style="height:26mm;border-radius:8px;background:#fff;border:1px solid #e2e8f0"></div>
+      </div>
+    </div>
+  </div>
+  <h3>Espacements</h3>
+  <p>Base de 4 px. Valeurs autorisées : 4, 8, 12, 16, 24, 32, 48, 64. Les cartes ont un rayon de 16 px, les boutons et champs 10 px, les pastilles sont entièrement arrondies.</p>
+  <h3>Thèmes</h3>
+  <div class="grid g2">
+    <div class="card"><b>Clair</b> : fond #F8FAFC, cartes blanches, texte encre nuit. Par défaut en journée.</div>
+    <div class="card dark" style="border-color:#162447"><b>Sombre</b> : fond #070D1E, cartes #162447, texte #F8FAFC. Par défaut le soir, quand le téléphone est en mode sombre.</div>
+  </div>
+  <h3>Accessibilité</h3>
+  <ul><li>Zone tactile de 44 × 44 px au minimum</li><li>Contour de focus visible : 2 px cyan en sombre, bleu royal en clair</li><li>Contraste AA pour tout texte (4,5 : 1), y compris dans les états désactivés lisibles</li><li>Aucune information portée par la seule couleur</li></ul>
+  <div class="foot"><img src="../08_Logo/SVG/Favicon.svg" alt="">RSI Home Teacher · Charte graphique V1</div>
+</section>
+
+<!-- 11. Ton -->
+<section class="page" data-n="11">
+  <div class="kicker">9 · Ton éditorial</div>
+  <h2>Un grand frère de promo, pas un surveillant</h2>
+  <p class="lead">L'application parle comme un camarade qui a déjà passé le devoir : directe, encourageante, jamais moralisatrice. On tutoie. On dit ce qu'il faut faire, combien de temps cela prend, et pourquoi.</p>
+  <h3>Principes</h3>
+  <table>
+    <tr><td style="width:40mm"><b>Concret</b></td><td>Une tâche se mesure : « 12 cartes, 15 min », pas « révise un peu ».</td></tr>
+    <tr><td><b>Sans culpabilité</b></td><td>Une séance manquée se recale. On ne compte pas les retards, on propose la suite.</td></tr>
+    <tr><td><b>Court</b></td><td>Une notification tient en une ligne. Un bouton tient en trois mots.</td></tr>
+    <tr><td><b>Local</b></td><td>On dit « camarade », on parle de la promo, du délégué, du Club. Les exemples d'exercices sont tirés de la vie au Burkina.</td></tr>
+  </table>
+  <h3>Exemples</h3>
+  <div class="grid g2">
+    <div class="do"><b>À écrire</b><ul style="margin-top:2mm">
+      <li>« Aujourd'hui : niveau 3, Héritage. 35 min et c'est bouclé. »</li>
+      <li>« Tu as manqué hier ? Pas grave, ton plan est recalé. »</li>
+      <li>« Devoir de POO dans 5 jours. Tu es prêt à 62 %. »</li>
+      <li>« Bien joué camarade, 7 jours d'affilée. »</li>
+      <li>« Quiz à 58 %. Relis la fiche, puis retente : il te faut 70 %. »</li></ul></div>
+    <div class="dont"><b>À éviter</b><ul style="margin-top:2mm">
+      <li>« Vous n'avez pas effectué votre séance ! »</li>
+      <li>« Échec. Score insuffisant. »</li>
+      <li>« Découvrez nos fonctionnalités incroyables »</li>
+      <li>« Oups ! Une erreur est survenue 😅 »</li>
+      <li>Des points d'exclamation à chaque phrase</li></ul></div>
+  </div>
+  <h3>Lexique de l'application</h3>
+  <table>
+    <tr><th>Terme</th><th>Sens</th><th>Ne pas dire</th></tr>
+    <tr><td>Module</td><td>Tout le contenu de révision d'une matière pour un devoir</td><td>Cours, chapitre</td></tr>
+    <tr><td>Niveau</td><td>Une étape du module : fiche, cartes, quiz</td><td>Leçon, stage</td></tr>
+    <tr><td>Séance</td><td>Un bloc de révision planifié dans la journée</td><td>Session, tâche</td></tr>
+    <tr><td>Plan</td><td>L'ensemble des séances jusqu'au devoir</td><td>Programme, emploi du temps</td></tr>
+        <tr><td>Préparation</td><td>Pourcentage estimé de maîtrise avant un devoir</td><td>Score, note</td></tr>
+  </table>
+  <div class="foot"><img src="../08_Logo/SVG/Favicon.svg" alt="">RSI Home Teacher · Charte graphique V1</div>
+</section>
+
+<!-- 12. Club -->
+<section class="page" data-n="12">
+  <div class="kicker">10 · Présence du Club Informatique</div>
+  <h2>Un produit du Club, et ça se voit</h2>
+  <p>RSI Home Teacher est la vitrine du savoir-faire du Club. Sa présence est constante mais discrète : l'application garde son nom en avant, le Club signe.</p>
+  <div class="grid g2" style="margin-top:4mm">
+    <div class="box soft" style="flex-direction:column;gap:4mm;height:58mm">
+      <img src="../08_Logo/SVG/Logo_Horizontal_Clair.svg" style="width:70mm" alt="">
+      <div style="display:flex;align-items:center;gap:3mm;font-size:8pt;color:#64748b"><span>porté par</span><img src="../Ressources/Club/Logo_Club_Informatique_IST.png" style="height:14mm" alt=""></div>
+    </div>
+    <div>
+      <h3 style="margin-top:0">Règles de cosignature</h3>
+      <ul>
+        <li>Le logo de l'application est toujours plus grand que celui du Club, dans un rapport de 2 pour 1 au moins.</li>
+        <li>Les deux logos sont séparés par la mention « porté par » ou par un filet vertical gris.</li>
+        <li>Le logo du Club garde ses couleurs d'origine, sur fond blanc ou dans une pastille blanche.</li>
+      </ul>
+    </div>
+  </div>
+  <h3>Où le Club apparaît</h3>
+  <table>
+    <tr><th>Endroit</th><th>Forme</th></tr>
+    <tr><td>Écran de démarrage</td><td>Logo vertical de l'application, puis « Un projet du Club Informatique de l'IST » en bas d'écran</td></tr>
+    <tr><td>Pied de page web</td><td>Logo du Club, lien vers <code>informatique.ist-club.bf</code>, réseaux du Club</td></tr>
+    <tr><td>Page « À propos »</td><td>Histoire du projet, mot du président, équipe et contributeurs, lien vers les formations du Club</td></tr>
+    <tr><td>Profil étudiant</td><td>Encart « Rejoindre le Club » pour les non-membres, badge « Membre du Club » pour les autres</td></tr>
+    <tr><td>Actualités</td><td>Une carte par semaine au maximum sur l'écran Aujourd'hui : formation, hackathon, événement</td></tr>
+    <tr><td>Documents et exports</td><td>Logo du Club en pied de page des PDF générés (plan de révision, attestation de régularité)</td></tr>
+  </table>
+  <h3>Adresses</h3>
+  <p>Le domaine <code>ist-club.bf</code> appartient à l'ensemble des clubs de l'IST : tout ce qui concerne le Club Informatique vit sous <code>informatique.ist-club.bf</code>. L'application suit la même règle (voir le dossier de conception technique pour le sous-domaine proposé).</p>
+  <div class="foot"><img src="../08_Logo/SVG/Favicon.svg" alt="">RSI Home Teacher · Charte graphique V1</div>
+</section>
+
+<!-- 13. Fichiers -->
+<section class="page" data-n="13">
+  <div class="kicker">11 · Fichiers et jetons</div>
+  <h2>Où trouver chaque élément</h2>
+  <table>
+    <tr><th>Élément</th><th>Emplacement</th></tr>
+    <tr><td>Logos vectoriels</td><td><code>08_Logo/SVG/</code></td></tr>
+    <tr><td>Logos et icônes PNG (48 à 1024 px)</td><td><code>08_Logo/PNG/</code></td></tr>
+    <tr><td>Polices (WOFF2)</td><td><code>Ressources/Polices/</code></td></tr>
+    <tr><td>Logo et motif du Club</td><td><code>Ressources/Club/</code></td></tr>
+    <tr><td>Jetons de design (Tailwind CSS 4)</td><td><code>07_Charte_Graphique/Jetons/tokens.css</code></td></tr>
+    <tr><td>Maquettes interactives</td><td><code>09_Maquettes/Prototype/index.html</code></td></tr>
+  </table>
+  <h3>Intégration dans Angular</h3>
+  <p>Le fichier de jetons se copie tel quel dans <code>src/styles/tokens.css</code>. Tailwind CSS 4 génère alors les classes correspondantes :</p>
+  <div class="code"><span class="cm">/* src/styles.css */</span>
+<span class="k">@import</span> <span class="s">"tailwindcss"</span>;
+<span class="k">@import</span> <span class="s">"./styles/tokens.css"</span>;
+
+<span class="cm">&lt;!-- dans un composant --&gt;</span>
+&lt;<span class="t">button</span> class=<span class="s">"bg-blue-royal hover:bg-blue-royal-hover text-white rounded-md h-11 px-5"</span>&gt;
+  Commencer la séance
+&lt;/<span class="t">button</span>&gt;
+&lt;<span class="t">span</span> class=<span class="s">"bg-subject-prog/15 text-subject-prog rounded-full px-3"</span>&gt;POO Java&lt;/<span class="t">span</span>&gt;</div>
+  <h3>Icône de l'application</h3>
+  <table>
+    <tr><th>Usage</th><th>Fichier</th></tr>
+    <tr><td>Manifeste PWA</td><td><code>Icone_RSI_Home_Teacher_192px.png</code>, <code>_512px.png</code>, <code>Icone_Adaptable_Android_512px.png</code> (purpose maskable)</td></tr>
+    <tr><td>iPhone (apple-touch-icon)</td><td><code>Icone_RSI_Home_Teacher_180px.png</code></td></tr>
+    <tr><td>Onglet du navigateur</td><td><code>Favicon.svg</code>, <code>Favicon_32px.png</code></td></tr>
+    <tr><td>Couleur de thème du navigateur</td><td><code>#0B1E3F</code></td></tr>
+  </table>
+  <div style="margin-top:6mm;border-top:1px solid #e2e8f0;padding-top:4mm;display:flex;justify-content:space-between;align-items:center">
+    <div><b style="font-family:Poppins">Abdoul Rachid BONSA</b><br><span class="muted">Président du Club Informatique de l'IST, porteur du projet</span></div>
+    <img src="../Ressources/Club/Logo_Club_Informatique_IST.png" style="height:14mm" alt="">
+  </div>
+  <div class="foot"><img src="../08_Logo/SVG/Favicon.svg" alt="">RSI Home Teacher · Charte graphique V1</div>
+</section>
+</body>
+</html>

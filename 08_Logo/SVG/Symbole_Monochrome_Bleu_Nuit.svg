@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="RSI Home Teacher"><title>RSI Home Teacher</title>
+  <g transform="translate(0,12)">
+    <path d="M250,270 C214,246 168,238 124,246 L124,390 C168,382 214,388 250,412 Z" fill="#0b1e3f"/>
+    <path d="M262,270 C298,246 344,238 388,246 L388,390 C344,382 298,388 262,412 Z" fill="#0b1e3f"/>
+    <g stroke="#ffffff" stroke-width="12" stroke-linecap="round" fill="none" opacity="0.92">
+      <path d="M156,292 C180,289 204,292 222,300"/>
+      <path d="M156,326 C180,323 204,326 222,334"/>
+      <path d="M156,360 C174,358 190,360 204,364"/>
+      <path d="M302,300 L326,318 L302,336"/>
+      <path d="M338,342 L362,342"/>
+    </g>
+    <polyline points="92,226 256,98 420,226" fill="none" stroke="#0b1e3f" stroke-width="40"
+              stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M346,170 L346,104" stroke="#0b1e3f" stroke-width="12" stroke-linecap="round"/>
+    <circle cx="346" cy="80" r="19" fill="none" stroke="#0b1e3f" stroke-width="12"/>
+  </g></svg>
