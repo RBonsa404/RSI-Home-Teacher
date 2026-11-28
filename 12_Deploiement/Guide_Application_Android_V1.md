@@ -162,21 +162,14 @@ Envoyer l'archive sur o2switch comme au `Guide_Deploiement_O2switch_V1.md`, éta
 
 ## 6 bis. Essai sans téléphone ni API en ligne (émulateur)
 
-Pour tester l'application de bout en bout avant la mise en ligne, sur l'ordinateur : une version d'**essai**, branchée sur l'API de recette locale (`Guide_Test_Local_V1.md`, étape 4), dans un téléphone virtuel. Cette version n'est jamais distribuée.
-
-1. API de recette lancée (`lancer-recette.cmd`, port 8081).
-2. Émulateur (une seule fois, environ 1,5 Go à télécharger) : Android Studio > **Device Manager** > **Create Device** > Pixel 6 > Android 15 (API 35) > Finish, puis ▶ pour le démarrer.
-3. Construire et installer la version d'essai, depuis `11_Code\rsi-home-teacher-web` :
+Pour tester l'application de bout en bout sur l'ordinateur, dans un téléphone virtuel branché sur l'API de recette locale : suivre `Guide_Essai_Emulateur_Android_V1.md`. Une seule commande, depuis `11_Code
+si-home-teacher-web` :
 
 ```powershell
-$adb = "$env:LOCALAPPDATA\Android\Sdk\platform-tools\adb.exe"; $env:JAVA_HOME = 'C:\Program Files\Java\jdk-21.0.12'; $env:CAP_ESSAI = '1'; npx ng build --configuration production,essai-android; npx cap sync android; cd android; .\gradlew.bat assembleDebug; & $adb install -r app\build\outputs\apk\debug\app-debug.apk; & $adb reverse tcp:8081 tcp:8081; cd ..; Remove-Item Env:CAP_ESSAI
+powershell -ExecutionPolicy Bypass -File deploiement\android\essai-emulateur.ps1
 ```
 
-4. Ouvrir RSI Home Teacher dans l'émulateur et se connecter avec un compte du Club et le mot de passe de recette.
-
-`adb reverse` relie le port 8081 du téléphone virtuel à l'API de l'ordinateur ; il se refait à chaque démarrage de l'émulateur. Avant de construire l'APK à distribuer (étape 3), vérifier que `CAP_ESSAI` n'est plus défini : la commande ci-dessus le retire à la fin.
-
-**Vérification** : la recette mobile (section 6) passe sur l'émulateur, en particulier les lignes 2 (session conservée) et 4-5 (bouton retour).
+La version d'essai n'est jamais distribuée : avant de construire l'APK à distribuer, toujours repasser par l'étape 3.
 
 ---
 

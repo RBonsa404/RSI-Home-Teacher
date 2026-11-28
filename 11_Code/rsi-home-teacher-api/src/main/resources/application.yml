@@ -62,6 +62,11 @@ management:
     web:
       exposure:
         include: health
+  health:
+    # Le serveur d'envoi de courriels n'entre pas dans la santé de l'API : sans SMTP (local) ou si Brevo
+    # ralentit, l'API reste « UP » et Render ne la redémarre pas pour rien.
+    mail:
+      enabled: false
 
 springdoc:
   api-docs:

@@ -430,7 +430,7 @@ input[type=range]{accent-color:#2563eb;width:100%}
   .mtop h1{font-size:19px;flex:1;font-weight:700}
   .mtop img{width:34px;height:34px;border-radius:10px}
   .content{padding:18px 16px 104px}
-  .bottom{display:flex;position:fixed;left:10px;right:10px;bottom:10px;height:66px;background:var(--surface);border:1px solid var(--line);border-radius:22px;box-shadow:0 12px 30px rgba(15,30,80,.16);z-index:30;padding:0 6px}
+  .bottom{display:flex;position:fixed;left:0;right:0;bottom:0;height:calc(64px + env(safe-area-inset-bottom));padding:0 6px env(safe-area-inset-bottom);background:var(--surface);border-top:1px solid var(--line);box-shadow:0 -6px 20px rgba(15,30,80,.07);z-index:30}
   .bottom a{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:11px;font-weight:600;color:var(--muted);border-radius:16px;margin:6px 2px}
   .bottom a.on{color:var(--accent-text);background:var(--accent-soft)}
   .hide-m{display:none !important}
@@ -519,7 +519,7 @@ input[type=range]{accent-color:#2563eb;width:100%}
 .main{min-height:100vh}
 .main > .content{flex:1}
 @media (max-width:900px){.pied-haut{grid-template-columns:1fr 1fr;padding:32px 20px 24px}.pied-identite{grid-column:1/-1}.pied-bas{padding:16px 20px}}
-@media (max-width:1023px){.pied-reduit{margin-bottom:84px}.pied-reduit .pied-bas{padding:16px;flex-direction:column;align-items:flex-start}.main > .content{padding-bottom:24px}}
+@media (max-width:1023px){.pied-reduit{margin-bottom:calc(64px + env(safe-area-inset-bottom))}.pied-reduit .pied-bas{padding:16px;flex-direction:column;align-items:flex-start}.main > .content{padding-bottom:24px}}
 @media (max-width:560px){.pied-haut{grid-template-columns:1fr}}
 
 /* ================================================================ fiches : listes numérotées et formules */
