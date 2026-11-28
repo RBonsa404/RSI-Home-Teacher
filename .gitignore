@@ -11,3 +11,7 @@ desktop.ini
 # Base locale de developpement
 11_Code/.pgdata/
 *.log
+
+# Livrables de mise en ligne : archive construite et variables remplies jamais versionnées
+12_Deploiement/**/*.zip
+12_Deploiement/render/*.rempli.env

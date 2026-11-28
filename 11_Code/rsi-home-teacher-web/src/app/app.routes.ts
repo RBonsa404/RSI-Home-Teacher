@@ -16,6 +16,7 @@ export const routes: Routes = [
       { path: 'modules', title: 'Modules', loadComponent: () => import('./pages/modules').then(m => m.Modules) },
       { path: 'modules/:id', title: 'Parcours', loadComponent: () => import('./pages/parcours').then(m => m.Parcours) },
       { path: 'modules/:id/examen', title: 'Examen blanc', data: { mode: 'examen' }, loadComponent: () => import('./pages/quiz').then(m => m.QuizPage) },
+      { path: 'modules/:id/outils', title: 'Labo et atelier TD', loadComponent: () => import('./pages/outils').then(m => m.Outils) },
       { path: 'niveaux/:id/fiche', title: 'Fiche', loadComponent: () => import('./pages/fiche').then(m => m.Fiche) },
       { path: 'niveaux/:id/cartes', title: 'Cartes', data: { mode: 'niveau' }, loadComponent: () => import('./pages/cartes').then(m => m.CartesPage) },
       { path: 'niveaux/:id/quiz', title: 'Quiz', data: { mode: 'niveau' }, loadComponent: () => import('./pages/quiz').then(m => m.QuizPage) },

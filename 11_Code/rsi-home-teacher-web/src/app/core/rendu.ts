@@ -68,6 +68,13 @@ export function markdown(src: string): string {
       i++;
       continue;
     }
+    if (l.startsWith('$$')) { out.push(`<div class="formule">${esc(l.slice(2).trim())}</div>`); i++; continue; }
+    if (/^\d+\. /.test(l)) {
+      const items: string[] = [];
+      while (i < lignes.length && /^\d+\. /.test(lignes[i])) items.push(`<li>${enLigne(lignes[i++].replace(/^\d+\. /, ''))}</li>`);
+      out.push(`<ol>${items.join('')}</ol>`);
+      continue;
+    }
     if (/^- /.test(l)) {
       const items: string[] = [];
       while (i < lignes.length && /^- /.test(lignes[i])) items.push(`<li>${enLigne(lignes[i++].slice(2))}</li>`);
@@ -76,7 +83,7 @@ export function markdown(src: string): string {
     }
     if (!l.trim()) { i++; continue; }
     const para: string[] = [];
-    while (i < lignes.length && lignes[i].trim() && !/^(#|>|- |\||```)/.test(lignes[i])) para.push(lignes[i++]);
+    while (i < lignes.length && lignes[i].trim() && !/^(#|>|- |\||```|\$\$|\d+\. )/.test(lignes[i])) para.push(lignes[i++]);
     out.push(`<p>${enLigne(para.join(' '))}</p>`);
   }
   return out.join('\n');

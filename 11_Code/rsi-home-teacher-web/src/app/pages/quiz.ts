@@ -35,7 +35,7 @@ const LETTRES = 'ABCDEFGH';
               <span class="l"><ht-icone [nom]="c.correcte ? 'check' : 'x'" [taille]="15" /></span>
               <div><b style="font-size:14px">{{ c.enonce }}</b>
                 @if (!c.correcte) { <div style="font-size:13px;margin-top:3px">Réponse : <b>{{ c.bonneReponse }}</b></div> }
-                @if (c.explication) { <div class="muted" style="font-size:13px">{{ c.explication }}</div> }</div></div>
+                @if (c.explication) { <div class="muted" style="font-size:13px;white-space:pre-line">{{ c.explication }}</div> }</div></div>
           }
         </div>
       </div>
@@ -47,7 +47,7 @@ const LETTRES = 'ABCDEFGH';
       @if (q(); as q) {
         <div class="card">
           <div class="eyebrow muted" style="margin-bottom:6px">{{ l.titre }}</div>
-          <h3 style="font-size:18px;display:block">{{ q.enonce }}</h3>
+          <h3 style="font-size:18px;display:block;white-space:pre-line">{{ q.enonce }}</h3>
           @if (q.extraitCode) { <div class="code" [innerHTML]="code(q.extraitCode)"></div> }
           <div style="margin-top:16px">
             @switch (genre(q)) {
@@ -68,7 +68,8 @@ const LETTRES = 'ABCDEFGH';
               }
               @case ('texte') {
                 <input class="input" [class.mono]="q.type === 'CODE_A_COMPLETER'" [ngModel]="texte(q.id)" (ngModelChange)="ecrire(q.id, $event)"
-                       placeholder="Ta réponse" autocomplete="off" autocapitalize="off" spellcheck="false">
+                       [attr.inputmode]="q.type === 'CALCUL' ? 'decimal' : null"
+                       [placeholder]="q.type === 'CALCUL' ? 'Ton résultat (virgule ou point, unité facultative)' : 'Ta réponse'" autocomplete="off" autocapitalize="off" spellcheck="false">
               }
               @case ('redaction') {
                 <textarea class="input" [ngModel]="texte(q.id)" (ngModelChange)="ecrire(q.id, $event)" placeholder="Rédige ta réponse comme sur la copie"></textarea>

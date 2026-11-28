@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, OnInit, inject, input, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, OnInit, computed, inject, input, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { Api, messageErreur } from '../core/api';
 import { ParcoursDto } from '../core/types';
@@ -18,7 +18,8 @@ import { Notifier } from '../shared/toasts';
         <h2>{{ p.module.titre }}</h2><p>{{ p.module.description }}</p>
         <div class="row" style="gap:10px;margin-top:18px;flex-wrap:wrap">
           @if (courant(); as c) { <a class="btn btn-w" [routerLink]="['/niveaux', c.id, c.ficheLue ? 'quiz' : 'fiche']"><ht-icone nom="play" [taille]="16" /> Continuer · niveau {{ c.ordre }}</a> }
-          <a class="btn btn-ghost-w" [routerLink]="['/modules', p.module.id, 'examen']"><ht-icone nom="award" [taille]="16" /> Examen blanc</a></div>
+          <a class="btn btn-ghost-w" [routerLink]="['/modules', p.module.id, 'examen']"><ht-icone nom="award" [taille]="16" /> Examen blanc</a>
+          @if (outils()) { <a class="btn btn-ghost-w" [routerLink]="['/modules', p.module.id, 'outils']"><ht-icone nom="term" [taille]="16" /> Labo et atelier TD</a> }</div>
       </div>
       <div class="jauge" style="display:flex;flex-direction:column;align-items:center;gap:6px;padding:14px;border-radius:20px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.22)">
         <ht-anneau [valeur]="p.module.preparation" [taille]="112" /><small style="font-weight:600">{{ p.module.niveauxSolides }}/{{ p.module.nbNiveaux }} niveaux solides</small></div>
@@ -57,6 +58,8 @@ export class Parcours implements OnInit {
   readonly id = input.required<string>();
   readonly p = signal<ParcoursDto | null>(null);
   readonly courant = signal<{ id: string; ordre: number; ficheLue: boolean } | null>(null);
+  // Boîte à outils (labo de calcul, atelier TD) disponible pour le module Intranet et Extranet
+  readonly outils = computed(() => { const m = this.p()?.module; return !!m && /intranet/i.test(m.titre + ' ' + m.matiere); });
   async ngOnInit() {
     try {
       const p = await this.api.parcours(this.id());

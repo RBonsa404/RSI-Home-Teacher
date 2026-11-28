@@ -53,6 +53,22 @@ class ReglesApprentissageTest {
     }
 
     @Test
+    void calculAccepteVirguleEspacesUniteEtTolerance() {
+        Question q = new Question();
+        q.setType(Question.Type.CALCUL);
+        q.setReponsesAdmises(String.join("\n", "315000", "tolerance=0.5", "unite=FCFA"));
+        assertThat(Quiz.estCorrecte(q, List.of(), new Quiz.Reponse(q.getId(), null, "315 000 FCFA", null))).isTrue();
+        assertThat(Quiz.estCorrecte(q, List.of(), new Quiz.Reponse(q.getId(), null, "315 500", null))).isFalse();
+        Question d = new Question();
+        d.setType(Question.Type.CALCUL);
+        d.setReponsesAdmises(String.join("\n", "2.67", "tolerance=0.01", "unite=jours"));
+        assertThat(Quiz.estCorrecte(d, List.of(), new Quiz.Reponse(d.getId(), null, "2,67", null))).isTrue();
+        assertThat(Quiz.estCorrecte(d, List.of(), new Quiz.Reponse(d.getId(), null, "2,666 j", null))).isTrue();
+        assertThat(Quiz.estCorrecte(d, List.of(), new Quiz.Reponse(d.getId(), null, "3", null))).isFalse();
+        assertThat(Quiz.estCorrecte(d, List.of(), new Quiz.Reponse(d.getId(), null, "je ne sais pas", null))).isFalse();
+    }
+
+    @Test
     void texteATrousToleranceCasseAccentsEtEspaces() {
         Question q = new Question();
         q.setType(Question.Type.TEXTE_A_TROUS);

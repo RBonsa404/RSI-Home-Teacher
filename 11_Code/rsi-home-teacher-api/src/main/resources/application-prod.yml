@@ -1,0 +1,70 @@
+# ===================================================================
+# Profil de production (Render) et de recette locale.
+# Aucun secret ici : mots de passe et clés viennent de l'environnement.
+# ===================================================================
+app:
+  demo:
+    actif: false
+  amorcage:
+    # Crée au démarrage ce qui manque : promo RSI L3, comptes du Club, matières, devoirs, modules.
+    actif: ${APP_AMORCAGE:true}
+    # Mot de passe provisoire commun (12 caractères au moins). À retirer de Render une fois les comptes utilisés.
+    mot-de-passe: ${APP_COMPTES_MOT_DE_PASSE:}
+    # Le premier compte est l'auteur des devoirs et des modules.
+    comptes:
+      - email: president@informatique.ist-club.bf
+        prenom: Abdoul Rachid
+        nom: BONSA
+        roles: ETUDIANT,CONTRIBUTEUR,ADMIN
+      - email: vice-president@informatique.ist-club.bf
+        prenom: Prince Henri Junior
+        nom: PAMOUSSO
+        roles: ETUDIANT,CONTRIBUTEUR,ADMIN
+      - email: secretariat@informatique.ist-club.bf
+        prenom: Hannifah
+        nom: OUEDRAOGO
+        roles: ETUDIANT,CONTRIBUTEUR
+      - email: tresorerie@informatique.ist-club.bf
+        prenom: Fode Sandrine
+        nom: KI
+        roles: ETUDIANT,CONTRIBUTEUR
+      - email: formation@informatique.ist-club.bf
+        prenom: Giles Christ-Orient
+        nom: SALOU
+        roles: ETUDIANT,CONTRIBUTEUR
+      - email: projets@informatique.ist-club.bf
+        prenom: Tony Darel
+        nom: ZONGO
+        roles: ETUDIANT,CONTRIBUTEUR
+      - email: communication@informatique.ist-club.bf
+        prenom: Davy Arnaud
+        nom: OUARE
+        roles: ETUDIANT,CONTRIBUTEUR
+      - email: partenariats@informatique.ist-club.bf
+        prenom: Ramatou
+        nom: SIDIBE
+        roles: ETUDIANT,CONTRIBUTEUR
+      - email: dsi@informatique.ist-club.bf
+        prenom: Soumaïla
+        nom: SANKARA
+        roles: ETUDIANT,ADMIN
+      - email: sawadogof@informatique.ist-club.bf
+        prenom: Francis
+        nom: SAWADOGO
+        roles: ETUDIANT,ADMIN
+      - email: sawadogom@informatique.ist-club.bf
+        prenom: Moses Wilfried
+        nom: SAWADOGO
+        roles: ETUDIANT,ADMIN
+
+# Documentation interactive de l'API désactivée en ligne.
+springdoc:
+  api-docs:
+    enabled: false
+  swagger-ui:
+    enabled: false
+
+logging:
+  level:
+    root: INFO
+    bf.ist.club.hometeacher: INFO

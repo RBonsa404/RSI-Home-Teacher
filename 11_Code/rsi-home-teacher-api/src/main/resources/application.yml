@@ -44,11 +44,18 @@ spring:
     time-zone: UTC
   mail:
     host: ${SMTP_HOST:}
-    port: ${SMTP_PORT:465}
+    port: ${SMTP_PORT:2525}
     username: ${SMTP_USER:}
     password: ${SMTP_PASSWORD:}
     properties:
-      mail.smtp.ssl.enable: true
+      # Brevo sur le port 2525 (seul port d'envoi ouvert sur l'offre gratuite de Render) : STARTTLS.
+      # Pour un serveur en SSL direct (port 465) : SMTP_SSL=true et SMTP_STARTTLS=false.
+      mail.smtp.ssl.enable: ${SMTP_SSL:false}
+      mail.smtp.starttls.enable: ${SMTP_STARTTLS:true}
+      mail.smtp.starttls.required: ${SMTP_STARTTLS:true}
+      mail.smtp.connectiontimeout: 10000
+      mail.smtp.timeout: 10000
+      mail.smtp.writetimeout: 10000
 
 management:
   endpoints:
@@ -77,3 +84,5 @@ app:
     confirmation-email: ${CONFIRMATION_EMAIL:true}
   cookie:
     secure: ${COOKIE_SECURE:true}
+  mail:
+    expediteur: ${MAIL_FROM:}

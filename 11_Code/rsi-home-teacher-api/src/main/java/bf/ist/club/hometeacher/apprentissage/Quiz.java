@@ -33,6 +33,8 @@ import java.util.Objects;
 import java.util.Set;
 import java.util.UUID;
 import java.util.function.Function;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 import java.util.stream.Collectors;
 
 /** Quiz de niveau, examen blanc et rejeu du carnet d'erreurs, corrigés côté serveur (RG-13 à RG-18). */
@@ -239,6 +241,13 @@ public class Quiz {
             case REDACTION -> {
                 return Boolean.TRUE.equals(r.autoEvaluation());
             }
+            case CALCUL -> {
+                Double attendu = q.admises().isEmpty() ? null : nombre(q.admises().get(0));
+                Double donne = nombre(r.texte());
+                if (attendu == null || donne == null) return false;
+                double tolerance = Math.max(parametre(q, "tolerance").map(Quiz::nombre).orElse(0.0), Math.abs(attendu) * 0.001);
+                return Math.abs(donne - attendu) <= tolerance + 1e-9;
+            }
             default -> {
                 if (r.texte() == null) return false;
                 boolean code = q.getType() == Question.Type.CODE_A_COMPLETER;
@@ -246,6 +255,25 @@ public class Quiz {
                 return q.admises().stream().map(a -> normaliser(a, code)).anyMatch(donne::equals);
             }
         }
+    }
+
+    private static final Pattern NOMBRE = Pattern.compile("-?\\d+(?:\\.\\d+)?");
+
+    /** Lit le premier nombre d'une saisie : « 315 000 », « 2,67 j », « 73.6 h-p ». */
+    static Double nombre(String s) {
+        if (s == null) return null;
+        Matcher m = NOMBRE.matcher(s.replaceAll("[\\s\\u00a0\\u202f]", "").replace(',', '.'));
+        return m.find() ? Double.valueOf(m.group()) : null;
+    }
+
+    /** Paramètres d'une question de calcul, rangés après la valeur attendue : « tolerance=0.01 », « unite=FCFA ». */
+    static java.util.Optional<String> parametre(Question q, String cle) {
+        return q.admises().stream().skip(1).filter(a -> a.startsWith(cle + "=")).map(a -> a.substring(cle.length() + 1)).findFirst();
+    }
+
+    static String nombreFr(double x) {
+        java.text.DecimalFormat f = new java.text.DecimalFormat("#,##0.##", java.text.DecimalFormatSymbols.getInstance(java.util.Locale.FRANCE));
+        return f.format(x).replaceAll("[\\u00a0\\u202f]", " ");
     }
 
     static String normaliser(String s, boolean code) {
@@ -260,6 +288,10 @@ public class Quiz {
             case QCM, VRAI_FAUX, LECTURE_CODE -> cs.stream().filter(ChoixReponse::isCorrect).map(ChoixReponse::getLibelle).collect(Collectors.joining(" ; "));
             case REMISE_EN_ORDRE -> cs.stream().map(ChoixReponse::getLibelle).collect(Collectors.joining(" → "));
             case REDACTION -> "Mots-clés attendus : " + String.join(", ", q.admises());
+            case CALCUL -> {
+                Double v = q.admises().isEmpty() ? null : nombre(q.admises().get(0));
+                yield v == null ? "" : (nombreFr(v) + " " + parametre(q, "unite").orElse("")).trim();
+            }
             default -> q.admises().isEmpty() ? "" : q.admises().get(0);
         };
     }

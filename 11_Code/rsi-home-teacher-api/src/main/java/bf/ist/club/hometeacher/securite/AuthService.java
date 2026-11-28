@@ -56,6 +56,8 @@ public class AuthService {
     private String frontUrl;
     @Value("${spring.mail.host:}")
     private String smtp;
+    @Value("${app.mail.expediteur:}")
+    private String expediteur;
 
     private static final SecureRandom ALEA = new SecureRandom();
     private final Map<String, Deque<Instant>> echecs = new ConcurrentHashMap<>();
@@ -219,6 +221,7 @@ public class AuthService {
         }
         try {
             SimpleMailMessage msg = new SimpleMailMessage();
+            if (expediteur != null && !expediteur.isBlank()) msg.setFrom(expediteur);
             msg.setTo(a);
             msg.setSubject(sujet);
             msg.setText(texte);

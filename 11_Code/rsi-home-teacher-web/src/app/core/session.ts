@@ -2,9 +2,10 @@ import { HttpClient } from '@angular/common/http';
 import { Injectable, computed, inject, signal } from '@angular/core';
 import { Router } from '@angular/router';
 import { firstValueFrom } from 'rxjs';
+import { environment } from '../../environments/environment';
 import { Profil, Role, SessionDto } from './types';
 
-export const API = '/api/v1';
+export const API = environment.api;
 
 /** Session de l'étudiant : jeton d'accès en mémoire, cookie de rafraîchissement géré par le navigateur. */
 @Injectable({ providedIn: 'root' })

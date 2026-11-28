@@ -84,7 +84,11 @@ public class DonneesDemo {
 
     @EventListener(ApplicationReadyEvent.class)
     public void charger() {
-        if (!reglages.isActif() || promotions.count() > 0) return;
+        if (!reglages.isActif()) return;
+        if (promotions.count() > 0) {
+            complements();
+            return;
+        }
         log.info("Chargement des données de démonstration");
         Map<String, UUID> ids = new HashMap<>();
         tx.executeWithoutResult(s -> {
@@ -171,6 +175,44 @@ public class DonneesDemo {
             if (devoirPoo != null) plans.creer(ids.get(c.getEmail()), devoirPoo);
         });
         log.info("Données de démonstration prêtes ({} comptes)", reglages.getComptes().size());
+        complements();
+    }
+
+    /**
+     * Modules ajoutés après la première version : matière « Conduite de projet Intranet et Extranet », son devoir
+     * (le lendemain à 8 h) et son module publié. Idempotent : s'exécute aussi sur une base déjà remplie.
+     */
+    void complements() {
+        try {
+            Promotion promo = promotions.findAll().stream().filter(x -> "RSI-L3-2026".equals(x.getCode())).findFirst().orElse(null);
+            if (promo == null || matieres.findByPromotionIdAndCode(promo.getId(), "CP-INTRANET").isPresent()) return;
+            UUID matiere = tx.execute(s -> {
+                Matiere x = new Matiere();
+                x.setPromotionId(promo.getId());
+                x.setCode("CP-INTRANET");
+                x.setIntitule("Conduite de projet Intranet et Extranet");
+                x.setCouleur("#22C55E");
+                matieres.save(x);
+                UUID delegue = utilisateurs.findAll().stream().filter(u -> u.getRoles().contains(Role.DELEGUE)).findFirst()
+                        .map(Utilisateur::getId).orElse(utilisateurs.findAll().get(0).getId());
+                devoir(x.getId(), delegue, LocalDate.now(horloge).plusDays(1), 8, 120, 2, "A3", Devoir.Type.DEVOIR);
+                return x.getId();
+            });
+            UUID auteur = reglages.getComptes().stream().filter(c -> c.getRoles().contains("ADMIN")).findFirst()
+                    .flatMap(c -> utilisateurs.parEmail(c.getEmail())).map(Utilisateur::getId).orElseThrow();
+            try (InputStream in = new ClassPathResource("demo/module-intranet-extranet.json").getInputStream()) {
+                ModuleImport m = json.readValue(in, ModuleImport.class);
+                UUID moduleId = contenu.importer(m, auteur, promo.getId()).getId();
+                contenu.publier(moduleId, auteur, true);
+            }
+            UUID devoirId = devoirs.aVenir(promo.getId(), LocalDate.now(horloge).atStartOfDay(horloge.getZone()).toOffsetDateTime())
+                    .stream().filter(d -> matiere.equals(d.getMatiereId())).findFirst().map(Devoir::getId).orElse(null);
+            if (devoirId != null) reglages.getComptes().stream().filter(c -> !c.getRoles().contains("ADMIN"))
+                    .forEach(c -> utilisateurs.parEmail(c.getEmail()).ifPresent(u -> plans.creer(u.getId(), devoirId)));
+            log.info("Module « Conduite de projet Intranet et Extranet » chargé");
+        } catch (Exception e) {
+            log.error("Import du module Intranet et Extranet impossible", e);
+        }
     }
 
     private void devoir(UUID matiere, UUID saisi, LocalDate date, int heure, int duree, int coef, String salle, Devoir.Type type) {
