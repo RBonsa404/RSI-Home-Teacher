@@ -81,6 +81,14 @@
                   "with": "src/environments/environment.o2switch.ts"
                 }
               ]
+            },
+            "essai-android": {
+              "fileReplacements": [
+                {
+                  "replace": "src/environments/environment.ts",
+                  "with": "src/environments/environment.essai-android.ts"
+                }
+              ]
             }
           },
           "defaultConfiguration": "production"

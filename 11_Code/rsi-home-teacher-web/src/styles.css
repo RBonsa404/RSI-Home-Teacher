@@ -576,3 +576,10 @@ input[type=range]{accent-color:#2563eb;width:100%}
 .o-gantt .gb i.att{background:repeating-linear-gradient(45deg,#f59e0b,#f59e0b 6px,#fcd34d 6px,#fcd34d 12px)}
 @media (max-width:1100px){.o-split{grid-template-columns:1fr}.outils .g-3{grid-template-columns:1fr 1fr}}
 @media (max-width:640px){.outils .g-2,.outils .g-3{grid-template-columns:1fr}.o-champ{grid-template-columns:1fr 1fr}.o-champ > span:first-child{grid-column:1/-1}.o-gantt .gl{grid-template-columns:1fr}}
+
+/* ================================================================ lien vers l'application Android */
+.apk{display:inline-flex;align-items:center;gap:12px;margin-top:18px;padding:10px 16px 10px 12px;border-radius:14px;background:rgba(11,30,63,.35);border:1px solid rgba(255,255,255,.22);color:#fff;transition:background .15s}
+.apk:hover{background:rgba(11,30,63,.55)}
+.apk span{display:flex;flex-direction:column;line-height:1.25}
+.apk b{font-size:14px}
+.apk small{font-size:12px;opacity:.8}

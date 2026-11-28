@@ -28,7 +28,8 @@ public class Configuration {
     }
 
     @Bean
-    CorsConfigurationSource cors(@Value("${app.cors.origines}") String origines) {
+    // Le nom de la méthode compte : Spring Security cherche un bean nommé « corsConfigurationSource ».
+    CorsConfigurationSource corsConfigurationSource(@Value("${app.cors.origines}") String origines) {
         CorsConfiguration c = new CorsConfiguration();
         c.setAllowedOrigins(Arrays.stream(origines.split(",")).map(String::trim).toList());
         c.setAllowedMethods(List.of("GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"));

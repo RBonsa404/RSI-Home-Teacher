@@ -1,5 +1,6 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core';
-import { RouterLink } from '@angular/router';
+import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
+import { Router, RouterLink } from '@angular/router';
+import { LIEN_APK, estApplication } from '../../core/mobile';
 import { BoutonTheme } from '../../shared/bouton-theme';
 import { Icone } from '../../shared/icone';
 import { PiedDePage } from '../../shared/pied-de-page';
@@ -27,6 +28,7 @@ import { PiedDePage } from '../../shared/pied-de-page';
         <div style="display:flex;gap:12px;margin-top:26px;flex-wrap:wrap">
           <a class="btn btn-w" routerLink="/inscription">Créer mon compte</a>
           <a class="btn btn-ghost-w" routerLink="/connexion">J'ai déjà un compte</a></div>
+        <a class="apk" [href]="apk" download><ht-icone nom="download" [taille]="18" /><span><b>Application Android</b><small>Télécharger le fichier APK</small></span></a>
         <p style="font-size:13px;margin-top:20px;opacity:.8">Gratuit · Pensé pour le téléphone · Code de promo demandé à l'inscription</p>
       </div>
       <div class="hero-visual">
@@ -50,6 +52,11 @@ import { PiedDePage } from '../../shared/pied-de-page';
   </div>`,
 })
 export class Accueil {
+  readonly apk = LIEN_APK;
+  constructor() {
+    // Dans l'application Android, la page de présentation est inutile : on ouvre directement la connexion.
+    if (estApplication()) inject(Router).navigateByUrl('/connexion', { replaceUrl: true });
+  }
   readonly atouts = [
     { i: 'cal', t: 'Un plan qui se recale', d: 'Selon tes devoirs, ton emploi du temps et tes soirs libres. Une séance manquée ? Le plan se réorganise tout seul.' },
     { i: 'layers', t: 'Des niveaux courts', d: 'Chaque cours devient un parcours : fiche, flashcards en répétition espacée, quiz. On débloque la suite à 70 %.' },

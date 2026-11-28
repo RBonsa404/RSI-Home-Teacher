@@ -3,7 +3,7 @@
 // Usage : npm run build:o2switch
 import { createHash } from 'node:crypto';
 import { execFileSync } from 'node:child_process';
-import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
+import { copyFileSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -12,6 +12,9 @@ const API = 'https://api-hometeacher.ist-club.bf';
 const ici = dirname(fileURLToPath(import.meta.url));
 const site = join(ici, '..', '..', 'dist', 'rsi-home-teacher-web', 'browser');
 const sortie = resolve(ici, '..', '..', '..', '..', '12_Deploiement', 'hometeacher.ist-club.bf');
+
+// Application Android signée (produite par deploiement/android/construire-apk.ps1) : servie en téléchargement.
+const apk = resolve(ici, '..', '..', '..', '..', '12_Deploiement', 'android', 'RSI-Home-Teacher.apk');
 
 const accueil = join(site, 'index.html');
 if (!existsSync(accueil)) throw new Error('index.html absent : lancer la construction avant ce script');
@@ -45,6 +48,7 @@ AddDefaultCharset utf-8
 AddType application/manifest+json .webmanifest
 AddType text/calendar .ics
 AddType font/woff2 .woff2
+AddType application/vnd.android.package-archive .apk
 
 <IfModule mod_rewrite.c>
   RewriteEngine On
@@ -84,6 +88,10 @@ AddType font/woff2 .woff2
   <FilesMatch "(index\\.html|\\.webmanifest)$">
     Header set Cache-Control "no-cache"
   </FilesMatch>
+  <FilesMatch "\\.apk$">
+    Header set Cache-Control "no-cache"
+    Header set Content-Disposition "attachment"
+  </FilesMatch>
 </IfModule>
 
 <IfModule mod_deflate.c>
@@ -91,6 +99,14 @@ AddType font/woff2 .woff2
 </IfModule>
 `;
 writeFileSync(join(site, '.htaccess'), htaccess, 'utf8');
+
+if (existsSync(apk)) {
+  mkdirSync(join(site, 'telechargement'), { recursive: true });
+  copyFileSync(apk, join(site, 'telechargement', 'RSI-Home-Teacher.apk'));
+  console.log('Application Android incluse : /telechargement/RSI-Home-Teacher.apk');
+} else {
+  console.warn('Application Android absente (12_Deploiement/android/RSI-Home-Teacher.apk) : le lien de téléchargement renverra une erreur 404.');
+}
 
 // Archive du contenu du dossier (pas du dossier lui-même), .htaccess compris.
 mkdirSync(sortie, { recursive: true });
