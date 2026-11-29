@@ -1,0 +1,1702 @@
+{
+ "matiereCode": "ARCHI-ORDI",
+ "titre": "Architecture des systèmes informatiques",
+ "description": "Le cours du Dr Rodrigue KABORE (137 slides) en 8 niveaux et le TD corrigé pas à pas.",
+ "niveaux": [
+  {
+   "titre": "Terminologie et histoire de l'informatique",
+   "dureeEstimeeMin": 30,
+   "referencesPages": "Slides 1 à 17",
+   "objectifs": "Définir informatique, SI, ordinateur, donnée, information ; situer les dates clés et les 5 générations.",
+   "fiche": "## Les définitions (à connaître mot pour mot)\n- **Informatique** : science du **traitement automatique de l'information**. Deux points de vue : **hardware** (circuits internes) et **software** (mode d'emploi, aspect logique).\n- **Système d'information** : ensemble de **ressources** (personnel, logiciels, processus, données, matériels, télécoms) permettant de **collecter, stocker, traiter, diffuser** l'information dans une organisation.\n- **Système informatique** : ensemble des **moyens informatiques et de télécommunication** pour élaborer, traiter, stocker, acheminer, présenter ou détruire des **données**.\n- **Ordinateur** : ensemble de circuits électroniques qui manipulent des données **sous forme binaire** (bits). Le mot vient d'IBM (1954).\n- **Donnée** : représentation formalisée de faits, adaptée à la communication et au traitement. **Information** : **signification** qu'on attribue à une donnée (codage).\n\n> **Exemple** : « 38,9 » est une donnée ; « le patient a de la fièvre » est l'information.\n\n## Les dates des prémices\n| Date | Fait |\n|---|---|\n| -300 | Aristote définit la **logique** |\n| vers 1000 | Gerbert d'Aurillac tente d'imposer le **zéro** (accepté au XIVe siècle) |\n| vers 1600 | John **Neper** (multiplication et division ramenées à addition et soustraction) |\n| 1642 | **Pascaline** de Pascal (additions, soustractions) |\n| 1703 | **Leibniz** : arithmétique binaire |\n| 1770 | Hahn : machine à calculer 4 opérations |\n| 1854 | **Boole** : logique binaire |\n| 1889 | Léon Bollée : « Le Millionnaire » (multiplication directe) |\n\nRepères modernes : 1946 **ENIAC**, 1947 **transistor**, 1958 circuit intégré, 1964 IBM System/360, 1971 **Intel 4004**, 1981 IBM PC, 1991 Web, 2007 smartphones, 2022 IA générative.\n\n## Les 5 générations\n| | 1re (1940-56) | 2e (1956-63) | 3e (1964-71) | 4e (1971-) | 5e |\n|---|---|---|---|---|---|\n| Composant | **Tube à vide** | **Transistor** | **Circuit intégré** | **Microprocesseur** | **Multicœur, GPU, IA** |\n| Taille | une salle | une armoire | un meuble | un bureau, une main | une poche, partout |\n| Vitesse | millisecondes | microsecondes | nanosecondes | MHz puis GHz | milliards d'opérations en parallèle |\n| Langages | machine | assembleur, FORTRAN, COBOL | évolués, OS | C, objet, graphique | Python, IA |\n| Exemples | ENIAC, UNIVAC | IBM 1401 | IBM 360 | Apple II, IBM PC, Mac | smartphones, supercalculateurs |\n\n- ENIAC : 30 tonnes, environ 170 000 composants électroniques, 150 kW. Intel 4004 : **2 300 transistors**.\n- **Loi de Moore (1965)** : le nombre de transistors par puce **double environ tous les 2 ans** (×40 millions de 1971 à 2023). La gravure atteint quelques nm, la progression ralentit.",
+   "cartes": [
+    {
+     "recto": "Informatique",
+     "verso": "Science du traitement automatique de l'information."
+    },
+    {
+     "recto": "Hardware / Software",
+     "verso": "Circuits de la machine / mode d'emploi, aspect logique."
+    },
+    {
+     "recto": "Système d'information",
+     "verso": "Ensemble de ressources pour collecter, stocker, traiter et diffuser l'information dans une organisation."
+    },
+    {
+     "recto": "Système informatique",
+     "verso": "Moyens informatiques et télécoms pour élaborer, traiter, stocker, acheminer, présenter ou détruire des données."
+    },
+    {
+     "recto": "Donnée vs information",
+     "verso": "Donnée : représentation brute. Information : sens donné à la donnée."
+    },
+    {
+     "recto": "Pascaline",
+     "verso": "1642, Pascal : additions et soustractions."
+    },
+    {
+     "recto": "1854",
+     "verso": "Boole : logique binaire."
+    },
+    {
+     "recto": "1947",
+     "verso": "Invention du transistor (Bell Labs)."
+    },
+    {
+     "recto": "Composant de chaque génération",
+     "verso": "Tube, transistor, circuit intégré, microprocesseur, multicœur/GPU/IA."
+    },
+    {
+     "recto": "Loi de Moore",
+     "verso": "Le nombre de transistors double environ tous les 2 ans."
+    },
+    {
+     "recto": "Intel 4004",
+     "verso": "1971, premier microprocesseur, 2 300 transistors."
+    }
+   ],
+   "questions": [
+    {
+     "type": "QCM",
+     "enonce": "La science du traitement automatique de l'information est :",
+     "choix": [
+      {
+       "libelle": "La cybernétique",
+       "correct": false
+      },
+      {
+       "libelle": "L'informatique",
+       "correct": true
+      },
+      {
+       "libelle": "La télécommunication",
+       "correct": false
+      },
+      {
+       "libelle": "La logique",
+       "correct": false
+      }
+     ],
+     "explication": ""
+    },
+    {
+     "type": "VRAI_FAUX",
+     "enonce": "Une information est la signification attribuée à une donnée.",
+     "choix": [
+      {
+       "libelle": "Vrai",
+       "correct": true
+      },
+      {
+       "libelle": "Faux",
+       "correct": false
+      }
+     ],
+     "explication": ""
+    },
+    {
+     "type": "QCM",
+     "enonce": "Le composant de base de la 3e génération est :",
+     "choix": [
+      {
+       "libelle": "Le tube à vide",
+       "correct": false
+      },
+      {
+       "libelle": "Le transistor",
+       "correct": false
+      },
+      {
+       "libelle": "Le circuit intégré",
+       "correct": true
+      },
+      {
+       "libelle": "Le microprocesseur",
+       "correct": false
+      }
+     ],
+     "explication": ""
+    },
+    {
+     "type": "QCM",
+     "enonce": "Qui a mis au point la Pascaline ?",
+     "choix": [
+      {
+       "libelle": "Leibniz",
+       "correct": false
+      },
+      {
+       "libelle": "Pascal",
+       "correct": true
+      },
+      {
+       "libelle": "Boole",
+       "correct": false
+      },
+      {
+       "libelle": "Neper",
+       "correct": false
+      }
+     ],
+     "explication": ""
+    },
+    {
+     "type": "TEXTE_A_TROUS",
+     "enonce": "Selon la loi de Moore, le nombre de transistors double environ tous les ___ ans.",
+     "reponsesAdmises": [
+      "2",
+      "deux"
+     ],
+     "explication": ""
+    },
+    {
+     "type": "REMISE_EN_ORDRE",
+     "enonce": "Ordonne les composants des générations :",
+     "choix": [
+      {
+       "libelle": "Tube à vide",
+       "correct": true
+      },
+      {
+       "libelle": "Transistor",
+       "correct": true
+      },
+      {
+       "libelle": "Circuit intégré",
+       "correct": true
+      },
+      {
+       "libelle": "Microprocesseur",
+       "correct": true
+      }
+     ],
+     "reponsesAdmises": [
+      "Tube à vide",
+      "Transistor",
+      "Circuit intégré",
+      "Microprocesseur"
+     ],
+     "explication": ""
+    },
+    {
+     "type": "QCM",
+     "enonce": "Le premier microprocesseur (1971) est :",
+     "choix": [
+      {
+       "libelle": "Intel 8088",
+       "correct": false
+      },
+      {
+       "libelle": "Intel 4004",
+       "correct": true
+      },
+      {
+       "libelle": "Pentium",
+       "correct": false
+      },
+      {
+       "libelle": "IBM 360",
+       "correct": false
+      }
+     ],
+     "explication": ""
+    },
+    {
+     "type": "REDACTION",
+     "enonce": "Distinguez système d'information et système informatique.",
+     "reponsesAdmises": [
+      "ressources",
+      "organisation",
+      "moyens informatiques",
+      "télécommunication",
+      "données"
+     ],
+     "explication": "Le SI est l'ensemble des ressources (humaines, logicielles, matérielles, procédures, données) qui gèrent l'information d'une organisation. Le système informatique est l'ensemble des moyens informatiques et de télécommunication qui traitent, stockent et acheminent les données : il est une partie du SI."
+    }
+   ]
+  },
+  {
+   "titre": "Structure, serveurs et types d'ordinateurs",
+   "dureeEstimeeMin": 30,
+   "referencesPages": "Slides 18 à 38",
+   "objectifs": "Citer les organes de l'ordinateur ; classer serveurs et ordinateurs ; choisir une machine selon le besoin.",
+   "fiche": "## Les organes d'un ordinateur\n1. **Entrées / sorties** (percevoir les demandes, restituer les résultats).\n2. **Traitement et contrôle** : l'**unité centrale**.\n3. **Mémorisation** : **mémoire centrale** et **mémoires secondaires**.\n\nRelations avec l'homme (clavier, écran, imprimante), avec l'environnement (CAN, CNA, capteurs), mémoires de masse, réseaux.\n\n## 3 types d'ordinateurs\n**Mainframes (serveurs)**, **PC** (personal computers), **PDA** (personal digital assistants).\n\n## Les serveurs\nUn serveur **fournit un service à des clients** via un réseau, **24 h/24**, à plusieurs en même temps, avec un matériel fiable (double alimentation, RAID). Le mot désigne la machine et le logiciel. Échange : **requête** puis **réponse**.\n\nClassement selon **3 axes** : la **fonction** (web, base de données, fichiers, DNS, messagerie, proxy), la **forme** (tour, rack, lame, mainframe), le **déploiement** (physique, virtuel, conteneur, cloud, mutualisé).\n\n### Par fonction\n- **Architecture web 3 tiers** : navigateur → **serveur web** (Nginx, Apache, IIS) → **serveur d'applications** (Tomcat, Node.js : logique métier) → **base de données** (MySQL, PostgreSQL, Oracle).\n- **DHCP** : distribue automatiquement IP, masque, passerelle, DNS. **DNS** : traduit un nom en adresse IP.\n- **Fichiers** (SMB Windows, NFS Linux ; Samba, NAS) ; **impression** (files d'attente, pilotes, quotas ; CUPS).\n- **Messagerie** : **SMTP** envoie et relaie (ports 25, 587) ; **IMAP** lit en laissant sur le serveur (993) ; **POP3** télécharge sur un appareil (995). Le DNS (MX) dit où livrer.\n\n### Par forme physique\n| Format | Idéal pour |\n|---|---|\n| **Tour** (comme un PC) | petite entreprise, 1 à 2 serveurs |\n| **Rack** (1U = **4,45 cm**, baie 19 pouces) | salles serveurs, datacenters |\n| **Lame (blade)** : cartes dans un châssis partagé | forte densité, gain d'espace et d'énergie |\n| **Mainframe** | banques, assurances, État |\n\nBaie standard **42U ≈ 2 m** ; allées froides/chaudes ; énergie redondante (onduleur) ; gestion à distance **IPMI, iDRAC, iLO**.\n\n### Mainframes\nPuissante capacité de stockage, grande puissance (**MIPS** : millions d'instructions par seconde), plusieurs processeurs jusqu'à 1 **GOPS** (giga opérations/s), multitâches, architectures **centralisées**. **Inconvénients** : grande taille, très chers, forte consommation. Ex. : IBM 360/390, Cray-1.\n\n### Déploiement\n**Physique (bare metal)** : performances max, une machine par usage. **Virtuel** : un **hyperviseur** (VMware ESXi, Proxmox, Hyper-V), chaque VM a son propre OS, isolation forte.\n\n## Les PC et PDA\n| Machine | Caractéristiques |\n|---|---|\n| **Desktop** | **évolutif** (ajout mémoire, disque, carte graphique), écran séparé ou tout-en-un, maintenance facile |\n| **Laptop** | portable, écran dépliable, batterie, souvent lecteur DVD, environ 35 × 27 cm |\n| **Netbook** | petit (27 × 17), **bonne autonomie**, **pas de lecteur CD/DVD**, flash (résistante, silencieuse, faible capacité) ou disque dur |\n| **Tablette / smartphone (PDA)** | « tenu dans la main », organiseur, peut téléphoner |",
+   "cartes": [
+    {
+     "recto": "Organes d'un ordinateur",
+     "verso": "Entrées/sorties, unité centrale (traitement et contrôle), mémoires."
+    },
+    {
+     "recto": "3 types d'ordinateurs",
+     "verso": "Mainframes, PC, PDA."
+    },
+    {
+     "recto": "3 axes de classement des serveurs",
+     "verso": "Fonction, forme physique, déploiement."
+    },
+    {
+     "recto": "Tiers web",
+     "verso": "Navigateur, serveur web, serveur d'applications, base de données."
+    },
+    {
+     "recto": "DHCP vs DNS",
+     "verso": "DHCP attribue les adresses IP ; DNS traduit les noms en IP."
+    },
+    {
+     "recto": "SMTP, IMAP, POP3",
+     "verso": "Envoi (25, 587) ; lecture sur le serveur (993) ; téléchargement (995)."
+    },
+    {
+     "recto": "1U",
+     "verso": "4,45 cm de hauteur dans une baie 19 pouces."
+    },
+    {
+     "recto": "Serveur lame",
+     "verso": "Cartes compactes dans un châssis qui partage courant, réseau, refroidissement."
+    },
+    {
+     "recto": "MIPS / GOPS",
+     "verso": "Millions d'instructions par seconde / giga opérations par seconde (1 GOPS = 1000 MIPS)."
+    },
+    {
+     "recto": "Inconvénients du mainframe",
+     "verso": "Grande taille, coût élevé, forte consommation."
+    },
+    {
+     "recto": "Hyperviseur",
+     "verso": "Logiciel qui fait tourner plusieurs VM (ESXi, Proxmox, Hyper-V)."
+    },
+    {
+     "recto": "Netbook",
+     "verso": "Petit, autonome, sans lecteur CD/DVD."
+    }
+   ],
+   "questions": [
+    {
+     "type": "QCM",
+     "enonce": "Le serveur qui attribue automatiquement les adresses IP est :",
+     "choix": [
+      {
+       "libelle": "DNS",
+       "correct": false
+      },
+      {
+       "libelle": "DHCP",
+       "correct": true
+      },
+      {
+       "libelle": "SMTP",
+       "correct": false
+      },
+      {
+       "libelle": "Proxy",
+       "correct": false
+      }
+     ],
+     "explication": ""
+    },
+    {
+     "type": "QCM",
+     "enonce": "Le protocole qui laisse les messages sur le serveur est :",
+     "choix": [
+      {
+       "libelle": "POP3",
+       "correct": false
+      },
+      {
+       "libelle": "IMAP",
+       "correct": true
+      },
+      {
+       "libelle": "SMTP",
+       "correct": false
+      },
+      {
+       "libelle": "FTP",
+       "correct": false
+      }
+     ],
+     "explication": ""
+    },
+    {
+     "type": "TEXTE_A_TROUS",
+     "enonce": "La hauteur 1U vaut ___ cm.",
+     "reponsesAdmises": [
+      "4,45",
+      "4.45"
+     ],
+     "explication": ""
+    },
+    {
+     "type": "QCM",
+     "enonce": "Pour une banque traitant des millions de transactions :",
+     "choix": [
+      {
+       "libelle": "Netbook",
+       "correct": false
+      },
+      {
+       "libelle": "Desktop",
+       "correct": false
+      },
+      {
+       "libelle": "Mainframe",
+       "correct": true
+      },
+      {
+       "libelle": "Tour",
+       "correct": false
+      }
+     ],
+     "explication": ""
+    },
+    {
+     "type": "VRAI_FAUX",
+     "enonce": "Un netbook possède généralement un lecteur DVD.",
+     "choix": [
+      {
+       "libelle": "Vrai",
+       "correct": false
+      },
+      {
+       "libelle": "Faux",
+       "correct": true
+      }
+     ],
+     "explication": ""
+    },
+    {
+     "type": "QCM",
+     "enonce": "La logique métier est exécutée par :",
+     "choix": [
+      {
+       "libelle": "Le navigateur",
+       "correct": false
+      },
+      {
+       "libelle": "Le serveur web",
+       "correct": false
+      },
+      {
+       "libelle": "Le serveur d'applications",
+       "correct": true
+      },
+      {
+       "libelle": "La base de données",
+       "correct": false
+      }
+     ],
+     "explication": ""
+    },
+    {
+     "type": "CALCUL",
+     "enonce": "Un mainframe à 1 GOPS : combien d'opérations en 1 ms ? (réponse en opérations)",
+     "reponsesAdmises": [
+      "1000000",
+      "tolerance=0",
+      "unite=opérations"
+     ],
+     "explication": "1 GOPS = 10^9 opérations/s ; 1 ms = 10^-3 s ; 10^9 × 10^-3 = 10^6",
+     "difficulte": 2
+    },
+    {
+     "type": "REDACTION",
+     "enonce": "Citez les caractéristiques et les inconvénients des mainframes.",
+     "reponsesAdmises": [
+      "stockage",
+      "puissance",
+      "MIPS",
+      "multiprocesseurs",
+      "multitâche",
+      "taille",
+      "cher",
+      "électrique",
+      "centralisé"
+     ],
+     "explication": "Grande capacité de stockage et puissance de traitement (MIPS), plusieurs processeurs jusqu'à 1 GOPS, multitâches, cœur d'architectures centralisées. Inconvénients : grande taille, prix très élevé, forte puissance électrique."
+    }
+   ]
+  },
+  {
+   "titre": "Bus, carte mère et architecture de l'unité centrale",
+   "dureeEstimeeMin": 30,
+   "referencesPages": "Slides 39 à 53",
+   "objectifs": "Connaître les 3 bus et leurs sens ; calculer un débit ; citer les bus d'extension et les formats de carte mère.",
+   "fiche": "## Von Neumann (composants)\n**Mémoire unique** pour les instructions **et** les données. Les ordinateurs actuels en sont des versions améliorées.\n\n## Les bus\nUn bus transmet des données entre composants ; il est caractérisé par sa **largeur** et sa **fréquence**.\n| Bus | Rôle | Sens |\n|---|---|---|\n| **Adresses** | désigner une case ou un composant | **unidirectionnel** |\n| **Données** | informations échangées | **bidirectionnel** |\n| **Contrôle** | signaux qui régissent la communication | bidirectionnel |\n\n- **Bus système (interne)** : processeur ↔ mémoires. **Bus d'extension** : PCI, VLB, ISA, EISA.\n- **Parallèle** : plusieurs signaux ; **série** : un seul.\n- **Synchrone** : une **horloge** rythme (processeur ↔ mémoire). **Asynchrone** : signaux de contrôle et **handshaking** (processeur ↔ disque).\n- **Largeur** = bits transmis en même temps ; **vitesse** = fréquence (Hz).\n$$ Débit max = largeur × fréquence\nExemple : bus 32 bits à 33 MHz : 32 × 33 = 1 056 Mbit/s = 132 Mo/s.\n\n## Bus d'extension\n| Bus | Caractéristiques |\n|---|---|\n| **ISA** (IBM 1981) | 8 bits à 4,77 MHz, puis 16 bits à 8,33 MHz ; peu cher mais **non auto-configurant** |\n| **EISA** | 32 bits, 8,33 MHz, auto-configuré, cher, peu répandu |\n| **VLB** (Vesa Local Bus) | évolution d'ISA, 32 bits, provisoire avant PCI (3e connecteur brun) |\n| **PCI** | 33 MHz, 32 ou 64 bits |\n| **AGP** | carte graphique, jusqu'à 266 Mo/s, 64 bits |\n\n## Carte mère\n- **Formats** : **AT / Baby-AT** (Pentium, mauvaise circulation d'air, remplacé) ; **ATX** (ports intégrés et normalisés : série, parallèle, clavier, souris, USB ; connecteurs près des disques) ; **NLX** (Intel, tout normalisé).\n- **Fréquence** donnée par un **quartz**, réglable par **jumper**. **Voltage** : de 5 V à **3,3 V** (chaleur, énergie).\n- **Pile ou accumulateur lithium** : garde le **BIOS** alimenté.\n- Montage : vissée sur le boîtier **sans contact métallique** (entretoises plastiques, rondelles).\n- **Jumper fermé (close)** = ponté ; **ouvert (open)** = libre ; nommés J1, J2...",
+   "cartes": [
+    {
+     "recto": "3 types de bus",
+     "verso": "Adresses, données, contrôle."
+    },
+    {
+     "recto": "Sens du bus d'adresses",
+     "verso": "Unidirectionnel (du processeur vers la mémoire)."
+    },
+    {
+     "recto": "Débit d'un bus",
+     "verso": "Largeur × fréquence."
+    },
+    {
+     "recto": "Bus synchrone / asynchrone",
+     "verso": "Avec horloge / avec handshaking."
+    },
+    {
+     "recto": "ISA",
+     "verso": "1981, 8 puis 16 bits, non auto-configurant."
+    },
+    {
+     "recto": "PCI",
+     "verso": "33 MHz, 32 ou 64 bits."
+    },
+    {
+     "recto": "AGP",
+     "verso": "Bus graphique, 266 Mo/s."
+    },
+    {
+     "recto": "Formats de carte mère",
+     "verso": "AT/Baby-AT, ATX, NLX."
+    },
+    {
+     "recto": "Rôle du quartz",
+     "verso": "Fournir une fréquence stable."
+    },
+    {
+     "recto": "Rôle de la pile",
+     "verso": "Maintenir le BIOS alimenté."
+    },
+    {
+     "recto": "Jumper fermé",
+     "verso": "Les deux broches sont reliées (pont)."
+    }
+   ],
+   "questions": [
+    {
+     "type": "QCM",
+     "enonce": "Le bus unidirectionnel est le bus :",
+     "choix": [
+      {
+       "libelle": "De données",
+       "correct": false
+      },
+      {
+       "libelle": "D'adresses",
+       "correct": true
+      },
+      {
+       "libelle": "De contrôle",
+       "correct": false
+      },
+      {
+       "libelle": "Série",
+       "correct": false
+      }
+     ],
+     "explication": ""
+    },
+    {
+     "type": "CALCUL",
+     "enonce": "Débit maximal d'un bus de 32 bits à 33 MHz (réponse en Mo/s)",
+     "reponsesAdmises": [
+      "132",
+      "tolerance=0",
+      "unite=Mo/s"
+     ],
+     "explication": "32 bits × 33 MHz = 1056 Mbit/s\n1056 ÷ 8 = 132 Mo/s",
+     "difficulte": 2
+    },
+    {
+     "type": "QCM",
+     "enonce": "Le bus qui utilise le handshaking est :",
+     "choix": [
+      {
+       "libelle": "Synchrone",
+       "correct": false
+      },
+      {
+       "libelle": "Asynchrone",
+       "correct": true
+      },
+      {
+       "libelle": "Série",
+       "correct": false
+      },
+      {
+       "libelle": "Système",
+       "correct": false
+      }
+     ],
+     "explication": ""
+    },
+    {
+     "type": "QCM",
+     "enonce": "Le bus dédié à la carte graphique :",
+     "choix": [
+      {
+       "libelle": "ISA",
+       "correct": false
+      },
+      {
+       "libelle": "EISA",
+       "correct": false
+      },
+      {
+       "libelle": "AGP",
+       "correct": true
+      },
+      {
+       "libelle": "VLB",
+       "correct": false
+      }
+     ],
+     "explication": ""
+    },
+    {
+     "type": "VRAI_FAUX",
+     "enonce": "Le bus ISA est auto-configurant.",
+     "choix": [
+      {
+       "libelle": "Vrai",
+       "correct": false
+      },
+      {
+       "libelle": "Faux",
+       "correct": true
+      }
+     ],
+     "explication": "C'est son inconvénient majeur."
+    },
+    {
+     "type": "QCM",
+     "enonce": "Format de carte mère proposé par Intel où tout est normalisé :",
+     "choix": [
+      {
+       "libelle": "AT",
+       "correct": false
+      },
+      {
+       "libelle": "ATX",
+       "correct": false
+      },
+      {
+       "libelle": "NLX",
+       "correct": true
+      },
+      {
+       "libelle": "Baby-AT",
+       "correct": false
+      }
+     ],
+     "explication": ""
+    },
+    {
+     "type": "TEXTE_A_TROUS",
+     "enonce": "La fréquence de la carte mère est fournie par un ___.",
+     "reponsesAdmises": [
+      "quartz",
+      "Quartz"
+     ],
+     "explication": ""
+    },
+    {
+     "type": "REDACTION",
+     "enonce": "Présentez les trois types de bus.",
+     "reponsesAdmises": [
+      "adresses",
+      "unidirectionnel",
+      "données",
+      "bidirectionnel",
+      "contrôle",
+      "signaux",
+      "largeur",
+      "fréquence"
+     ],
+     "explication": "Bus d'adresses (désigne la case, unidirectionnel), bus de données (transporte les informations, bidirectionnel), bus de contrôle (signaux qui régissent les échanges). Chaque bus est caractérisé par sa largeur et sa fréquence."
+    }
+   ]
+  },
+  {
+   "titre": "Les mémoires",
+   "dureeEstimeeMin": 30,
+   "referencesPages": "Slides 54 à 66",
+   "objectifs": "Définir temps d'accès, cycle, débit, capacité ; distinguer RAM, ROM, cache ; calculer des adresses.",
+   "fiche": "## Vocabulaire\n- **Mémoire** : dispositif qui stocke instructions et données. **Écriture** = enregistrer ; **lecture** = restituer (parfois **destructive**).\n- **Temps d'accès** : entre le lancement d'une lecture et la 1re information disponible.\n- **Temps de cycle** : intervalle minimal entre deux demandes ; **≥ temps d'accès**.\n- **Débit (cadence de transfert)** : informations lues ou écrites par unité de temps.\n- Chaque **case** a une **adresse**. **Capacité** = nombre total de cellules (bits, octets, mots).\n\n$$ n bits d'adresse → 2^n cases ; bits nécessaires = log2(nombre de cases)\n1 Ko = 2^10 octets ; 1 Mo = 2^20 ; 1 Go = 2^30.\n\n## Mémoires vives (volatiles : perdues hors tension)\n| Type | Particularité |\n|---|---|\n| **SRAM** | statique, pas de rafraîchissement, **rapide (8-30 ns)**, chère et encombrante |\n| **DRAM** | dynamique, **à rafraîchir**, 50-80 ns, peu chère, dense |\n| **SDRAM** (1997) | synchronisée avec le bus (100 MHz), environ 10 ns |\n\n### Barrettes\n| Format | Bits | Détails |\n|---|---|---|\n| **SIMM 30** | 8 bits | premiers PC (286, 386) |\n| **SIMM 72** | 32 bits | 386DX à Pentium ; **2 barrettes** sur un bus 64 bits |\n| **DIMM** | 64 bits | 168 broches, 2 détrompeurs, puces des deux côtés |\n| **RIMM** (Rambus) | 64 bits | 184 broches, 2 encoches |\n\n## Mémoires mortes (gardent les données hors tension), ex. BIOS\n| Type | Programmation |\n|---|---|\n| **ROM** | programmée en usine, jamais reprogrammée |\n| **PROM** | programmable **une seule fois** |\n| **EPROM** | effaçable aux **UV** (fenêtre vitrée, autocollant de protection) |\n| **EEPROM** | effaçable **électriquement** (BIOS flash) |\n\n## Mémoire cache\nPetite, très rapide, chère : garde les informations **fréquemment utilisées**, entre le processeur et la mémoire centrale ; temps d'accès **4 à 20 fois inférieur**. Organisée en **lignes** de n mots. **L1** dans le processeur ; **L2** entre RAM et processeur.\n\n> **Hiérarchie mémoire** (du plus rapide/petit au plus lent/grand) : registres, cache L1, L2, mémoire centrale (RAM), disques, sauvegardes.",
+   "cartes": [
+    {
+     "recto": "Temps d'accès",
+     "verso": "Délai entre la demande de lecture et la 1re information disponible."
+    },
+    {
+     "recto": "Temps de cycle",
+     "verso": "Intervalle minimal entre deux accès ; supérieur ou égal au temps d'accès."
+    },
+    {
+     "recto": "Mémoire volatile",
+     "verso": "Perd son contenu hors tension (RAM)."
+    },
+    {
+     "recto": "SRAM vs DRAM",
+     "verso": "SRAM : rapide, chère, sans rafraîchissement. DRAM : lente, dense, à rafraîchir."
+    },
+    {
+     "recto": "SDRAM",
+     "verso": "DRAM synchronisée avec le bus (1997)."
+    },
+    {
+     "recto": "DIMM",
+     "verso": "64 bits, 168 broches."
+    },
+    {
+     "recto": "RIMM",
+     "verso": "Rambus, 64 bits, 184 broches."
+    },
+    {
+     "recto": "PROM",
+     "verso": "Programmable une seule fois."
+    },
+    {
+     "recto": "EPROM / EEPROM",
+     "verso": "Effaçable aux UV / électriquement."
+    },
+    {
+     "recto": "Mémoire cache",
+     "verso": "Mémoire rapide entre CPU et RAM, données fréquentes, 4 à 20 fois plus rapide."
+    },
+    {
+     "recto": "L1 / L2",
+     "verso": "Dans le processeur / entre processeur et RAM."
+    },
+    {
+     "recto": "Nombre de cases avec n bits d'adresse",
+     "verso": "2^n."
+    }
+   ],
+   "questions": [
+    {
+     "type": "QCM",
+     "enonce": "La mémoire qui doit être rafraîchie est :",
+     "choix": [
+      {
+       "libelle": "SRAM",
+       "correct": false
+      },
+      {
+       "libelle": "DRAM",
+       "correct": true
+      },
+      {
+       "libelle": "ROM",
+       "correct": false
+      },
+      {
+       "libelle": "EEPROM",
+       "correct": false
+      }
+     ],
+     "explication": ""
+    },
+    {
+     "type": "QCM",
+     "enonce": "La mémoire effaçable aux ultraviolets :",
+     "choix": [
+      {
+       "libelle": "PROM",
+       "correct": false
+      },
+      {
+       "libelle": "EPROM",
+       "correct": true
+      },
+      {
+       "libelle": "EEPROM",
+       "correct": false
+      },
+      {
+       "libelle": "ROM",
+       "correct": false
+      }
+     ],
+     "explication": ""
+    },
+    {
+     "type": "VRAI_FAUX",
+     "enonce": "Le temps de cycle est inférieur au temps d'accès.",
+     "choix": [
+      {
+       "libelle": "Vrai",
+       "correct": false
+      },
+      {
+       "libelle": "Faux",
+       "correct": true
+      }
+     ],
+     "explication": "Il est égal ou supérieur."
+    },
+    {
+     "type": "QCM",
+     "enonce": "Une barrette DIMM gère :",
+     "choix": [
+      {
+       "libelle": "8 bits",
+       "correct": false
+      },
+      {
+       "libelle": "32 bits",
+       "correct": false
+      },
+      {
+       "libelle": "64 bits",
+       "correct": true
+      },
+      {
+       "libelle": "16 bits",
+       "correct": false
+      }
+     ],
+     "explication": ""
+    },
+    {
+     "type": "CALCUL",
+     "enonce": "Combien de bits d'adresse pour une mémoire de 512 Mo adressable par octet ? (réponse en bits)",
+     "reponsesAdmises": [
+      "29",
+      "tolerance=0",
+      "unite=bits"
+     ],
+     "explication": "512 Mo = 2^9 × 2^20 = 2^29 octets, donc 29 bits",
+     "difficulte": 2
+    },
+    {
+     "type": "CALCUL",
+     "enonce": "Capacité d'une mémoire de 2^16 cellules de 8 bits (réponse en Ko)",
+     "reponsesAdmises": [
+      "64",
+      "tolerance=0",
+      "unite=Ko"
+     ],
+     "explication": "2^16 cellules × 1 octet = 65 536 octets\n65 536 ÷ 1 024 = 64 Ko",
+     "difficulte": 2
+    },
+    {
+     "type": "TEXTE_A_TROUS",
+     "enonce": "Le cache de niveau ___ est situé dans le processeur.",
+     "reponsesAdmises": [
+      "1",
+      "L1",
+      "un"
+     ],
+     "explication": ""
+    },
+    {
+     "type": "REMISE_EN_ORDRE",
+     "enonce": "Du plus rapide au plus lent :",
+     "choix": [
+      {
+       "libelle": "Registres",
+       "correct": true
+      },
+      {
+       "libelle": "Cache L1",
+       "correct": true
+      },
+      {
+       "libelle": "Mémoire centrale",
+       "correct": true
+      },
+      {
+       "libelle": "Disque dur",
+       "correct": true
+      }
+     ],
+     "reponsesAdmises": [
+      "Registres",
+      "Cache L1",
+      "Mémoire centrale",
+      "Disque dur"
+     ],
+     "explication": ""
+    }
+   ]
+  },
+  {
+   "titre": "Disques durs, codages et circuits programmables",
+   "dureeEstimeeMin": 30,
+   "referencesPages": "Slides 67 à 76",
+   "objectifs": "Calculer la capacité et la latence d'un disque ; coder une suite binaire en NRZ, NRZI, Manchester, FM, M2FM.",
+   "fiche": "## Disque dur\nConserve les données **de façon permanente** (mémoire de masse). Relié à la carte mère par un **contrôleur** qui interprète les commandes du processeur. Plateaux organisés en **faces, pistes, secteurs**.\n- Rotation : 2 400 à 3 600 tours/min ; les têtes **ne touchent pas** les plateaux (échauffement, usure) : **0,2 à 0,8 µm**, d'où la grande propreté.\n\n$$ Capacité = faces × pistes par face × secteurs par piste × octets par secteur\n$$ Durée d'un tour (ms) = 60 000 ÷ tours par minute ; latence moyenne = demi-tour\n> Complément pour le TD : un fichier **fragmenté** est réparti sur des secteurs non contigus ; la tête se déplace davantage, la lecture est plus lente.\n\n## Les codages (à savoir dessiner)\n| Code | Règle | Utilisation |\n|---|---|---|\n| **NRZ** | 1 = niveau haut, 0 = niveau bas, sans transition entre bits identiques ; risque de perte de synchronisation ; bonne résistance au bruit, spectre centré sur 0 Hz | RS232 / COM, stockage |\n| **NRZI** | **1 = transition** ; 0 = rien | **USB**, 100BaseFX, FDDI |\n| **Manchester** | transition au milieu de chaque bit : **haut→bas = 0**, **bas→haut = 1** | Ethernet 10Base5, 10Base2, 10BaseT |\n| **Manchester différentiel** | transition au milieu : **0 = même sens** que la précédente, **1 = sens inversé** | **Token Ring** |\n| **FM** (simple densité) | transition d'horloge au début de chaque bit, plus une au milieu pour un 1 | radio, disquettes SD |\n| **MFM** (double densité) | 1 : transition au milieu ; début de bit seulement entre deux 0 | disques DD |\n| **M2FM** | 1 : transition au milieu ; début de bit seulement si **0** suit une cellule **sans aucune transition** | réduit les transitions |\n\n### Méthode pour coder\n1. Écris les bits dans des cases égales. 2. Note l'hypothèse de départ (niveau bas, ou dernière transition montante). 3. Applique la règle bit par bit. 4. Trace le chronogramme.\n\n## Circuits programmables\n| Circuit | Plan ET | Plan OU |\n|---|---|---|\n| **PLE** | fixe | programmable |\n| **PAL** | programmable | fixe |\n| **PLA** | programmable | programmable |",
+   "cartes": [
+    {
+     "recto": "Capacité d'un disque",
+     "verso": "Faces × pistes × secteurs × octets par secteur."
+    },
+    {
+     "recto": "Distance tête/plateau",
+     "verso": "0,2 à 0,8 µm."
+    },
+    {
+     "recto": "Latence moyenne",
+     "verso": "La durée d'un demi-tour."
+    },
+    {
+     "recto": "NRZ",
+     "verso": "1 haut, 0 bas."
+    },
+    {
+     "recto": "NRZI",
+     "verso": "Transition à chaque 1 (USB)."
+    },
+    {
+     "recto": "Manchester",
+     "verso": "Transition par bit : descendante = 0, montante = 1."
+    },
+    {
+     "recto": "Manchester différentiel",
+     "verso": "0 : même sens ; 1 : sens inversé (Token Ring)."
+    },
+    {
+     "recto": "PLE / PAL / PLA",
+     "verso": "ET fixe-OU prog. / ET prog.-OU fixe / ET et OU programmables."
+    }
+   ],
+   "questions": [
+    {
+     "type": "QCM",
+     "enonce": "Le codage utilisé par le bus USB :",
+     "choix": [
+      {
+       "libelle": "NRZ",
+       "correct": false
+      },
+      {
+       "libelle": "NRZI",
+       "correct": true
+      },
+      {
+       "libelle": "Manchester",
+       "correct": false
+      },
+      {
+       "libelle": "FM",
+       "correct": false
+      }
+     ],
+     "explication": ""
+    },
+    {
+     "type": "QCM",
+     "enonce": "En Manchester (cours), une transition haut vers bas code :",
+     "choix": [
+      {
+       "libelle": "0",
+       "correct": true
+      },
+      {
+       "libelle": "1",
+       "correct": false
+      },
+      {
+       "libelle": "Rien",
+       "correct": false
+      },
+      {
+       "libelle": "Une erreur",
+       "correct": false
+      }
+     ],
+     "explication": ""
+    },
+    {
+     "type": "QCM",
+     "enonce": "Le codage Manchester différentiel est utilisé par :",
+     "choix": [
+      {
+       "libelle": "Ethernet 10BaseT",
+       "correct": false
+      },
+      {
+       "libelle": "Token Ring",
+       "correct": true
+      },
+      {
+       "libelle": "USB",
+       "correct": false
+      },
+      {
+       "libelle": "RS232",
+       "correct": false
+      }
+     ],
+     "explication": ""
+    },
+    {
+     "type": "QCM",
+     "enonce": "Plan ET programmable et plan OU fixe :",
+     "choix": [
+      {
+       "libelle": "PLE",
+       "correct": false
+      },
+      {
+       "libelle": "PAL",
+       "correct": true
+      },
+      {
+       "libelle": "PLA",
+       "correct": false
+      },
+      {
+       "libelle": "ROM",
+       "correct": false
+      }
+     ],
+     "explication": ""
+    },
+    {
+     "type": "CALCUL",
+     "enonce": "Disque tournant à 3 600 tr/min : durée d'un tour (réponse en ms)",
+     "reponsesAdmises": [
+      "16.67",
+      "tolerance=0.01",
+      "unite=ms"
+     ],
+     "explication": "60 000 ms ÷ 3 600 = 16,67 ms",
+     "difficulte": 2
+    },
+    {
+     "type": "CALCUL",
+     "enonce": "Disque : 8 faces, 1 024 pistes, 63 secteurs, 512 octets. Capacité (réponse en Mo)",
+     "reponsesAdmises": [
+      "252",
+      "tolerance=0",
+      "unite=Mo"
+     ],
+     "explication": "8 × 1 024 × 63 × 512 = 264 241 152 octets\n÷ 1 048 576 = 252 Mo",
+     "difficulte": 2
+    },
+    {
+     "type": "VRAI_FAUX",
+     "enonce": "Les têtes de lecture touchent les plateaux.",
+     "choix": [
+      {
+       "libelle": "Vrai",
+       "correct": false
+      },
+      {
+       "libelle": "Faux",
+       "correct": true
+      }
+     ],
+     "explication": ""
+    }
+   ]
+  },
+  {
+   "titre": "Le microprocesseur : Von Neumann, Harvard, CISC, RISC",
+   "dureeEstimeeMin": 30,
+   "referencesPages": "Slides 77 à 99",
+   "objectifs": "Comparer Von Neumann et Harvard, CISC et RISC ; décrire UAL, unité de commande, registres, multicœur.",
+   "fiche": "## Von Neumann (1945)\n3 principes : **programme enregistré** (instructions et données dans la même mémoire), **exécution séquentielle** (compteur ordinal), **blocs spécialisés** (calcul, contrôle, mémoire, E/S reliés par des bus).\n- Comme instructions et données sortent de la même mémoire, il faut un **dispositif d'aiguillage** vers l'UAL (opérandes) ou le décodage.\n- Données sur n bits → instructions sur un **multiple de n** (8 → 16, 24, 32).\n- Limite : le **goulot d'étranglement de Von Neumann** (un seul bus).\n- Connexion des E/S : reliées au processeur, sur le bus commun avec un fil spécialisé, ou **vues comme de la mémoire**.\n\n## Harvard\nMémoires **programme et données séparées**, chacune avec son bus d'adresses ; formats différents possibles. Lecture **simultanée** : plus rapide. Microcontrôleurs (Arduino, **ST6** : 4 Ko programme = 12 bits d'adresse, 256 octets données = 8 bits) et caches L1.\n\n## CISC et RISC\n| | CISC | RISC |\n|---|---|---|\n| Jeu d'instructions | riche, complexe | réduit |\n| Idée | moins d'instructions par programme | **1 instruction = 1 cycle** |\n| Objectif | combler le fossé avec le langage d'assemblage | réduire les cycles par instruction |\n$$ Temps = nombre d'instructions × cycles par instruction × durée d'un cycle (1 ÷ fréquence)\n\n## Le processeur\n- Cerveau : coordonne, calcule, exécute. Le 8088 équipait le premier PC IBM. 1er microprocesseur : 1971.\n- **Support LIF** (insertion à force) remplacé par **ZIF** (levier, sans force) ; respecter le **détrompeur**.\n- Étapes : charger l'instruction, décoder, localiser puis charger les données, exécuter, ranger, passer à la suivante.\n\n### Composants\n| Élément | Rôle |\n|---|---|\n| **Unité de commande** | décodeur + **séquenceur** (rythme par l'horloge, signaux de commande) |\n| **UAL** | calculs arithmétiques et logiques, décalages, comparaisons ; mots de 8 à 64 bits |\n| **CO / PC** (compteur ordinal) | adresse de la **prochaine** instruction (taille = bits d'adresse de la mémoire programme) |\n| **RI** | instruction en cours |\n| **Registre d'état (PSW)** | indicateurs N (négatif), Z (zéro), C (retenue), V/OV (dépassement), S, P (parité) ; interruptions I, F ; T (Thumb) ; sert aux branchements conditionnels |\n| **SP** | sommet de **pile** (adresses de retour, contexte ; PUSH / PULL) |\n\n### Architecture moderne et multicœur\nIFU (chargement), DEC (décodeur), ALU, **FPU** (réels), **pipeline** (étapes découpées), caches L1 instructions/données, L2.\nMulticœur : plusieurs cœurs ; ex. quadruple cœur Intel = 2 puces (**die**) de 2 cœurs dans un **Multi-Chip Module**. Ils se distinguent par le nombre de cœurs, de niveaux de cache et le cache partagé.\n\n| Repères | Transistors | MIPS |\n|---|---|---|\n| Intel 4004 (1971) | 2 300 (108 kHz, 4 bits) | 0,06 |\n| Core 2 Duo Wolfdale (2008) | 410 M | ~24 200 |\n| Core i7 Lynnfield (2009) | 774 M | **76 383** |\n| Core i7 Gulftown (2010) | 1 170 M | 147 600 |",
+   "cartes": [
+    {
+     "recto": "3 principes de Von Neumann",
+     "verso": "Programme enregistré, exécution séquentielle, blocs spécialisés."
+    },
+    {
+     "recto": "Goulot d'étranglement",
+     "verso": "Instructions et données attendent sur le même bus."
+    },
+    {
+     "recto": "Architecture Harvard",
+     "verso": "Mémoires programme et données séparées, bus séparés."
+    },
+    {
+     "recto": "CISC / RISC",
+     "verso": "Jeu riche et complexe / réduit, une instruction par cycle."
+    },
+    {
+     "recto": "Compteur ordinal",
+     "verso": "Pointe la prochaine instruction."
+    },
+    {
+     "recto": "Registre d'instruction",
+     "verso": "Contient l'instruction en cours."
+    },
+    {
+     "recto": "Registre d'état",
+     "verso": "Indicateurs N, Z, C, V... après le dernier calcul."
+    },
+    {
+     "recto": "Stack pointer",
+     "verso": "Adresse du sommet de pile."
+    },
+    {
+     "recto": "FPU / pipeline",
+     "verso": "Calcul sur les réels / exécution découpée en étapes."
+    },
+    {
+     "recto": "ZIF",
+     "verso": "Support à force d'insertion nulle avec levier."
+    }
+   ],
+   "questions": [
+    {
+     "type": "QCM",
+     "enonce": "Mémoires de programme et de données séparées :",
+     "choix": [
+      {
+       "libelle": "Von Neumann",
+       "correct": false
+      },
+      {
+       "libelle": "Harvard",
+       "correct": true
+      },
+      {
+       "libelle": "CISC",
+       "correct": false
+      },
+      {
+       "libelle": "RISC",
+       "correct": false
+      }
+     ],
+     "explication": ""
+    },
+    {
+     "type": "QCM",
+     "enonce": "Le registre qui pointe la prochaine instruction :",
+     "choix": [
+      {
+       "libelle": "RI",
+       "correct": false
+      },
+      {
+       "libelle": "Compteur ordinal",
+       "correct": true
+      },
+      {
+       "libelle": "PSW",
+       "correct": false
+      },
+      {
+       "libelle": "SP",
+       "correct": false
+      }
+     ],
+     "explication": ""
+    },
+    {
+     "type": "QCM",
+     "enonce": "L'indicateur qui signale un résultat nul :",
+     "choix": [
+      {
+       "libelle": "N",
+       "correct": false
+      },
+      {
+       "libelle": "Z",
+       "correct": true
+      },
+      {
+       "libelle": "C",
+       "correct": false
+      },
+      {
+       "libelle": "V",
+       "correct": false
+      }
+     ],
+     "explication": ""
+    },
+    {
+     "type": "VRAI_FAUX",
+     "enonce": "Un processeur RISC a un jeu d'instructions riche et complexe.",
+     "choix": [
+      {
+       "libelle": "Vrai",
+       "correct": false
+      },
+      {
+       "libelle": "Faux",
+       "correct": true
+      }
+     ],
+     "explication": ""
+    },
+    {
+     "type": "CALCUL",
+     "enonce": "CISC : 2 000 instructions à 4 cycles, 100 MHz. Durée (réponse en µs)",
+     "reponsesAdmises": [
+      "80",
+      "tolerance=0",
+      "unite=µs"
+     ],
+     "explication": "2 000 × 4 = 8 000 cycles\nUn cycle à 100 MHz = 10 ns\n8 000 × 10 ns = 80 µs",
+     "difficulte": 2
+    },
+    {
+     "type": "CALCUL",
+     "enonce": "RISC : 3 000 instructions à 1 cycle, 100 MHz. Durée (réponse en µs)",
+     "reponsesAdmises": [
+      "30",
+      "tolerance=0",
+      "unite=µs"
+     ],
+     "explication": "3 000 cycles × 10 ns = 30 µs",
+     "difficulte": 2
+    },
+    {
+     "type": "CALCUL",
+     "enonce": "Bits d'adresse pour 16 Ko de mémoire programme (réponse en bits)",
+     "reponsesAdmises": [
+      "14",
+      "tolerance=0",
+      "unite=bits"
+     ],
+     "explication": "16 Ko = 2^4 × 2^10 = 2^14",
+     "difficulte": 2
+    },
+    {
+     "type": "REDACTION",
+     "enonce": "Comparez Von Neumann et Harvard.",
+     "reponsesAdmises": [
+      "mémoire unique",
+      "séparées",
+      "bus",
+      "goulot",
+      "simultanée",
+      "rapide",
+      "microcontrôleurs"
+     ],
+     "explication": "Von Neumann : une mémoire et un bus pour instructions et données, simple mais goulot d'étranglement. Harvard : mémoires et bus séparés, lecture simultanée, plus rapide ; utilisé dans les microcontrôleurs et les caches L1."
+    }
+   ]
+  },
+  {
+   "titre": "Architecture multicouche, assembleur ARM et cycle d'instruction",
+   "dureeEstimeeMin": 30,
+   "referencesPages": "Slides 100 à 113",
+   "objectifs": "Citer les couches ; lire des instructions ARM ; dérouler le cycle d'instruction.",
+   "fiche": "## Les couches (de bas en haut)\n| Niveau | Couche |\n|---|---|\n| 0 | **logique numérique** (portes faites de transistors) |\n| 1 | **microarchitecture** (registres, UAL, chemin de données ; contrôle microprogrammé ou câblé) |\n| 2 | **jeu d'instructions (ISA)** |\n| 3 | **système d'exploitation** (mémoire, concurrence, appels système) |\n| 4 | **langage d'assemblage** (forme symbolique) |\n| 5 | **langages d'application** (haut niveau) |\n\n## Assembleur ARM\nLangage bas niveau, **propre à chaque processeur**. ARM : **RISC 32/64 bits**, mode compact **Thumb** (16/32 bits). 16 registres visibles ; **r15 = PC**, **r14 = LR** (adresse de retour), **r13 = SP**.\nUne instruction a **4 champs** : adresse (sur 21 bits), mnémonique, opérandes, commentaire (après « ; »). Le binaire produit est l'objet (fichier .hex).\n\n### Instructions à connaître\n| Instruction | Effet |\n|---|---|\n| ADD r0,r1,r2 | r0 = r1 + r2 |\n| SUB r0,r1,r2 | r0 = r1 − r2 |\n| MUL r0,r1,r2 | r0 = r1 × r2 |\n| MLA r0,r1,r2,r3 | r0 = r1 × r2 + r3 |\n| AND / ORR / EOR | ET / OU / OU exclusif bit à bit |\n| CMP r1,r2 | calcule r1 − r2, ne garde que les **indicateurs** |\n| TEQ r1,r2 | calcule r1 EOR r2, met à jour les indicateurs |\n| LDR / STR | charger / ranger 32 bits (LDRB/STRB : 8 bits ; LDRH/STRH : 16 bits) |\n\n**Processeurs à accumulateur** (résultats dans un registre unique, variables en mémoire) et **à registres généraux** (variables fréquentes dans des registres, plus rapide).\n\nFamilles : arithmétiques (ADD, ADC, SUB, SBC, MUL) ; logiques et décalages (AND, OR, ROL, ROR, LSL, LSR, ASL, ASR, COM, INC, DEC, CLR) ; transferts (EXG, TFR, LD, ST) ; tests et branchements (BIT, TST, CMP) ; sauts (BRA relatif, JMP absolu) ; sous-programmes (JSR, BSR, **RTS**) ; pile (PSH, PUL) ; LEA.\n\n## Cycle d'exécution\n1. **Recherche (Fetch)** : lire l'instruction à l'adresse du CO, puis avancer le CO.\n2. **Décodage (Decode)** : l'unité de commande reconnaît l'opération et les opérandes.\n3. **Exécution (Execute)** : l'UAL calcule.\n4. **Rangement (Write back)** : écrire le résultat.",
+   "cartes": [
+    {
+     "recto": "Couche 0 et 5",
+     "verso": "Logique numérique ; langages d'application."
+    },
+    {
+     "recto": "ISA",
+     "verso": "Jeu d'instructions disponibles sur la machine."
+    },
+    {
+     "recto": "r13, r14, r15",
+     "verso": "SP, LR (adresse de retour), PC."
+    },
+    {
+     "recto": "MLA r0,r1,r2,r3",
+     "verso": "r0 = r1 × r2 + r3."
+    },
+    {
+     "recto": "EOR",
+     "verso": "OU exclusif."
+    },
+    {
+     "recto": "CMP",
+     "verso": "Soustraction qui ne garde que les indicateurs."
+    },
+    {
+     "recto": "LDR / STR",
+     "verso": "Mémoire vers registre / registre vers mémoire."
+    },
+    {
+     "recto": "RTS",
+     "verso": "Retour de sous-programme (restaure le PC depuis la pile)."
+    },
+    {
+     "recto": "4 phases",
+     "verso": "Recherche, décodage, exécution, rangement."
+    }
+   ],
+   "questions": [
+    {
+     "type": "REMISE_EN_ORDRE",
+     "enonce": "Ordonne le cycle d'instruction :",
+     "choix": [
+      {
+       "libelle": "Recherche",
+       "correct": true
+      },
+      {
+       "libelle": "Décodage",
+       "correct": true
+      },
+      {
+       "libelle": "Exécution",
+       "correct": true
+      },
+      {
+       "libelle": "Rangement",
+       "correct": true
+      }
+     ],
+     "reponsesAdmises": [
+      "Recherche",
+      "Décodage",
+      "Exécution",
+      "Rangement"
+     ],
+     "explication": ""
+    },
+    {
+     "type": "QCM",
+     "enonce": "Le registre r15 en ARM est :",
+     "choix": [
+      {
+       "libelle": "SP",
+       "correct": false
+      },
+      {
+       "libelle": "LR",
+       "correct": false
+      },
+      {
+       "libelle": "PC",
+       "correct": true
+      },
+      {
+       "libelle": "Accumulateur",
+       "correct": false
+      }
+     ],
+     "explication": ""
+    },
+    {
+     "type": "CALCUL",
+     "enonce": "r1=7, r2=5, r3=3 : MLA r0,r1,r2,r3 donne r0 = (réponse en unités)",
+     "reponsesAdmises": [
+      "38",
+      "tolerance=0",
+      "unite=unités"
+     ],
+     "explication": "7 × 5 + 3 = 38",
+     "difficulte": 2
+    },
+    {
+     "type": "CALCUL",
+     "enonce": "r1=7, r2=5 : EOR r0,r1,r2 donne r0 = (réponse en unités)",
+     "reponsesAdmises": [
+      "2",
+      "tolerance=0",
+      "unite=unités"
+     ],
+     "explication": "0111 EOR 0101 = 0010 = 2",
+     "difficulte": 2
+    },
+    {
+     "type": "QCM",
+     "enonce": "L'instruction qui charge un registre depuis la mémoire :",
+     "choix": [
+      {
+       "libelle": "STR",
+       "correct": false
+      },
+      {
+       "libelle": "LDR",
+       "correct": true
+      },
+      {
+       "libelle": "MOV",
+       "correct": false
+      },
+      {
+       "libelle": "PSH",
+       "correct": false
+      }
+     ],
+     "explication": ""
+    },
+    {
+     "type": "QCM",
+     "enonce": "La couche des portes logiques est au niveau :",
+     "choix": [
+      {
+       "libelle": "0",
+       "correct": true
+      },
+      {
+       "libelle": "1",
+       "correct": false
+      },
+      {
+       "libelle": "3",
+       "correct": false
+      },
+      {
+       "libelle": "5",
+       "correct": false
+      }
+     ],
+     "explication": ""
+    },
+    {
+     "type": "VRAI_FAUX",
+     "enonce": "L'assembleur est le même pour tous les processeurs.",
+     "choix": [
+      {
+       "libelle": "Vrai",
+       "correct": false
+      },
+      {
+       "libelle": "Faux",
+       "correct": true
+      }
+     ],
+     "explication": ""
+    }
+   ]
+  },
+  {
+   "titre": "Stockage : RAID, NAS, SAN",
+   "dureeEstimeeMin": 30,
+   "referencesPages": "Slides 114 à 135",
+   "objectifs": "Choisir un niveau RAID ; distinguer DAS, NAS et SAN.",
+   "fiche": "## RAID (Redundant Array of Independent Disks)\nRegroupe plusieurs disques de même type ; sauf le 0, reconstruit les données après la panne d'un disque. Matériel ou logiciel, avec contrôleur (SATA, SCSI, SAS).\n| Niveau | Principe | Points clés |\n|---|---|---|\n| **0** | données découpées sur les disques (striping) | rapide ; **aucune tolérance** : 1 panne = tout perdu |\n| **1** | copie identique (miroir) | sécurité ; capacité divisée par 2 |\n| **2** | grappe avec disques de parité (ECC) | peu commercialisé |\n| **3** | RAID 0 + **1 disque de parité** | disque de parité très sollicité |\n| **4** | comme 3, parité par **blocs** | disque de parité = goulot ; lecture proche du RAID 0 |\n| **5** | parité **répartie** sur tous les disques | **3 disques minimum**, bon compromis |\n| **6** | **double parité** | supporte **2 pannes**, moins rapide |\nCapacité utile (n disques de taille T) : RAID 0 = n×T ; RAID 1 (2 disques) = T ; RAID 5 = (n−1)×T ; RAID 6 = (n−2)×T (formules usuelles, complément).\nLinux gère 0, 1, 4, 5 ; Microsoft 0, 1, 5 ; Netware 1.\n\n## DAS, NAS, SAN\n- **DAS** : stockage directement attaché (le RAID classique).\n- **NAS** (Network Attached Storage) : **appareil** de stockage sur le **LAN** avec sa **propre IP fixe**, **TCP/IP** ; partage de **fichiers** (**NFS** Unix, **CIFS** Windows) ; administration web ; sauvegarde par **NDMP** ; simple, moins cher ; extensible à chaud.\n- **SAN** (Storage Area Network) : **réseau spécialisé** dédié au stockage, serveurs et librairies de sauvegarde ; **Fibre Channel** (fibre ou cuivre), protocole **SCSI-3** ; couches FC0 à FC4 ; jusqu'à **10 km**, débits élevés ; installation par un expert.\n- Buts : homogénéiser, optimiser, sauvegarder/restaurer, copier à distance, faciliter l'administration, partager.\n\n| | NAS | SAN |\n|---|---|---|\n| Réseau | LAN Ethernet existant | réseau dédié Fibre Channel |\n| Mise en œuvre | rapide | expert souvent nécessaire |\n| Performance | celle du réseau local | faible saturation (200 Mo/s) |\n| Sécurité | mot de passe | réplication locale ou distante |\n\nSauvegardes NAS : **serverless backup** (sans serveur), **snapshot** (copie instantanée), **datamover** (déplace les blocs).",
+   "cartes": [
+    {
+     "recto": "RAID 0",
+     "verso": "Striping : rapide, aucune tolérance de panne."
+    },
+    {
+     "recto": "RAID 1",
+     "verso": "Miroir."
+    },
+    {
+     "recto": "RAID 5",
+     "verso": "Parité répartie, 3 disques minimum."
+    },
+    {
+     "recto": "RAID 6",
+     "verso": "Double parité, 2 pannes tolérées."
+    },
+    {
+     "recto": "DAS",
+     "verso": "Stockage directement attaché."
+    },
+    {
+     "recto": "NAS",
+     "verso": "Stockage en réseau (LAN, TCP/IP, IP propre), partage de fichiers."
+    },
+    {
+     "recto": "SAN",
+     "verso": "Réseau dédié au stockage, Fibre Channel."
+    },
+    {
+     "recto": "NFS / CIFS",
+     "verso": "Partage de fichiers Unix / Windows."
+    },
+    {
+     "recto": "Snapshot",
+     "verso": "Copie instantanée d'un disque."
+    }
+   ],
+   "questions": [
+    {
+     "type": "QCM",
+     "enonce": "Le niveau RAID sans aucune tolérance de panne :",
+     "choix": [
+      {
+       "libelle": "0",
+       "correct": true
+      },
+      {
+       "libelle": "1",
+       "correct": false
+      },
+      {
+       "libelle": "5",
+       "correct": false
+      },
+      {
+       "libelle": "6",
+       "correct": false
+      }
+     ],
+     "explication": ""
+    },
+    {
+     "type": "QCM",
+     "enonce": "Le RAID à parité répartie exigeant 3 disques :",
+     "choix": [
+      {
+       "libelle": "1",
+       "correct": false
+      },
+      {
+       "libelle": "3",
+       "correct": false
+      },
+      {
+       "libelle": "5",
+       "correct": true
+      },
+      {
+       "libelle": "0",
+       "correct": false
+      }
+     ],
+     "explication": ""
+    },
+    {
+     "type": "QCM",
+     "enonce": "Le protocole de transport typique d'un SAN :",
+     "choix": [
+      {
+       "libelle": "TCP/IP",
+       "correct": false
+      },
+      {
+       "libelle": "Fibre Channel",
+       "correct": true
+      },
+      {
+       "libelle": "SMTP",
+       "correct": false
+      },
+      {
+       "libelle": "NFS",
+       "correct": false
+      }
+     ],
+     "explication": ""
+    },
+    {
+     "type": "VRAI_FAUX",
+     "enonce": "Un NAS possède sa propre adresse IP.",
+     "choix": [
+      {
+       "libelle": "Vrai",
+       "correct": true
+      },
+      {
+       "libelle": "Faux",
+       "correct": false
+      }
+     ],
+     "explication": ""
+    },
+    {
+     "type": "CALCUL",
+     "enonce": "RAID 5 avec 4 disques de 2 To : capacité utile (réponse en To)",
+     "reponsesAdmises": [
+      "6",
+      "tolerance=0",
+      "unite=To"
+     ],
+     "explication": "(4 − 1) × 2 = 6 To",
+     "difficulte": 2
+    },
+    {
+     "type": "QCM",
+     "enonce": "RAID qui supporte la panne de deux disques :",
+     "choix": [
+      {
+       "libelle": "1",
+       "correct": false
+      },
+      {
+       "libelle": "4",
+       "correct": false
+      },
+      {
+       "libelle": "5",
+       "correct": false
+      },
+      {
+       "libelle": "6",
+       "correct": true
+      }
+     ],
+     "explication": ""
+    },
+    {
+     "type": "REDACTION",
+     "enonce": "Comparez NAS et SAN.",
+     "reponsesAdmises": [
+      "LAN",
+      "TCP/IP",
+      "fichiers",
+      "réseau dédié",
+      "Fibre Channel",
+      "expert",
+      "performance"
+     ],
+     "explication": "NAS : appareil relié au LAN en TCP/IP avec sa propre IP, partage des fichiers (NFS, CIFS), simple et moins cher. SAN : réseau dédié au stockage en Fibre Channel, très performant, extensible, mais coûteux et installé par un expert."
+    }
+   ]
+  },
+  {
+   "titre": "TD corrigé pas à pas (exercices 1 à 7)",
+   "dureeEstimeeMin": 45,
+   "referencesPages": "TD 2026-2027",
+   "objectifs": "Refaire seul les 7 exercices du TD et savoir justifier chaque réponse.",
+   "fiche": "## Exercice 1 : choisir la machine\n| Besoin | Machine | Deux justifications |\n|---|---|---|\n| Banque, millions d'opérations | **Mainframe** | grande puissance (MIPS, GOPS) ; grande capacité de stockage, architecture centralisée |\n| Secrétariat qui fait évoluer ses postes | **Desktop** | composants changeables ; maintenance facile |\n| Étudiant mobile | **Laptop** | portable ; batterie et périphériques intégrés |\n| Enquêteur qui saisit et téléphone | **Smartphone** (PDA) | tient dans la main ; fonctions téléphone |\n| Très léger, sans DVD, autonome | **Netbook** | petite taille ; bonne autonomie, pas de lecteur |\n\n## Exercice 2 : MIPS et GOPS\n1. MIPS = millions d'instructions par seconde ; GOPS = giga (milliards) d'opérations par seconde. **1 GOPS = 1 000 MIPS**.\n2. En 1 ms : 10^9 × 10^-3 = **1 000 000 d'opérations**.\n3. a) 3,6×10^12 ÷ 10^9 = **3 600 s = 1 h**. b) 76 383 MIPS = 7,6383×10^10 instructions/s ; 3,6×10^12 ÷ 7,6383×10^10 ≈ **47,1 s**.\n4. Inconvénients : encombrants, très chers (et grosse consommation électrique).\n\n## Exercice 3 : Von Neumann / Harvard\n1. Mémoire unique pour programme et données ; **aiguillage** car ce qui sort de la mémoire est soit une instruction, soit une donnée à envoyer à l'UAL.\n2. Un **multiple de 8 bits** (16, 24, 32).\n3. Harvard : mémoires et bus **séparés**.\n4. 4 Ko = 4 096 = 2^12 → **12 bits** ; 256 = 2^8 → **8 bits**.\n5. 16 Ko = 2^14 → **14 bits** ; 2 Ko = 2^11 → **11 bits**.\n6. Période = 1 ÷ 100 MHz = 10 ns. CISC : 2 000 × 4 × 10 ns = **80 µs** ; RISC : 3 000 × 1 × 10 ns = **30 µs**. RISC plus rapide de **50 µs** (2,67 fois).\n\n## Exercice 4 : capacité et adressage\n1. 2^16 × 1 octet = 65 536 o = **64 Ko**.\n2. 512 Mo = 2^29 → **29 bits**.\n3. 256 Ko en mots de 16 bits (2 octets) : a) 262 144 ÷ 2 = **131 072 mots (128 K)** ; b) 2^17 → **17 bits** ; c) de **00000h à 1FFFFh**.\n6. n fils : **2^n cases**. n = 20 : 1 048 576 = **1 Mo** (≈ 0,001 Go) ; n = 32 : 4 294 967 296 = **4 096 Mo = 4 Go**. (La question est numérotée 6 dans le sujet.)\n\n## Exercice 5 : disque dur\n1. Faces = 4 × 2 = 8. 8 × 1 024 × 63 × 512 = **264 241 152 octets** = **252 Mo**.\n2. 3 600 tr/min = 60 tr/s → tour = **16,67 ms** ; latence moyenne **8,33 ms**.\n3. Pour éviter échauffement et usure ; à **0,2 à 0,8 µm**.\n4. Fichier dispersé sur des secteurs non contigus : accès plus lent (déplacements des têtes).\n\n## Exercice 6 : r1 = 7 (0111), r2 = 5 (0101), r3 = 3\n| Instruction | Résultat |\n|---|---|\n| ADD | r0 = 12 |\n| SUB | r0 = 2 |\n| MUL | r0 = 35 |\n| MLA | r0 = 7×5+3 = 38 |\n| AND | 0101 = 5 |\n| ORR | 0111 = 7 |\n| EOR | 0010 = 2 |\n| CMP r1,r2 | 7−5 = 2 : **N = 0, Z = 0** |\n| TEQ r1,r1 | résultat 0 : **Z = 1** |\n\n## Exercice 7 : codages\n**Hypothèses à écrire sur la copie** : niveau initial bas (NRZI) ; dernière transition avant le message montante (Manchester différentiel) ; cellule précédente avec transition (M2FM). H = haut, B = bas ; BH = transition montante, HB = descendante ; T = transition, . = rien (début, milieu).\n\n### 1) 10001110\n| Bit | 1 | 0 | 0 | 0 | 1 | 1 | 1 | 0 |\n|---|---|---|---|---|---|---|---|---|\n| NRZI | H | H | H | H | B | H | B | B |\n| Manchester diff. | HB | HB | HB | HB | BH | HB | BH | BH |\n\n### 2) 111010100\n| Bit | 1 | 1 | 1 | 0 | 1 | 0 | 1 | 0 | 0 |\n|---|---|---|---|---|---|---|---|---|---|\n| FM | TT | TT | TT | T. | TT | T. | TT | T. | T. |\n| M2FM | .T | .T | .T | .. | .T | .. | .T | .. | T. |\n| Manchester | BH | BH | BH | HB | BH | HB | BH | HB | HB |\n\n### 3) 10111001\n| Bit | 1 | 0 | 1 | 1 | 1 | 0 | 0 | 1 |\n|---|---|---|---|---|---|---|---|---|\n| NRZ | H | B | H | H | H | B | B | H |\n| Manchester | BH | HB | BH | BH | BH | HB | HB | BH |\n| M2FM | .T | .. | .T | .T | .T | .. | T. | .T |",
+   "cartes": [
+    {
+     "recto": "Mainframe, desktop, laptop",
+     "verso": "Banque ; poste évolutif ; travail mobile."
+    },
+    {
+     "recto": "1 GOPS en MIPS",
+     "verso": "1 000 MIPS."
+    },
+    {
+     "recto": "Bits d'adresse pour N cases",
+     "verso": "log2(N), par exemple 4 Ko = 12 bits."
+    },
+    {
+     "recto": "Dernière adresse de 2^17 mots",
+     "verso": "1FFFFh."
+    },
+    {
+     "recto": "Capacité du disque du TD",
+     "verso": "264 241 152 octets = 252 Mo."
+    },
+    {
+     "recto": "Latence à 3 600 tr/min",
+     "verso": "8,33 ms."
+    },
+    {
+     "recto": "CISC vs RISC du TD",
+     "verso": "80 µs contre 30 µs."
+    },
+    {
+     "recto": "TEQ r1,r1",
+     "verso": "Z = 1."
+    }
+   ],
+   "questions": [
+    {
+     "type": "CALCUL",
+     "enonce": "3,6×10^12 instructions à 1 GOPS : durée (réponse en s)",
+     "reponsesAdmises": [
+      "3600",
+      "tolerance=0",
+      "unite=s"
+     ],
+     "explication": "3,6×10^12 ÷ 10^9 = 3 600 s (1 heure)",
+     "difficulte": 2
+    },
+    {
+     "type": "CALCUL",
+     "enonce": "3,6×10^12 instructions à 76 383 MIPS : durée (réponse en s)",
+     "reponsesAdmises": [
+      "47.13",
+      "tolerance=0.1",
+      "unite=s"
+     ],
+     "explication": "76 383 MIPS = 7,6383×10^10 par seconde\n3,6×10^12 ÷ 7,6383×10^10 ≈ 47,13 s",
+     "difficulte": 2
+    },
+    {
+     "type": "CALCUL",
+     "enonce": "256 Ko en mots de 16 bits : nombre de mots (réponse en mots)",
+     "reponsesAdmises": [
+      "131072",
+      "tolerance=0",
+      "unite=mots"
+     ],
+     "explication": "256 × 1 024 = 262 144 octets\n÷ 2 = 131 072 mots",
+     "difficulte": 2
+    },
+    {
+     "type": "CALCUL",
+     "enonce": "Bits d'adresse pour ces 131 072 mots (réponse en bits)",
+     "reponsesAdmises": [
+      "17",
+      "tolerance=0",
+      "unite=bits"
+     ],
+     "explication": "131 072 = 2^17",
+     "difficulte": 2
+    },
+    {
+     "type": "TEXTE_A_TROUS",
+     "enonce": "Dernière adresse (hexadécimal) de cette mémoire : ___",
+     "reponsesAdmises": [
+      "1FFFF",
+      "1FFFFh",
+      "0x1FFFF",
+      "1ffff"
+     ],
+     "explication": ""
+    },
+    {
+     "type": "CALCUL",
+     "enonce": "Nombre de cases avec n = 32 fils, en Go (réponse en Go)",
+     "reponsesAdmises": [
+      "4",
+      "tolerance=0",
+      "unite=Go"
+     ],
+     "explication": "2^32 = 4 294 967 296 octets = 4 Go",
+     "difficulte": 2
+    },
+    {
+     "type": "CALCUL",
+     "enonce": "Latence moyenne d'un disque à 3 600 tr/min (réponse en ms)",
+     "reponsesAdmises": [
+      "8.33",
+      "tolerance=0.01",
+      "unite=ms"
+     ],
+     "explication": "Un tour = 16,67 ms ; demi-tour = 8,33 ms",
+     "difficulte": 2
+    },
+    {
+     "type": "CALCUL",
+     "enonce": "r1=7, r2=5 : AND r0,r1,r2 donne r0 = (réponse en unités)",
+     "reponsesAdmises": [
+      "5",
+      "tolerance=0",
+      "unite=unités"
+     ],
+     "explication": "0111 AND 0101 = 0101 = 5",
+     "difficulte": 2
+    },
+    {
+     "type": "CALCUL",
+     "enonce": "r1=7, r2=5 : MUL r0,r1,r2 donne r0 = (réponse en unités)",
+     "reponsesAdmises": [
+      "35",
+      "tolerance=0",
+      "unite=unités"
+     ],
+     "explication": "7 × 5 = 35",
+     "difficulte": 2
+    },
+    {
+     "type": "QCM",
+     "enonce": "NRZI de 1000 (niveau initial bas) :",
+     "choix": [
+      {
+       "libelle": "H H H H",
+       "correct": true
+      },
+      {
+       "libelle": "H B B B",
+       "correct": false
+      },
+      {
+       "libelle": "B H H H",
+       "correct": false
+      },
+      {
+       "libelle": "H B H B",
+       "correct": false
+      }
+     ],
+     "explication": "1 : transition vers H, puis les 0 ne changent rien."
+    }
+   ]
+  }
+ ]
+}

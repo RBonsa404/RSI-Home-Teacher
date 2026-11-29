@@ -213,6 +213,6 @@ Le téléchargement depuis le site suffit pour la promo. Pour le Play Store :
 | `Keystore was tampered with, or password was incorrect` | mot de passe de `key.properties` erroné | corriger `storePassword` et `keyPassword` dans `android\key.properties` |
 | Certificat `CN=Android Debug` | `android\key.properties` absent | étape 2 |
 | « Application non installée » | une version signée avec une autre clé est déjà installée (par exemple la version d'essai) | désinstaller l'ancienne version, puis installer |
-| « Impossible de joindre le serveur » à la connexion | API pas encore en ligne, ou endormie | vérifier `https://api-hometeacher.ist-club.bf/api/v1/actuator/health` ; tâche cron (guide de mise en ligne, étape 8) |
+| « Impossible de joindre le serveur » à la connexion | API pas encore en ligne, ou endormie | vérifier `https://api-hometeacher.ist-club.bf/api/v1/actuator/health` ; moniteur UptimeRobot (guide de mise en ligne, étape 8) |
 | Session perdue à chaque ouverture | cookie de session refusé | vérifier sur Render `COOKIE_SECURE=true` et `CORS_ORIGINES=https://hometeacher.ist-club.bf` |
 | Écran blanc au démarrage | site non copié dans le projet | relancer l'étape 3 en entier (elle refait la copie) |

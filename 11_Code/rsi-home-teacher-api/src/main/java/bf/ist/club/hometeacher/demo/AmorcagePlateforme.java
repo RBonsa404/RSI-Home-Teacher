@@ -58,7 +58,7 @@ public class AmorcagePlateforme {
             {"POO-JAVA", "Programmation orientée objet (Java)", "#6366F1"},
             {"MOO", "Méthode orientée objet", "#8B5CF6"},
             {"CP-INTRANET", "Conduite de projet Intranet et Extranet", "#22C55E"},
-            {"ARCHI-ORDI", "Architecture des ordinateurs", "#F59E0B"},
+            {"ARCHI-ORDI", "Architecture des systèmes informatiques", "#F59E0B"},
             {"HTML-DW", "HTML et Dreamweaver", "#0EA5E9"},
             {"CCNA3", "CCNA 3", "#14B8A6"},
     };
@@ -78,6 +78,7 @@ public class AmorcagePlateforme {
     static final String[][] MODULES = {
             {"demo/module-poo-java.json", "POO-JAVA"},
             {"demo/module-intranet-extranet.json", "CP-INTRANET"},
+            {"demo/module-archi-si.json", "ARCHI-ORDI"},
     };
 
     private final Reglages reglages;

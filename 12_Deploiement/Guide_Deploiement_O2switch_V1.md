@@ -53,7 +53,7 @@ Le fichier `.htaccess` du site est **dans** l'archive. Les fichiers commençant 
 
 ## 1. Préparer deux clés secrètes
 
-Il faut deux longues chaînes aléatoires : une pour les sessions (`JWT_SECRET`), une pour les tâches planifiées (`TACHES_JETON`). Dans **PowerShell**, coller cette commande et appuyer sur Entrée, **deux fois** :
+Il faut deux longues chaînes aléatoires : une pour les sessions (`JWT_SECRET`), une pour les tâches internes de l'API (`TACHES_JETON`). Dans **PowerShell**, coller cette commande et appuyer sur Entrée, **deux fois** :
 
 ```powershell
 $b = New-Object byte[] 48; [Security.Cryptography.RandomNumberGenerator]::Create().GetBytes($b); -join ($b | ForEach-Object { $_.ToString('x2') })
@@ -83,7 +83,7 @@ Choisir aussi le **mot de passe provisoire** des comptes du Club sur Home Teache
 
 L'offre gratuite accepte deux projets actifs : celui du Club et celui-ci. Les tables se créent automatiquement au premier démarrage de l'API : rien à importer.
 
-**Attention :** Supabase **met en pause un projet gratuit après une semaine sans activité**. La tâche planifiée de l'étape 8 interroge l'API toutes les 10 minutes, et l'API interroge la base à chaque fois : le projet reste actif. Si un jour le site affiche des erreurs et que Supabase montre le projet « Paused » : Supabase > projet > **Restore project**, attendre 2 minutes, puis Render > **Manual Deploy** > **Restart service**.
+**Attention :** Supabase **met en pause un projet gratuit après une semaine sans activité**. UptimeRobot (étape 8) interroge l'API toutes les 5 minutes, et l'API interroge la base à chaque fois : le projet reste actif. Si un jour le site affiche des erreurs et que Supabase montre le projet « Paused » : Supabase > projet > **Restore project**, attendre 2 minutes, puis Render > **Manual Deploy** > **Restart service**.
 
 **Vérification** : vous avez l'hôte, l'utilisateur `postgres.…` du nouveau projet et son mot de passe.
 
@@ -281,19 +281,26 @@ npm run build:o2switch
 
 ## 8. Garder l'API éveillée
 
-L'offre gratuite de Render endort l'API après 15 minutes sans visite ; le réveil prend jusqu'à une minute. Une tâche planifiée d'o2switch l'en empêche.
+L'offre gratuite de Render endort l'API après 15 minutes sans visite ; le réveil prend jusqu'à une minute. Comme pour le Club, **UptimeRobot** l'interroge toutes les 5 minutes et l'en empêche. Rien à faire dans cPanel.
 
-cPanel > **Tâches Cron** > « Ajouter une nouvelle tâche Cron » :
-- Paramètres courants : **Toutes les 10 minutes** (`*/10 * * * *`) ;
-- Commande :
+1. uptimerobot.com > se connecter avec le compte utilisé pour le Club.
+2. **+ New monitor** (ou **Add New Monitor**) et remplir :
 
-```bash
-curl -fsS -o /dev/null https://api-hometeacher.ist-club.bf/api/v1/actuator/health
-```
+| Champ | Valeur |
+|---|---|
+| Type | **HTTP(s)** |
+| Nom (Friendly name) | `RSI Home Teacher API` |
+| URL | `https://api-hometeacher.ist-club.bf/api/v1/actuator/health` |
+| Intervalle (Monitoring interval) | **5 minutes** |
+| Alertes | cocher ton adresse e-mail : tu es prévenu si l'API tombe |
+
+3. **Create monitor**. Après quelques minutes, le moniteur passe à **Up** (vert).
+
+Si le moniteur reste **Down** alors que l'adresse répond `{"status":"UP"}` dans le navigateur : modifier le moniteur, type **Keyword**, mot-clé `UP`, alerte quand le mot-clé est absent.
 
 Les tâches internes de l'API (séances manquées, devoirs passés, rappels J-7 et J-2) tournent d'elles-mêmes toutes les 15 minutes tant qu'elle est éveillée : rien d'autre à planifier.
 
-**Vérification** : après 30 minutes sans visite, le site répond immédiatement.
+**Vérification** : le moniteur est **Up** dans UptimeRobot ; après 30 minutes sans visite, le site répond immédiatement.
 
 ---
 
