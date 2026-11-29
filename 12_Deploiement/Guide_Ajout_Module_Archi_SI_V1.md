@@ -1,6 +1,6 @@
 # Mettre en ligne le module « Architecture des systèmes informatiques »
 
-Devoir : **mardi 1er décembre, 8 h**. Le module : 9 niveaux (les 137 slides en 8 niveaux, plus le TD corrigé), 90 cartes, 71 questions. Il s'importe **tout seul** au démarrage de l'API et se relie au devoir de mardi.
+Devoir : **mardi 1er décembre, 8 h**. Le module : 9 niveaux (les 137 slides en 8 niveaux, plus le TD corrigé), 119 cartes, 112 questions. Chaque niveau explique les « pourquoi », donne un cas concret et la méthode. Il s'importe **tout seul** au démarrage de l'API et se relie au devoir de mardi.
 
 ## 1. Envoyer le code sur GitHub
 
@@ -30,15 +30,17 @@ git add -A; git commit -m "Module Architecture des systemes informatiques"; git 
 3. Attendre dans les journaux :
 
 ```
-Module publié : Architecture des systèmes informatiques
+Module publié : Architecture des systèmes informatiques : cours complet et TD
 Amorçage de la plateforme terminé
 ```
 
-**Vérification** : sur le site, **Modules** affiche « Architecture des systèmes informatiques » avec « Devoir le mar. 1 déc. ».
+**Vérification** : sur le site, **Modules** affiche « Architecture des systèmes informatiques : cours complet et TD » avec « Devoir le mar. 1 déc. ».
 
 Le site o2switch et l'application Android n'ont **pas** à être reconstruits : ils lisent le module depuis l'API.
 
 Sur une plateforme déjà en ligne, la matière garde son ancien nom « Architecture des ordinateurs » : c'est normal, le module est bien celui du cours.
+
+Si une première version du module était déjà en ligne, les journaux affichent aussi `Ancienne version archivée` : elle disparaît, le devoir passe à la nouvelle. La progression faite sur l'ancienne version n'est pas reprise.
 
 ## 4. À dire à la promo
 

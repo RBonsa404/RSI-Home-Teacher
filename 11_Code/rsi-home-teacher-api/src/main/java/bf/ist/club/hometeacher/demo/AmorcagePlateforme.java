@@ -81,6 +81,9 @@ public class AmorcagePlateforme {
             {"demo/module-archi-si.json", "ARCHI-ORDI"},
     };
 
+    /** Anciennes versions de modules, remplacées par la version livrée avec le code : archivées au démarrage. */
+    static final List<String> REMPLACES = List.of("Architecture des systèmes informatiques");
+
     private final Reglages reglages;
     private final PromotionDepot promotions;
     private final MatiereDepot matieres;
@@ -195,16 +198,29 @@ public class AmorcagePlateforme {
     private void modulesPublies(Promotion promo, UUID auteur) {
         for (String[] mo : MODULES) {
             Matiere m = matieres.findByPromotionIdAndCode(promo.getId(), mo[1]).orElseThrow();
-            boolean existe = modules.findAll().stream().anyMatch(x -> x.getMatiereId().equals(m.getId()));
-            if (existe) continue;
             try (InputStream in = new ClassPathResource(mo[0]).getInputStream()) {
                 ModuleImport imp = json.readValue(in, ModuleImport.class);
+                var existants = modules.findAll().stream().filter(x -> x.getMatiereId().equals(m.getId())).toList();
+                if (existants.stream().anyMatch(x -> !REMPLACES.contains(x.getTitre()))) continue;
+                if (!existants.isEmpty()) tx.executeWithoutResult(s -> archiver(existants));
                 UUID id = contenu.importer(imp, auteur, promo.getId()).getId();
                 contenu.publier(id, auteur, true);
                 log.info("Module publié : {}", imp.titre());
             } catch (Exception e) {
                 log.error("Module {} non importé", mo[0], e);
             }
+        }
+    }
+
+    private void archiver(List<bf.ist.club.hometeacher.contenu.Module> anciens) {
+        for (var ancien : anciens) {
+            ancien.setStatut(bf.ist.club.hometeacher.contenu.Module.Statut.ARCHIVE);
+            modules.save(ancien);
+            devoirs.findAll().stream().filter(d -> ancien.getId().equals(d.getModuleId())).forEach(d -> {
+                d.setModuleId(null);
+                devoirs.save(d);
+            });
+            log.info("Ancienne version archivée : {}", ancien.getTitre());
         }
     }
 }
