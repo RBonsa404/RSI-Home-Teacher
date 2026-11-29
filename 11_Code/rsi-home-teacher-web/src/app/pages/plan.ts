@@ -30,6 +30,8 @@ const JOURS = ['Lun', 'Mar', 'Mer', 'Jeu', 'Ven', 'Sam', 'Dim'];
       <div style="flex:1;min-width:240px"><div class="eyebrow" [style.color]="p.devoir.matiere.couleur">{{ p.devoir.matiere.intitule }}</div>
         <h3 style="margin:4px 0 4px;font-size:18px">Prêt à {{ p.preparationActuelle }} % aujourd'hui, {{ p.preparationPrevue }} % prévu la veille</h3>
         <div class="muted" style="font-size:13.5px">Devoir {{ jourLong(p.devoir.debut) }} · J-{{ p.devoir.joursRestants }}</div>
+        <label class="choix-date">Réviser le cours jusqu'au
+          <input class="input" type="date" [min]="aujourdhui" [max]="veille(p.devoir.debut)" [value]="p.coursJusquAu ?? veille(p.devoir.debut)" (change)="finCours(p.id, $any($event.target).value)"></label>
         @if (p.alerte) { <div class="alerte" style="margin-top:12px"><ht-icone nom="alarm" [taille]="18" /><span>{{ p.alerte }}</span></div> }</div>
       <div class="row" style="gap:22px;text-align:center">
         <div class="kpi"><b>{{ p.seancesFaites }}</b><small>faites</small></div>
@@ -75,6 +77,7 @@ const JOURS = ['Lun', 'Mar', 'Mer', 'Jeu', 'Ven', 'Sam', 'Dim'];
             <div style="flex:1;min-width:0"><h4>{{ x.titre }}</h4><p>{{ x.dureeMin }} min · {{ x.detail }}</p></div>
             @if (x.statut === 'FAITE') { <span class="chip c-ok"><ht-icone nom="check" [taille]="14" /> Faite</span> }
             @else if (x.statut === 'MANQUEE') { <span class="chip c-near">Reprise prévue</span> }
+            @if (x.statut === 'PLANIFIEE') { <label class="deplacer" (click)="$event.stopPropagation()">Déplacer au<input type="date" [min]="aujourdhui" [value]="x.date" (change)="deplacer(x.id, $any($event.target).value)"></label> }
           </a>
         }
         @if (!j.seances.length && !j.cours.length && !j.devoirs.length) { <p class="muted" style="margin:0">Jour de repos. Rien n'est prévu.</p> }
@@ -127,6 +130,18 @@ export class Plan implements OnInit {
     if (premier) this.choisi.set(premier.iso);
   }
   async cetteSemaine() { this.debut = new Date(); this.choisi.set(isoJour(new Date())); await this.charger(); }
+  readonly aujourdhui = isoJour(new Date());
+  veille(debut: string) { const d = new Date(debut); d.setDate(d.getDate() - 1); return isoJour(d); }
+  async finCours(id: string, date: string) {
+    if (!date) return;
+    try { await this.api.choisirFinCours(id, date); await this.charger(); }
+    catch { await this.charger(); }
+  }
+  async deplacer(id: string, date: string) {
+    if (!date) return;
+    try { await this.api.deplacerSeance(id, date); await this.charger(); }
+    catch { await this.charger(); }
+  }
   icone(t: string) { return ICONE_SEANCE[t] ?? 'spark'; }
   majuscule(s: string) { return s.charAt(0).toUpperCase() + s.slice(1); }
   ouvrir(x: Seance) { if (x.date === isoJour(new Date()) && x.statut !== 'FAITE') this.router.navigateByUrl(lienSeance(x)); }

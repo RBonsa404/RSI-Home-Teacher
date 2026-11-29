@@ -17,7 +17,7 @@ export interface Seance {
   titre: string; detail: string; moduleId: string | null; matiere: MatiereResume; devoirId: string;
 }
 export interface Plan {
-  id: string; devoir: Devoir; version: number; genereLe: string; preparationActuelle: number; preparationPrevue: number;
+  id: string; devoir: Devoir; version: number; genereLe: string; preparationActuelle: number; preparationPrevue: number; coursJusquAu: string | null;
   alerte: string | null; seancesFaites: number; seancesAVenir: number; seancesManquees: number; seances: Seance[];
 }
 export interface Aujourdhui {

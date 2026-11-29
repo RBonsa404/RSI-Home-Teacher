@@ -39,6 +39,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
+import java.util.Objects;
 import java.util.Set;
 import java.util.UUID;
 import java.util.stream.Collectors;
@@ -124,6 +125,9 @@ public class PlanService {
         int faitAujourdhui = seances.findByPlanIdInAndDateBetweenOrderByDateAscOrdreAsc(idsPlans, aujourdhui, aujourdhui).stream()
                 .filter(s -> !"PLANIFIEE".equals(s.getStatut()) && !"REPORTEE".equals(s.getStatut())).mapToInt(Seance::getDureeMin).sum();
         capacite.computeIfPresent(aujourdhui, (k, v) -> Math.max(0, v - faitAujourdhui));
+        seances.findByPlanIdInAndDateBetweenOrderByDateAscOrdreAsc(idsPlans, aujourdhui, dernier).stream()
+                .filter(s -> s.isFixee() && "PLANIFIEE".equals(s.getStatut()))
+                .forEach(s -> capacite.computeIfPresent(s.getDate(), (k, v) -> Math.max(0, v - s.getDureeMin())));
 
         List<Planificateur.DevoirPlan> entrees = new ArrayList<>();
         for (PlanRevision p : actifs) {
@@ -136,22 +140,37 @@ public class PlanService {
                         ProgressionNiveau x = pr.get(n.getId());
                         return new Planificateur.NiveauPlan(n.getId(), n.getOrdre(), n.getTitre(), n.getDureeEstimeeMin(),
                                 x == null ? 0 : x.getMaitrise(), x != null && x.isFicheLue(), x == null ? 0 : x.getMeilleurScore());
-                    }).toList()));
+                    }).toList(), p.getCoursJusquAu()));
         }
         boolean cartesDues = cartes.nombreDues(utilisateurId) > 0;
         Planificateur.Resultat r = planificateur.generer(new Planificateur.Entree(aujourdhui, entrees, capacite, true, pref.getMinutesParJour()));
 
         Map<UUID, PlanRevision> parDevoir = actifs.stream().collect(Collectors.toMap(PlanRevision::getDevoirId, x -> x));
-        Map<LocalDate, List<Planificateur.SeancePlan>> parJour = r.seances().stream()
+        // Séances déplacées à la main : elles restent à leur date et ne sont pas replanifiées une seconde fois.
+        List<Seance> fixees = seances.findByPlanIdInAndDateBetweenOrderByDateAscOrdreAsc(idsPlans, aujourdhui, dernier).stream()
+                .filter(s -> s.isFixee() && "PLANIFIEE".equals(s.getStatut())).toList();
+        List<Planificateur.SeancePlan> proposees = new ArrayList<>(r.seances());
+        for (Seance f : fixees) {
+            proposees.stream().filter(s -> parDevoir.get(s.devoirId()).getId().equals(f.getPlanId())
+                            && Objects.equals(s.niveauId(), f.getNiveauId()) && s.type().equals(f.getType()))
+                    .findFirst().ifPresent(proposees::remove);
+        }
+        Map<LocalDate, List<Planificateur.SeancePlan>> parJour = proposees.stream()
                 .filter(s -> cartesDues || !"REVISION_CARTES".equals(s.type()) || !s.date().equals(aujourdhui))
                 .collect(Collectors.groupingBy(Planificateur.SeancePlan::date));
         LocalTime maintenant = LocalTime.now(horloge);
+        fixees.forEach(f -> parJour.computeIfAbsent(f.getDate(), k -> new ArrayList<>()));
         parJour.forEach((jour, liste) -> {
             List<Fenetre> fen = libres.getOrDefault(jour, List.of());
             int ordre = 0;
             int curseurFenetre = 0;
             LocalTime curseur = fen.isEmpty() ? LocalTime.of(18, 0) : fen.get(0).debut();
             if (jour.equals(aujourdhui) && curseur.isBefore(maintenant)) curseur = arrondirQuart(maintenant);
+            for (Seance f : fixees.stream().filter(f -> f.getDate().equals(jour)).toList()) {
+                f.setHeureDebut(curseur);
+                f.setOrdre(ordre++);
+                curseur = curseur.plusMinutes(f.getDureeMin() + 5);
+            }
             for (Planificateur.SeancePlan sp : liste) {
                 while (curseurFenetre < fen.size() && !curseur.plusMinutes(Math.min(sp.minutes(), 30)).isBefore(fen.get(curseurFenetre).fin())
                         && curseurFenetre + 1 < fen.size()) {
@@ -253,6 +272,39 @@ public class PlanService {
                     });
         }
         if ("QUIZ".equals(a.type()) || "EXAMEN_BLANC".equals(a.type())) recalculer(a.utilisateurId());
+    }
+
+    /** L'étudiant pose une séance au jour qui lui convient ; le reste du plan s'organise autour. */
+    @Transactional
+    public Seance deplacer(UUID utilisateurId, UUID seanceId, LocalDate date) {
+        Seance s = seances.findById(seanceId).orElseThrow(() -> MetierException.introuvable("Séance"));
+        PlanRevision p = plans.findById(s.getPlanId()).filter(x -> x.getUtilisateurId().equals(utilisateurId))
+                .orElseThrow(() -> MetierException.introuvable("Séance"));
+        verifierDate(p, date);
+        if ("FAITE".equals(s.getStatut())) throw MetierException.invalide("Une séance faite ne se déplace pas.");
+        s.setDate(date);
+        s.setFixee(true);
+        s.setStatut("PLANIFIEE");
+        seances.saveAndFlush(s);
+        recalculer(utilisateurId);
+        return s;
+    }
+
+    @Transactional
+    public void choisirFinDuCours(UUID utilisateurId, UUID planId, LocalDate date) {
+        PlanRevision p = plans.findById(planId).filter(x -> x.getUtilisateurId().equals(utilisateurId))
+                .orElseThrow(() -> MetierException.introuvable("Plan"));
+        if (date != null) verifierDate(p, date);
+        p.setCoursJusquAu(date);
+        plans.saveAndFlush(p);
+        recalculer(utilisateurId);
+    }
+
+    private void verifierDate(PlanRevision p, LocalDate date) {
+        LocalDate devoir = devoirs.findById(p.getDevoirId()).orElseThrow().getDebut().toLocalDate();
+        if (date == null || date.isBefore(LocalDate.now(horloge)) || !date.isBefore(devoir)) {
+            throw MetierException.invalide("Choisis une date entre aujourd'hui et la veille du devoir.");
+        }
     }
 
     @Transactional

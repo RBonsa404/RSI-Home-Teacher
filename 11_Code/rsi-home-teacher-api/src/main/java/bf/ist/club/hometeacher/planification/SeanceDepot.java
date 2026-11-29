@@ -15,7 +15,7 @@ public interface SeanceDepot extends JpaRepository<Seance, UUID> {
     List<Seance> findByPlanIdOrderByDateAscOrdreAsc(UUID planId);
 
     @Modifying
-    @Query("delete from Seance s where s.planId in ?1 and s.date >= ?2 and s.statut in ('PLANIFIEE', 'REPORTEE')")
+    @Query("delete from Seance s where s.planId in ?1 and s.date >= ?2 and s.statut in ('PLANIFIEE', 'REPORTEE') and s.fixee = false")
     void supprimerAVenir(Collection<UUID> plans, LocalDate depuis);
 
     @Query("select s from Seance s where s.date < ?1 and s.statut in ('PLANIFIEE', 'EN_COURS')")

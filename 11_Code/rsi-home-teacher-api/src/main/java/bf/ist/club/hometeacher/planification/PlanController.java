@@ -86,7 +86,7 @@ public class PlanController {
     }
 
     public record PlanDto(UUID id, DevoirDto devoir, int version, Instant genereLe, int preparationActuelle, int preparationPrevue,
-                          String alerte, long seancesFaites, long seancesAVenir, long seancesManquees, List<SeanceDto> seances) {
+                          String alerte, long seancesFaites, long seancesAVenir, long seancesManquees, List<SeanceDto> seances, LocalDate coursJusquAu) {
     }
 
     public record Aujourdhui(LocalDate date, String prenom, String message, List<SeanceDto> seances, long cartesDues,
@@ -100,7 +100,10 @@ public class PlanController {
     public record Semaine(LocalDate debut, List<SeanceDto> seances, List<CoursDto> cours, List<DevoirDto> devoirs) {
     }
 
-    public record Action(@NotBlank String action) {
+    public record Action(@NotBlank String action, LocalDate date) {
+    }
+
+    public record Choix(LocalDate coursJusquAu) {
     }
 
     @GetMapping("/devoirs")
@@ -158,10 +161,15 @@ public class PlanController {
         seances.supprimerAVenir(List.of(plan.getId()), LocalDate.now(horloge));
     }
 
+    @PatchMapping("/plans/{id}")
+    public void choisir(@PathVariable UUID id, @RequestBody Choix c) {
+        service.choisirFinDuCours(Courant.principal().id(), id, c.coursJusquAu());
+    }
+
     @PatchMapping("/seances/{id}")
     public SeanceDto agir(@PathVariable UUID id, @RequestBody Action a) {
         Principal p = Courant.principal();
-        Seance s = service.agir(p.id(), id, a.action());
+        Seance s = ("DEPLACER".equals(a.action()) ? service.deplacer(p.id(), id, a.date()) : service.agir(p.id(), id, a.action()));
         return seancesDto(p, List.of(s)).get(0);
     }
 
@@ -243,7 +251,7 @@ public class PlanController {
                 ss.stream().filter(s -> "FAITE".equals(s.getStatut())).count(),
                 ss.stream().filter(s -> !s.getDate().isBefore(j) && "PLANIFIEE".equals(s.getStatut())).count(),
                 ss.stream().filter(s -> "MANQUEE".equals(s.getStatut())).count(),
-                avecSeances ? seancesDto(p, ss) : List.of());
+                avecSeances ? seancesDto(p, ss) : List.of(), plan.getCoursJusquAu());
     }
 
     private DevoirDto dto(Principal p, Devoir d) {

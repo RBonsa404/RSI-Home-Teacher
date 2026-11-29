@@ -26,4 +26,5 @@ public class PlanRevision {
     private Instant genereLe = Instant.now();
     private int preparationPrevue;
     private String alerte;
+    private java.time.LocalDate coursJusquAu;
 }

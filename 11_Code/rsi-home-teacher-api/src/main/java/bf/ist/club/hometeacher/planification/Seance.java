@@ -30,4 +30,5 @@ public class Seance {
     private String type;
     private String statut = "PLANIFIEE";
     private Instant faiteLe;
+    private boolean fixee;
 }

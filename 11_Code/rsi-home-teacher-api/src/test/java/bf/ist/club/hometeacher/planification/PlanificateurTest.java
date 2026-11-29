@@ -108,4 +108,11 @@ class PlanificateurTest {
         var r = p.generer(new Entree(J, List.of(d), c, true, 45));
         assertThat(r.seances()).noneMatch(s -> s.date().equals(J.plusDays(3)));
     }
+
+    @Test
+    void leCoursSArreteALaDateChoisieParLEtudiant() {
+        DevoirPlan d = new DevoirPlan(UUID.randomUUID(), "POO", J.plusDays(8), 3, 120, niveaux(9, 40), J.plusDays(3));
+        var r = p.generer(new Entree(J, List.of(d), capacite(45, 8), false, 45));
+        assertThat(r.seances()).filteredOn(s -> s.niveauId() != null).isNotEmpty().allMatch(s -> !s.date().isAfter(J.plusDays(3)));
+    }
 }

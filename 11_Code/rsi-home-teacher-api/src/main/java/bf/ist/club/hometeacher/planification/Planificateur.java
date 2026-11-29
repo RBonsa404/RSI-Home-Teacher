@@ -19,12 +19,16 @@ import java.util.UUID;
 public final class Planificateur {
 
     public static final int HORIZON_JOURS = 45, BLOC_MIN = 10, SEANCE_MAX = 45, CARTES_MIN = 10, VEILLE_MIN = 45,
-            REPRISE_MIN = 25, EXAMEN_MAX = 120, URGENCE_JOURS = 4;
+            REPRISE_MIN = 25, EXAMEN_MAX = 120;
 
     public record NiveauPlan(UUID niveauId, int ordre, String titre, int dureeMin, int maitrise, boolean ficheLue, int meilleurScore) {
     }
 
-    public record DevoirPlan(UUID devoirId, String matiere, LocalDate date, int coefficient, int dureeDevoirMin, List<NiveauPlan> niveaux) {
+    public record DevoirPlan(UUID devoirId, String matiere, LocalDate date, int coefficient, int dureeDevoirMin, List<NiveauPlan> niveaux,
+                             LocalDate coursJusquAu) {
+        public DevoirPlan(UUID devoirId, String matiere, LocalDate date, int coefficient, int dureeDevoirMin, List<NiveauPlan> niveaux) {
+            this(devoirId, matiere, date, coefficient, dureeDevoirMin, niveaux, null);
+        }
     }
 
     public record Entree(LocalDate aujourdhui, List<DevoirPlan> devoirs, Map<LocalDate, Integer> capacite,
@@ -81,11 +85,11 @@ public final class Planificateur {
             if (!j2.isBefore(e.aujourdhui())) {
                 int m = Math.min(Math.max(d.dureeDevoirMin(), 30), EXAMEN_MAX);
                 seances.add(new SeancePlan(j2, d.devoirId(), null, "EXAMEN_BLANC", m, "Examen blanc · " + d.matiere()));
-                if (!urgent(d, e.aujourdhui())) reserve.merge(j2, m, Integer::sum);
+                if (finCours(d).isBefore(j2)) reserve.merge(j2, m, Integer::sum);
             }
             if (!j1.isBefore(e.aujourdhui())) {
                 seances.add(new SeancePlan(j1, d.devoirId(), null, "VEILLE", VEILLE_MIN, "Veille d'examen · " + d.matiere()));
-                if (!urgent(d, e.aujourdhui())) reserve.merge(j1, VEILLE_MIN, Integer::sum);
+                if (finCours(d).isBefore(j2)) reserve.merge(j1, VEILLE_MIN, Integer::sum);
             }
             Travail t = new Travail(d);
             d.niveaux().stream().sorted(Comparator.comparingInt(NiveauPlan::ordre)).forEach(n -> ajouterBlocs(t, n));
@@ -109,8 +113,7 @@ public final class Planificateur {
                 double meilleure = -1;
                 for (Travail t : travaux.values()) {
                     long jours = ChronoUnit.DAYS.between(j, t.devoir.date());
-                    // Pas de nouveau contenu à moins de 3 jours, sauf devoir annoncé tard : on révise alors jusqu'à la veille.
-                    if (t.blocs.isEmpty() || jours < (urgent(t.devoir, e.aujourdhui()) ? 1 : 3)) continue;
+                    if (t.blocs.isEmpty() || jours < 1 || j.isAfter(finCours(t.devoir))) continue;
                     double faiblesse = t.restant() / (double) t.initial;
                     double p = t.devoir.coefficient() * (0.6 / jours + 0.4 * faiblesse);   // RG-23
                     if (p > meilleure) {
@@ -145,9 +148,10 @@ public final class Planificateur {
         return new Resultat(seances, alertes, prevue);
     }
 
-    /** Devoir proche (devoir surprise, inscription tardive) : tout le temps libre sert au contenu, en plus de l'examen blanc. */
-    private static boolean urgent(DevoirPlan d, LocalDate aujourdhui) {
-        return ChronoUnit.DAYS.between(aujourdhui, d.date()) <= URGENCE_JOURS;
+    /** Dernier jour de cours : la veille, ou plus tôt si l'étudiant l'a choisi. */
+    private static LocalDate finCours(DevoirPlan d) {
+        LocalDate veille = d.date().minusDays(1);
+        return d.coursJusquAu() != null && d.coursJusquAu().isBefore(veille) ? d.coursJusquAu() : veille;
     }
 
     /** Découpage d'un niveau en blocs selon sa maîtrise (RG-22, RG-24, RG-25). */
