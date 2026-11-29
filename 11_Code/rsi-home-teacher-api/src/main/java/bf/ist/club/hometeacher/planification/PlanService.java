@@ -150,6 +150,16 @@ public class PlanService {
         List<Seance> fixees = seances.findByPlanIdInAndDateBetweenOrderByDateAscOrdreAsc(idsPlans, aujourdhui, dernier).stream()
                 .filter(s -> s.isFixee() && "PLANIFIEE".equals(s.getStatut())).toList();
         List<Planificateur.SeancePlan> proposees = new ArrayList<>(r.seances());
+        for (Seance x : seances.toutes(idsPlans)) {
+            java.util.function.Predicate<Planificateur.SeancePlan> meme = s -> parDevoir.get(s.devoirId()).getId().equals(x.getPlanId())
+                    && Objects.equals(s.niveauId(), x.getNiveauId()) && s.type().equals(x.getType());
+            boolean finDeParcours = "EXAMEN_BLANC".equals(x.getType()) || "VEILLE".equals(x.getType());
+            if ("SUPPRIMEE".equals(x.getStatut()) || finDeParcours && ("EN_COURS".equals(x.getStatut()) || "FAITE".equals(x.getStatut()))) {
+                proposees.removeIf(meme);   // supprimée, ou examen blanc déjà commencé : ne pas en proposer un second
+            } else if ("EN_COURS".equals(x.getStatut()) && !x.getDate().isBefore(aujourdhui)) {
+                proposees.stream().filter(meme).findFirst().ifPresent(proposees::remove);
+            }
+        }
         for (Seance f : fixees) {
             proposees.stream().filter(s -> parDevoir.get(s.devoirId()).getId().equals(f.getPlanId())
                             && Objects.equals(s.niveauId(), f.getNiveauId()) && s.type().equals(f.getType()))
@@ -322,6 +332,15 @@ public class PlanService {
                     s.setFaiteLe(Instant.now());
                     gamification.ajouter(utilisateurId, "SEANCE", Gamification.XP_SEANCE);
                 }
+            }
+            case "SUPPRIMER" -> {
+                if ("FAITE".equals(s.getStatut())) throw MetierException.invalide("Une séance faite ne se supprime pas.");
+                // les séances jumelles qui restent sont gardées telles quelles
+                seances.toutes(List.of(p.getId())).stream()
+                        .filter(x -> !x.getId().equals(s.getId()) && "PLANIFIEE".equals(x.getStatut())
+                                && Objects.equals(x.getNiveauId(), s.getNiveauId()) && x.getType().equals(s.getType()))
+                        .forEach(x -> x.setFixee(true));
+                s.setStatut("SUPPRIMEE");
             }
             case "REPORTER" -> {
                 s.setStatut("REPORTEE");

@@ -78,6 +78,7 @@ const JOURS = ['Lun', 'Mar', 'Mer', 'Jeu', 'Ven', 'Sam', 'Dim'];
             @if (x.statut === 'FAITE') { <span class="chip c-ok"><ht-icone nom="check" [taille]="14" /> Faite</span> }
             @else if (x.statut === 'MANQUEE') { <span class="chip c-near">Reprise prévue</span> }
             @if (x.statut === 'PLANIFIEE') { <label class="deplacer" (click)="$event.stopPropagation()">Déplacer au<input type="date" [min]="aujourdhui" [value]="x.date" (change)="deplacer(x.id, $any($event.target).value)"></label> }
+            @if (x.statut !== 'FAITE') { <button type="button" class="retirer" (click)="$event.stopPropagation(); supprimer(x.id, x.titre)">Supprimer</button> }
           </a>
         }
         @if (!j.seances.length && !j.cours.length && !j.devoirs.length) { <p class="muted" style="margin:0">Jour de repos. Rien n'est prévu.</p> }
@@ -135,6 +136,11 @@ export class Plan implements OnInit {
   async finCours(id: string, date: string) {
     if (!date) return;
     try { await this.api.choisirFinCours(id, date); await this.charger(); }
+    catch { await this.charger(); }
+  }
+  async supprimer(id: string, titre: string) {
+    if (!confirm(`Retirer « ${titre} » de ton plan ? Elle ne sera pas reproposée.`)) return;
+    try { await this.api.supprimerSeance(id); await this.charger(); }
     catch { await this.charger(); }
   }
   async deplacer(id: string, date: string) {

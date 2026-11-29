@@ -53,6 +53,7 @@ export class Api {
   semaine = (debut?: string) => this.get<Semaine>('/semaine', debut ? { debut } : undefined);
   choisirFinCours = (id: string, coursJusquAu: string) => this.patch(`/plans/${id}`, { coursJusquAu });
   deplacerSeance = (id: string, date: string) => this.patch(`/seances/${id}`, { action: 'DEPLACER', date });
+  supprimerSeance = (id: string) => this.patch(`/seances/${id}`, { action: 'SUPPRIMER' });
   agirSeance = (id: string, action: 'COMMENCER' | 'TERMINER' | 'REPORTER') => this.patch(`/seances/${id}`, { action });
   ics = (id: string) => firstValueFrom(this.http.get(`${API}/plans/${id}/calendrier.ics`, { responseType: 'text' }));
 

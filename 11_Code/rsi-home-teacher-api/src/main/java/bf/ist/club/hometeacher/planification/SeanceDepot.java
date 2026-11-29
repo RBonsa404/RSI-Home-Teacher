@@ -10,9 +10,15 @@ import java.util.List;
 import java.util.UUID;
 
 public interface SeanceDepot extends JpaRepository<Seance, UUID> {
+    // les séances supprimées par l'étudiant restent en base pour ne pas être replanifiées, mais ne s'affichent plus
+    @Query("select s from Seance s where s.planId in ?1 and s.date between ?2 and ?3 and s.statut <> 'SUPPRIMEE' order by s.date, s.ordre")
     List<Seance> findByPlanIdInAndDateBetweenOrderByDateAscOrdreAsc(Collection<UUID> plans, LocalDate du, LocalDate au);
 
+    @Query("select s from Seance s where s.planId = ?1 and s.statut <> 'SUPPRIMEE' order by s.date, s.ordre")
     List<Seance> findByPlanIdOrderByDateAscOrdreAsc(UUID planId);
+
+    @Query("select s from Seance s where s.planId in ?1")
+    List<Seance> toutes(Collection<UUID> plans);
 
     @Modifying
     @Query("delete from Seance s where s.planId in ?1 and s.date >= ?2 and s.statut in ('PLANIFIEE', 'REPORTEE') and s.fixee = false")
