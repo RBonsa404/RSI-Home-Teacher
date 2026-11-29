@@ -115,4 +115,13 @@ class PlanificateurTest {
         var r = p.generer(new Entree(J, List.of(d), capacite(45, 8), false, 45));
         assertThat(r.seances()).filteredOn(s -> s.niveauId() != null).isNotEmpty().allMatch(s -> !s.date().isAfter(J.plusDays(3)));
     }
+
+    @Test
+    void lExamenBlancVientToujoursApresLeCours() {
+        DevoirPlan d = new DevoirPlan(UUID.randomUUID(), "POO", J.plusDays(4), 3, 120, niveaux(9, 40));
+        var s = p.generer(new Entree(J, List.of(d), capacite(90, 4), false, 90)).seances();
+        int examen = s.stream().map(SeancePlan::type).toList().indexOf("EXAMEN_BLANC");
+        assertThat(examen).isPositive();
+        assertThat(s.subList(examen, s.size())).allMatch(x -> x.niveauId() == null);
+    }
 }

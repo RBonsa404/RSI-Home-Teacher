@@ -165,12 +165,22 @@ public class PlanService {
                             && Objects.equals(s.niveauId(), f.getNiveauId()) && s.type().equals(f.getType()))
                     .findFirst().ifPresent(proposees::remove);
         }
-        Map<LocalDate, List<Planificateur.SeancePlan>> parJour = proposees.stream()
+        Map<LocalDate, List<Planificateur.SeancePlan>> parJour;
+        // un cours déplacé à la main après l'examen blanc proposé repousse celui-ci (et la veille)
+        for (Seance f : fixees) {
+            if (f.getNiveauId() == null) continue;
+            proposees.replaceAll(s -> parDevoir.get(s.devoirId()).getId().equals(f.getPlanId()) && Planificateur.rang(s.type()) > 0
+                    && s.date().isBefore(f.getDate())
+                    ? new Planificateur.SeancePlan(f.getDate(), s.devoirId(), null, s.type(), s.minutes(), s.titre()) : s);
+        }
+        parJour = proposees.stream()
                 .filter(s -> cartesDues || !"REVISION_CARTES".equals(s.type()) || !s.date().equals(aujourdhui))
+                .sorted(Comparator.comparingInt(s -> Planificateur.rang(s.type())))
                 .collect(Collectors.groupingBy(Planificateur.SeancePlan::date));
         LocalTime maintenant = LocalTime.now(horloge);
-        fixees.forEach(f -> parJour.computeIfAbsent(f.getDate(), k -> new ArrayList<>()));
-        parJour.forEach((jour, liste) -> {
+        Map<LocalDate, List<Planificateur.SeancePlan>> jours = parJour;
+        fixees.forEach(f -> jours.computeIfAbsent(f.getDate(), k -> new ArrayList<>()));
+        jours.forEach((jour, liste) -> {
             List<Fenetre> fen = libres.getOrDefault(jour, List.of());
             int ordre = 0;
             int curseurFenetre = 0;
@@ -322,6 +332,13 @@ public class PlanService {
         Seance s = seances.findById(seanceId).orElseThrow(() -> MetierException.introuvable("Séance"));
         PlanRevision p = plans.findById(s.getPlanId()).filter(x -> x.getUtilisateurId().equals(utilisateurId))
                 .orElseThrow(() -> MetierException.introuvable("Séance"));
+        if ("EXAMEN_BLANC".equals(s.getType()) && ("COMMENCER".equals(action) || "TERMINER".equals(action))) {
+            long reste = seances.toutes(List.of(p.getId())).stream()
+                    .filter(x -> x.getNiveauId() != null && !x.getDate().isAfter(s.getDate())
+                            && List.of("PLANIFIEE", "EN_COURS", "REPORTEE").contains(x.getStatut()))
+                    .count();
+            if (reste > 0) throw MetierException.invalide("Termine d'abord le cours prévu : encore " + reste + " séance(s) avant l'examen blanc.");
+        }
         switch (action) {
             case "COMMENCER" -> {
                 if ("PLANIFIEE".equals(s.getStatut())) s.setStatut("EN_COURS");

@@ -1,3 +1,4 @@
+import { Dialogue } from '../shared/dialogue';
 import { ChangeDetectionStrategy, Component, OnInit, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { Api, messageErreur } from '../core/api';
@@ -54,6 +55,7 @@ import { Notifier } from '../shared/toasts';
 export class Delegue implements OnInit {
   private api = inject(Api);
   private notifier = inject(Notifier);
+  private dialogue = inject(Dialogue);
   readonly noms = NOMS_JOURS; readonly dateEtHeure = dateEtHeure; readonly heure = heure;
   readonly devoirs = signal<Devoir[]>([]);
   readonly matieres = signal<Matiere[]>([]);
@@ -91,7 +93,7 @@ export class Delegue implements OnInit {
     } catch (e) { this.notifier.erreur(messageErreur(e)); }
   }
   async annuler(d: Devoir) {
-    if (!confirm(`Annuler le devoir de ${d.matiere.intitule} ? La promo sera prévenue.`)) return;
+    if (!await this.dialogue.confirmer('Annuler ce devoir ?', `Devoir de ${d.matiere.intitule} : la promo sera prévenue.`, 'Annuler le devoir')) return;
     try { await this.api.annulerDevoir(d.id); await this.charger(); } catch (e) { this.notifier.erreur(messageErreur(e)); }
   }
   async ajouterCreneau() {

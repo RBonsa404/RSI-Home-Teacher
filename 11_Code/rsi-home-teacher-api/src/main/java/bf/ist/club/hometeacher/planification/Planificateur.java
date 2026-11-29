@@ -82,14 +82,9 @@ public final class Planificateur {
         // RG-27 : fin de parcours réservée (J-2 examen blanc, J-1 veille)
         for (DevoirPlan d : devoirs) {
             LocalDate j2 = d.date().minusDays(2), j1 = d.date().minusDays(1);
-            if (!j2.isBefore(e.aujourdhui())) {
-                int m = Math.min(Math.max(d.dureeDevoirMin(), 30), EXAMEN_MAX);
-                seances.add(new SeancePlan(j2, d.devoirId(), null, "EXAMEN_BLANC", m, "Examen blanc · " + d.matiere()));
-                if (finCours(d).isBefore(j2)) reserve.merge(j2, m, Integer::sum);
-            }
-            if (!j1.isBefore(e.aujourdhui())) {
-                seances.add(new SeancePlan(j1, d.devoirId(), null, "VEILLE", VEILLE_MIN, "Veille d'examen · " + d.matiere()));
-                if (finCours(d).isBefore(j2)) reserve.merge(j1, VEILLE_MIN, Integer::sum);
+            if (finCours(d).isBefore(j2)) {   // derniers jours libérés par l'étudiant : temps gardé pour eux
+                if (!j2.isBefore(e.aujourdhui())) reserve.merge(j2, dureeExamen(d), Integer::sum);
+                if (!j1.isBefore(e.aujourdhui())) reserve.merge(j1, VEILLE_MIN, Integer::sum);
             }
             Travail t = new Travail(d);
             d.niveaux().stream().sorted(Comparator.comparingInt(NiveauPlan::ordre)).forEach(n -> ajouterBlocs(t, n));
@@ -133,6 +128,20 @@ public final class Planificateur {
             }
         }
 
+        // L'examen blanc, puis la veille, viennent toujours après le dernier cours du devoir.
+        for (DevoirPlan d : devoirs) {
+            LocalDate j2 = d.date().minusDays(2), j1 = d.date().minusDays(1);
+            LocalDate dernierCours = seances.stream().filter(s -> s.devoirId().equals(d.devoirId()) && s.niveauId() != null)
+                    .map(SeancePlan::date).max(Comparator.naturalOrder()).orElse(j2);
+            LocalDate examen = dernierCours.isAfter(j2) ? dernierCours : j2;
+            if (!j2.isBefore(e.aujourdhui())) {
+                seances.add(new SeancePlan(examen, d.devoirId(), null, "EXAMEN_BLANC", dureeExamen(d), "Examen blanc · " + d.matiere()));
+            }
+            if (!j1.isBefore(e.aujourdhui())) {
+                seances.add(new SeancePlan(j1, d.devoirId(), null, "VEILLE", VEILLE_MIN, "Veille d'examen · " + d.matiere()));
+            }
+        }
+
         Map<UUID, Integer> prevue = new HashMap<>();
         for (Travail t : travaux.values()) {
             int manque = t.restant();
@@ -144,8 +153,17 @@ public final class Planificateur {
             }
             prevue.put(t.devoir.devoirId(), preparationPrevue(t, seances));
         }
-        seances.sort(Comparator.comparing(SeancePlan::date));
+        seances.sort(Comparator.comparing(SeancePlan::date).thenComparingInt(s -> rang(s.type())));
         return new Resultat(seances, alertes, prevue);
+    }
+
+    /** Ordre dans une même journée : le cours, puis l'examen blanc, puis la veille. */
+    static int rang(String type) {
+        return "VEILLE".equals(type) ? 2 : "EXAMEN_BLANC".equals(type) ? 1 : 0;
+    }
+
+    private static int dureeExamen(DevoirPlan d) {
+        return Math.min(Math.max(d.dureeDevoirMin(), 30), EXAMEN_MAX);
     }
 
     /** Dernier jour de cours : la veille, ou plus tôt si l'étudiant l'a choisi. */

@@ -1,3 +1,4 @@
+import { Dialogue } from '../shared/dialogue';
 import { ChangeDetectionStrategy, Component, OnInit, inject, input, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
@@ -66,6 +67,7 @@ export class Profil implements OnInit {
   private router = inject(Router);
   private notifier = inject(Notifier);
   readonly session = inject(Session);
+  private dialogue = inject(Dialogue);
   readonly visite = inject(Visite);
   readonly bienvenue = input<string>('');
   readonly noms = NOMS_JOURS;
@@ -102,7 +104,7 @@ export class Profil implements OnInit {
     try { await this.api.modifierMoi({ masqueClassement: v }); await this.session.rechargerProfil(); } catch (e) { this.notifier.erreur(messageErreur(e)); }
   }
   async supprimer() {
-    if (!confirm('Supprimer définitivement ton compte et toute ta progression ? Cette action ne peut pas être annulée.')) return;
+    if (!await this.dialogue.confirmer('Supprimer ton compte ?', 'Ton compte et toute ta progression seront effacés définitivement.', 'Supprimer mon compte')) return;
     try { await this.api.supprimerMoi(); await this.session.deconnexion(); } catch (e) { this.notifier.erreur(messageErreur(e)); }
   }
 }

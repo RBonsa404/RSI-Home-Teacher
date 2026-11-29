@@ -1,3 +1,4 @@
+import { Dialogue } from '../shared/dialogue';
 import { ChangeDetectionStrategy, Component, OnInit, computed, inject, signal } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
 import { Api, messageErreur } from '../core/api';
@@ -30,13 +31,11 @@ const JOURS = ['Lun', 'Mar', 'Mer', 'Jeu', 'Ven', 'Sam', 'Dim'];
       <div style="flex:1;min-width:240px"><div class="eyebrow" [style.color]="p.devoir.matiere.couleur">{{ p.devoir.matiere.intitule }}</div>
         <h3 style="margin:4px 0 4px;font-size:18px">Prêt à {{ p.preparationActuelle }} % aujourd'hui, {{ p.preparationPrevue }} % prévu la veille</h3>
         <div class="muted" style="font-size:13.5px">Devoir {{ jourLong(p.devoir.debut) }} · J-{{ p.devoir.joursRestants }}</div>
-        <label class="choix-date">Réviser le cours jusqu'au
-          <input class="input" type="date" [min]="aujourdhui" [max]="veille(p.devoir.debut)" [value]="p.coursJusquAu ?? veille(p.devoir.debut)" (change)="finCours(p.id, $any($event.target).value)"></label>
+        <button type="button" class="choix-date" (click)="finCours(p)"><ht-icone nom="cal" [taille]="16" /> Cours jusqu'au {{ jourLong(p.coursJusquAu ?? veille(p.devoir.debut)) }} · Modifier</button>
         @if (p.alerte) { <div class="alerte" style="margin-top:12px"><ht-icone nom="alarm" [taille]="18" /><span>{{ p.alerte }}</span></div> }</div>
       <div class="row" style="gap:22px;text-align:center">
         <div class="kpi"><b>{{ p.seancesFaites }}</b><small>faites</small></div>
-        <div class="kpi"><b>{{ p.seancesAVenir }}</b><small>à venir</small></div>
-        <div class="kpi"><b>v{{ p.version }}</b><small>version</small></div></div>
+        <div class="kpi"><b>{{ p.seancesAVenir }}</b><small>à venir</small></div></div>
     </div>
   } @empty {
     @if (charge()) {
@@ -77,7 +76,7 @@ const JOURS = ['Lun', 'Mar', 'Mer', 'Jeu', 'Ven', 'Sam', 'Dim'];
             <div style="flex:1;min-width:0"><h4>{{ x.titre }}</h4><p>{{ x.dureeMin }} min · {{ x.detail }}</p></div>
             @if (x.statut === 'FAITE') { <span class="chip c-ok"><ht-icone nom="check" [taille]="14" /> Faite</span> }
             @else if (x.statut === 'MANQUEE') { <span class="chip c-near">Reprise prévue</span> }
-            @if (x.statut === 'PLANIFIEE') { <label class="deplacer" (click)="$event.stopPropagation()">Déplacer au<input type="date" [min]="aujourdhui" [value]="x.date" (change)="deplacer(x.id, $any($event.target).value)"></label> }
+            @if (x.statut === 'PLANIFIEE') { <button type="button" class="deplacer" (click)="$event.stopPropagation(); deplacer(x)">Déplacer</button> }
             @if (x.statut !== 'FAITE') { <button type="button" class="retirer" (click)="$event.stopPropagation(); supprimer(x.id, x.titre)">Supprimer</button> }
           </a>
         }
@@ -90,6 +89,7 @@ export class Plan implements OnInit {
   private api = inject(Api);
   private router = inject(Router);
   private notifier = inject(Notifier);
+  private dialogue = inject(Dialogue);
   readonly heure = heure; readonly jourLong = jourLong;
   readonly s = signal<Semaine | null>(null);
   readonly plans = signal<PlanDto[]>([]);
@@ -133,24 +133,34 @@ export class Plan implements OnInit {
   async cetteSemaine() { this.debut = new Date(); this.choisi.set(isoJour(new Date())); await this.charger(); }
   readonly aujourdhui = isoJour(new Date());
   veille(debut: string) { const d = new Date(debut); d.setDate(d.getDate() - 1); return isoJour(d); }
-  async finCours(id: string, date: string) {
-    if (!date) return;
-    try { await this.api.choisirFinCours(id, date); await this.charger(); }
-    catch { await this.charger(); }
+  async finCours(p: PlanDto) {
+    const date = await this.dialogue.choisirDate('Réviser le cours jusqu\'au', 'Après ce jour, il ne reste que l\'examen blanc et la veille.',
+      this.aujourdhui, this.veille(p.devoir.debut), p.coursJusquAu ?? this.veille(p.devoir.debut));
+    if (date) await this.appliquer(() => this.api.choisirFinCours(p.id, date));
   }
   async supprimer(id: string, titre: string) {
-    if (!confirm(`Retirer « ${titre} » de ton plan ? Elle ne sera pas reproposée.`)) return;
-    try { await this.api.supprimerSeance(id); await this.charger(); }
-    catch { await this.charger(); }
+    if (!await this.dialogue.confirmer('Retirer cette séance ?', `« ${titre} » quitte ton plan et ne sera pas reproposée.`, 'Retirer')) return;
+    await this.appliquer(() => this.api.supprimerSeance(id));
   }
-  async deplacer(id: string, date: string) {
-    if (!date) return;
-    try { await this.api.deplacerSeance(id, date); await this.charger(); }
-    catch { await this.charger(); }
+  async deplacer(x: Seance) {
+    const p = this.plans().find(p => p.devoir.id === x.devoirId);
+    if (!p) return;
+    const date = await this.dialogue.choisirDate('Déplacer la séance', x.titre, this.aujourdhui, this.veille(p.devoir.debut), x.date);
+    if (date && date !== x.date) await this.appliquer(() => this.api.deplacerSeance(x.id, date));
+  }
+  private async appliquer(action: () => Promise<unknown>) {
+    try { await action(); } catch (e) { this.notifier.erreur(messageErreur(e)); }
+    await this.charger();
   }
   icone(t: string) { return ICONE_SEANCE[t] ?? 'spark'; }
   majuscule(s: string) { return s.charAt(0).toUpperCase() + s.slice(1); }
-  ouvrir(x: Seance) { if (x.date === isoJour(new Date()) && x.statut !== 'FAITE') this.router.navigateByUrl(lienSeance(x)); }
+  async ouvrir(x: Seance) {
+    if (x.date !== isoJour(new Date()) || x.statut === 'FAITE') return;
+    if (x.type === 'EXAMEN_BLANC') {
+      try { await this.api.agirSeance(x.id, 'COMMENCER'); } catch (e) { this.notifier.erreur(messageErreur(e)); return; }
+    }
+    this.router.navigateByUrl(lienSeance(x));
+  }
   async recalculer() {
     try { for (const p of this.plans()) await this.api.recalculer(p.id); this.notifier.ok('Plan recalculé.'); await this.charger(); }
     catch (e) { this.notifier.erreur(messageErreur(e)); }

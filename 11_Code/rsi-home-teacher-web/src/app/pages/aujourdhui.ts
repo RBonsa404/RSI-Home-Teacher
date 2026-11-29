@@ -105,8 +105,10 @@ export class Aujourdhui implements OnInit {
   icone(t: string) { return ICONE_SEANCE[t] ?? 'spark'; }
   majuscule(s: string) { return s.charAt(0).toUpperCase() + s.slice(1); }
 
-  commencer(s: Seance) {
-    if (s.statut === 'PLANIFIEE') this.api.agirSeance(s.id, 'COMMENCER').catch(() => {});
+  async commencer(s: Seance) {
+    if (s.type === 'EXAMEN_BLANC') {
+      try { await this.api.agirSeance(s.id, 'COMMENCER'); } catch (e) { this.notifier.erreur(messageErreur(e)); return; }
+    } else if (s.statut === 'PLANIFIEE') this.api.agirSeance(s.id, 'COMMENCER').catch(() => {});
     this.router.navigateByUrl(lienSeance(s));
   }
 
