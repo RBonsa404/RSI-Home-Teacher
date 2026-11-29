@@ -100,11 +100,12 @@ AddType application/vnd.android.package-archive .apk
 `;
 writeFileSync(join(site, '.htaccess'), htaccess, 'utf8');
 
-if (existsSync(apk)) {
+// Application mobile pas encore proposée : définir AVEC_APK=1 pour la publier avec le site.
+if (process.env.AVEC_APK && existsSync(apk)) {
   mkdirSync(join(site, 'telechargement'), { recursive: true });
   copyFileSync(apk, join(site, 'telechargement', 'RSI-Home-Teacher.apk'));
   console.log('Application Android incluse : /telechargement/RSI-Home-Teacher.apk');
-} else {
+} else if (process.env.AVEC_APK) {
   console.warn('Application Android absente (12_Deploiement/android/RSI-Home-Teacher.apk) : le lien de téléchargement renverra une erreur 404.');
 }
 
