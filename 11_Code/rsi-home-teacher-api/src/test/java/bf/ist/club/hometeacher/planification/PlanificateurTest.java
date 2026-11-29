@@ -80,10 +80,12 @@ class PlanificateurTest {
     }
 
     @Test
-    void neRienAjouterDeNouveauAMoinsDeTroisJours() {
+    void devoirAnnonceTardReviseLesNiveauxJusquALaVeille() {
         DevoirPlan d = new DevoirPlan(UUID.randomUUID(), "POO", J.plusDays(2), 3, 120, niveaux(3, 30));
         var r = p.generer(new Entree(J, List.of(d), capacite(90, 2), false, 90));
-        assertThat(r.seances()).allMatch(s -> s.type().equals("EXAMEN_BLANC") || s.type().equals("VEILLE"));
+        assertThat(r.seances()).anyMatch(s -> s.type().equals("FICHE"));
+        assertThat(r.seances()).anyMatch(s -> s.type().equals("EXAMEN_BLANC"));
+        assertThat(r.seances()).allMatch(s -> s.date().isBefore(d.date()));
     }
 
     @Test

@@ -13,7 +13,6 @@ import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.ObjectProvider;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.HttpStatus;
-import org.springframework.mail.SimpleMailMessage;
 import org.springframework.mail.javamail.JavaMailSender;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
@@ -220,15 +219,27 @@ public class AuthService {
             return;
         }
         try {
-            SimpleMailMessage msg = new SimpleMailMessage();
-            if (expediteur != null && !expediteur.isBlank()) msg.setFrom(expediteur);
-            msg.setTo(a);
-            msg.setSubject(sujet);
-            msg.setText(texte);
+            var msg = m.createMimeMessage();
+            var aide = new org.springframework.mail.javamail.MimeMessageHelper(msg, true, "UTF-8");
+            if (expediteur != null && !expediteur.isBlank()) aide.setFrom(expediteur);
+            aide.setTo(a);
+            aide.setSubject(sujet);
+            aide.setText(texte, enHtml(texte));
             m.send(msg);
         } catch (Exception e) {
             log.warn("Échec d'envoi d'e-mail à {} : {}", a, e.getMessage());
         }
+    }
+
+    /** Version HTML du courriel : les adresses deviennent un bouton cliquable, suivi du lien en clair. */
+    static String enHtml(String texte) {
+        String sur = texte.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;").replace("\"", "&quot;");
+        String liens = sur.replaceAll("(https?://\\S+)",
+                "<br><a href=\"$1\" style=\"display:inline-block;margin:10px 0;padding:12px 22px;background:#1d4ed8;color:#ffffff;"
+                        + "border-radius:8px;text-decoration:none;font-weight:bold\">Ouvrir le lien</a><br>"
+                        + "<a href=\"$1\" style=\"color:#1d4ed8;font-size:12px;word-break:break-all\">$1</a>");
+        return "<div style=\"font-family:Arial,sans-serif;font-size:15px;line-height:1.6;color:#0f172a\">"
+                + liens.replace("\n", "<br>") + "</div>";
     }
 
     static String aleatoire() {

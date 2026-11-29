@@ -19,7 +19,7 @@ import java.util.UUID;
 public final class Planificateur {
 
     public static final int HORIZON_JOURS = 45, BLOC_MIN = 10, SEANCE_MAX = 45, CARTES_MIN = 10, VEILLE_MIN = 45,
-            REPRISE_MIN = 25, EXAMEN_MAX = 120;
+            REPRISE_MIN = 25, EXAMEN_MAX = 120, URGENCE_JOURS = 4;
 
     public record NiveauPlan(UUID niveauId, int ordre, String titre, int dureeMin, int maitrise, boolean ficheLue, int meilleurScore) {
     }
@@ -81,11 +81,11 @@ public final class Planificateur {
             if (!j2.isBefore(e.aujourdhui())) {
                 int m = Math.min(Math.max(d.dureeDevoirMin(), 30), EXAMEN_MAX);
                 seances.add(new SeancePlan(j2, d.devoirId(), null, "EXAMEN_BLANC", m, "Examen blanc · " + d.matiere()));
-                reserve.merge(j2, m, Integer::sum);
+                if (!urgent(d, e.aujourdhui())) reserve.merge(j2, m, Integer::sum);
             }
             if (!j1.isBefore(e.aujourdhui())) {
                 seances.add(new SeancePlan(j1, d.devoirId(), null, "VEILLE", VEILLE_MIN, "Veille d'examen · " + d.matiere()));
-                reserve.merge(j1, VEILLE_MIN, Integer::sum);
+                if (!urgent(d, e.aujourdhui())) reserve.merge(j1, VEILLE_MIN, Integer::sum);
             }
             Travail t = new Travail(d);
             d.niveaux().stream().sorted(Comparator.comparingInt(NiveauPlan::ordre)).forEach(n -> ajouterBlocs(t, n));
@@ -109,7 +109,8 @@ public final class Planificateur {
                 double meilleure = -1;
                 for (Travail t : travaux.values()) {
                     long jours = ChronoUnit.DAYS.between(j, t.devoir.date());
-                    if (t.blocs.isEmpty() || jours < 3) continue;           // pas de nouveau contenu à moins de 3 jours
+                    // Pas de nouveau contenu à moins de 3 jours, sauf devoir annoncé tard : on révise alors jusqu'à la veille.
+                    if (t.blocs.isEmpty() || jours < (urgent(t.devoir, e.aujourdhui()) ? 1 : 3)) continue;
                     double faiblesse = t.restant() / (double) t.initial;
                     double p = t.devoir.coefficient() * (0.6 / jours + 0.4 * faiblesse);   // RG-23
                     if (p > meilleure) {
@@ -142,6 +143,11 @@ public final class Planificateur {
         }
         seances.sort(Comparator.comparing(SeancePlan::date));
         return new Resultat(seances, alertes, prevue);
+    }
+
+    /** Devoir proche (devoir surprise, inscription tardive) : tout le temps libre sert au contenu, en plus de l'examen blanc. */
+    private static boolean urgent(DevoirPlan d, LocalDate aujourdhui) {
+        return ChronoUnit.DAYS.between(aujourdhui, d.date()) <= URGENCE_JOURS;
     }
 
     /** Découpage d'un niveau en blocs selon sa maîtrise (RG-22, RG-24, RG-25). */
