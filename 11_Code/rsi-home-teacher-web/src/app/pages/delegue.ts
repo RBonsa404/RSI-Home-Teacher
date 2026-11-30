@@ -24,6 +24,14 @@ import { Notifier } from '../shared/toasts';
                 <button class="iconbtn" title="Annuler" (click)="annuler(d)"><ht-icone nom="trash" [taille]="16" /></button></td></tr>
           } @empty { <tr><td colspan="4" class="muted">Aucun devoir programmé.</td></tr> }
         </table></div></div>
+      <div class="card"><h3>Nouvelle matière</h3>
+        <p class="muted" style="margin:0 0 12px">Ajoute-la même sans cours en ligne : tu peux ensuite programmer ses devoirs et ses créneaux.</p>
+        <div class="row" style="gap:8px;flex-wrap:wrap">
+          <input class="input" style="width:240px" maxlength="120" placeholder="Intitulé de la matière" [(ngModel)]="matiere.intitule">
+          <input class="input" style="width:180px" maxlength="120" placeholder="Enseignant (facultatif)" [(ngModel)]="matiere.enseignant">
+          <input class="input" style="width:60px;padding:4px" type="color" title="Couleur" [(ngModel)]="matiere.couleur">
+          <button class="btn btn-g" [disabled]="!matiere.intitule.trim()" (click)="ajouterMatiere()"><ht-icone nom="plus" [taille]="16" /> Ajouter</button></div>
+      </div>
       <div class="card"><h3>Emploi du temps de la promo</h3>
         @for (c of edt(); track c.id) {
           <div class="list-row"><span class="dot" [style.background]="c.couleur"></span><b style="flex:1;font-size:14px">{{ noms[c.jour] }} · {{ heure(c.heureDebut) }} à {{ heure(c.heureFin) }}</b>
@@ -62,6 +70,7 @@ export class Delegue implements OnInit {
   readonly edt = signal<{ id: string; matiere: string; couleur: string; jour: number; heureDebut: string; heureFin: string; type: string }[]>([]);
   readonly edition = signal<string | null>(null);
   form = this.vide();
+  matiere = { intitule: '', enseignant: '', couleur: '#1D4ED8' };
   creneau = { jour: 1, heureDebut: '08:00', heureFin: '12:00', matiereId: '', type: 'COURS' };
 
   async ngOnInit() { await this.charger(); }
@@ -73,6 +82,19 @@ export class Delegue implements OnInit {
       if (!this.form.matiereId && m.length) this.form.matiereId = m[0].id;
       if (!this.creneau.matiereId && m.length) this.creneau.matiereId = m[0].id;
     } catch (err) { this.notifier.erreur(messageErreur(err)); }
+  }
+  async ajouterMatiere() {
+    const intitule = this.matiere.intitule.trim();
+    // code court tiré de l'intitulé, sans accents (20 caractères au plus en base)
+    const code = intitule.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toUpperCase().replace(/[^A-Z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 20);
+    if (!code) return;
+    try {
+      const m = await this.api.ajouterMatiere({ code, intitule, couleur: this.matiere.couleur, enseignant: this.matiere.enseignant.trim() || undefined });
+      this.form.matiereId = this.creneau.matiereId = m.id;
+      this.matiere = { intitule: '', enseignant: '', couleur: '#1D4ED8' };
+      this.notifier.ok(`Matière ajoutée : ${m.intitule}.`);
+      await this.charger();
+    } catch (e) { this.notifier.erreur(messageErreur(e)); }
   }
   editer(d: Devoir) {
     const dt = new Date(d.debut);
