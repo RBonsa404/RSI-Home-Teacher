@@ -79,6 +79,7 @@ public class AmorcagePlateforme {
             {"demo/module-poo-java.json", "POO-JAVA"},
             {"demo/module-intranet-extranet.json", "CP-INTRANET"},
             {"demo/module-archi-si.json", "ARCHI-ORDI"},
+            {"demo/module-ccna3.json", "CCNA3"},
     };
 
     /** Anciennes versions de modules, remplacées par la version livrée avec le code : archivées au démarrage. */

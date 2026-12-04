@@ -260,6 +260,7 @@ a.session:hover{transform:translateY(-1px);box-shadow:var(--sh-2);border-color:c
 .callout.trap{background:var(--ko-soft);border-left-color:var(--ko)}
 .code{background:#0b1222;color:#e2e8f0;border-radius:14px;padding:16px 18px;font-family:'JetBrains Mono',Consolas,monospace;font-size:13.5px;line-height:1.75;white-space:pre;overflow:auto;border:1px solid rgba(148,163,184,.12)}
 .code .k{color:#60a5fa}.code .t{color:#38bdf8}.code .s{color:#86efac}.code .n{color:#fbbf24}.code .cm{color:#64748b}.code .m{color:#c4b5fd}
+.code.cli .pr{color:#34d399;font-weight:600}
 .code .ln{color:#475569;user-select:none;display:inline-block;width:26px}
 .tag-code{font-family:'JetBrains Mono',Consolas,monospace;font-size:.85em;padding:2px 7px;border-radius:6px;background:var(--canvas);color:var(--fg)}
 .table-wrap{overflow-x:auto;margin:14px 0}
@@ -549,6 +550,14 @@ input[type=range]{accent-color:#2563eb;width:100%}
 .o-champ{display:grid;grid-template-columns:minmax(0,1fr) 170px 80px;gap:10px;align-items:center;padding:9px 0;border-bottom:1px dashed var(--line)}
 .o-champ.good input{border-color:var(--ok);background:var(--ok-soft)}
 .o-champ.bad input{border-color:var(--ko);background:var(--ko-soft)}
+.o-champ.good select{border-color:var(--ok);background:var(--ok-soft)}
+.o-champ.bad select{border-color:var(--ko);background:var(--ko-soft)}
+.o-champ.large{grid-template-columns:minmax(0,1fr) minmax(0,1.5fr) 0}
+.o-enonce code,.o-cmd code{font-family:'JetBrains Mono',Consolas,monospace;font-size:13.5px}
+.o-cmd{display:grid;grid-template-columns:20px auto minmax(0,auto) minmax(0,1fr);gap:10px;align-items:center;padding:8px 0;border-bottom:1px dashed var(--line);cursor:pointer}
+.o-cmd:last-child{border-bottom:0}
+.o-cmd.ok code{color:var(--ok-text)}
+@media (max-width:700px){.o-cmd{grid-template-columns:20px minmax(0,1fr)}.o-cmd .chip,.o-cmd small{grid-column:2}}
 .o-fb{margin-top:14px;padding:12px 16px;border-radius:14px;background:var(--ko-soft);color:var(--ko-text)}
 .o-fb.ok{background:var(--ok-soft);color:var(--ok-text)}
 .o-fb.neutre{background:var(--surface-2);color:var(--fg);border:1px solid var(--line)}

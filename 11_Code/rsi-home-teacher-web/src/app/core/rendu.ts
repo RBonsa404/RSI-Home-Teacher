@@ -26,6 +26,15 @@ export function colorerJava(code: string): string {
   return out + esc(code.slice(i));
 }
 
+/** Configuration Cisco IOS : le prompt (S1(config-if)#) est mis en évidence. */
+export function colorerCli(lignes: string[]): string {
+  return lignes.map(brut => {
+    const l = brut.replace(/\s+$/, '');
+    const p = /^[\w-]+(?:\([\w-]+\))?[#>]/.exec(l)?.[0] ?? '';
+    return (p ? `<span class="pr">${esc(p)}</span>` : '') + esc(l.slice(p.length));
+  }).join('\n');
+}
+
 export function codeNumerote(code: string): string {
   return colorerJava(code).split('\n').map((l, n) => `<span class="ln">${n + 1}</span>${l}`).join('\n');
 }
@@ -41,11 +50,12 @@ export function markdown(src: string): string {
   while (i < lignes.length) {
     const l = lignes[i];
     if (l.startsWith('```')) {
+      const cli = l.trim() === '```cli';
       const bloc: string[] = [];
       i++;
       while (i < lignes.length && !lignes[i].startsWith('```')) bloc.push(lignes[i++]);
       i++;
-      out.push(`<div class="code">${colorerJava(bloc.join('\n'))}</div>`);
+      out.push(cli ? `<div class="code cli">${colorerCli(bloc)}</div>` : `<div class="code">${colorerJava(bloc.join('\n'))}</div>`);
       continue;
     }
     if (/^###\s/.test(l)) { out.push(`<h3>${enLigne(l.slice(4))}</h3>`); i++; continue; }
